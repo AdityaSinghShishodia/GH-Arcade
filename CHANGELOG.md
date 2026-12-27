@@ -13,6 +13,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Drift Rig has a Daily mode: the same asteroid field and the same enemies for everyone on a given date, with its own best, streak and shared link.
 - Drift Rig: Share and your place in the top five on the end screen, a way back to the menu, and a Settings page in the pause menu with volume, sound, colors, rumble, speed and the touch controls.
 - Settings: a Game controls section where the keys and gamepad buttons that only one game has can be changed and reset, such as Neon Stack's rotate and hold or Neon Pinball's flippers. The games' help text follows.
+- Star Siege: co-op works by touch. Each half of the screen steers and fires its own cannon.
 
 ### Fixed
 

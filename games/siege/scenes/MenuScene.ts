@@ -40,7 +40,7 @@ export class MenuScene extends Phaser.Scene {
       gameId: GAME_ID,
       title: ['STAR', 'SIEGE'],
       colors: [NEON.yellow, NEON.green],
-      help: `Move: ${helpKeys(['left', 'right'], '← →')} / stick / drag    Fire: ${helpKeys('action', 'Space')} / A / hold a finger down\nCo-op: P1 ${seatHelpKeys(1, ['left', 'right'], 'A D')} + ${seatHelpKeys(1, 'action', 'Space')} or pad 1, P2 ${seatHelpKeys(2, ['left', 'right'], 'arrows')} + ${seatHelpKeys(2, 'action', 'Enter')} or pad 2    Pause: ${helpKeys('pause', 'P')} / Start`,
+      help: `Move: ${helpKeys(['left', 'right'], '← →')} / stick / drag    Fire: ${helpKeys('action', 'Space')} / A / hold a finger down\nCo-op: P1 ${seatHelpKeys(1, ['left', 'right'], 'A D')} + ${seatHelpKeys(1, 'action', 'Space')} or pad 1, P2 ${seatHelpKeys(2, ['left', 'right'], 'arrows')} + ${seatHelpKeys(2, 'action', 'Enter')} or pad 2, or drag on your half    Pause: ${helpKeys('pause', 'P')} / Start`,
       lobby: phoneLobby,
       modes: [
         { label: '1 PLAYER', data: { players: 1 } },

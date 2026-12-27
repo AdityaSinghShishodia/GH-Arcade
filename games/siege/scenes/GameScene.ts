@@ -61,6 +61,7 @@ import { endRun, SCENE } from '../../../shared/scenes';
 import { noise, playNotes, SUCCESS_NOTES, tone } from '../../../shared/sfx';
 import { isTouchDevice } from '../../../shared/touch';
 import { addGlow, burstEmitter, dailyHudLabel, fadeInScene, floatText, HUD_LABEL_STYLE, HUD_STYLE, impact, NEON, neonText, reducedMotion, showBanner } from '../../../shared/ui';
+import { CannonFingers } from '../touch';
 import type { TROPHIES } from '../trophies';
 
 const { reach, unlock } = trophiesFor<typeof TROPHIES>();
@@ -118,8 +119,7 @@ export class GameScene extends Phaser.Scene {
   private elapsed = 0;
   private over = false;
   private clearing = false;
-  private touchX: number | null = null;
-  private touchFiring = false;
+  private fingers = new CannonFingers(false);
 
   private gfx!: Phaser.GameObjects.Graphics;
   /** The shields have their own layer, redrawn only when a cell is lost (see render). */
@@ -154,8 +154,7 @@ export class GameScene extends Phaser.Scene {
     this.marchNote = 0;
     this.over = false;
     this.clearing = false;
-    this.touchX = null;
-    this.touchFiring = false;
+    this.fingers = new CannonFingers(this.coop);
     this.motherTimer = mothershipWait(this.dice('mothership'));
   }
 
@@ -188,7 +187,7 @@ export class GameScene extends Phaser.Scene {
       },
     );
 
-    if (!this.coop) this.bindTouch();
+    this.bindTouch();
     this.startWave();
   }
 
@@ -221,26 +220,28 @@ export class GameScene extends Phaser.Scene {
     g.lineStyle(2, NEON.green, 0.5).lineBetween(0, PLAYER_Y + 22, WIDTH, PLAYER_Y + 22);
   }
 
-  /** Solo touch play: drag to move the cannon, keep a finger down to keep firing. */
+  /** Touch play: drag to move a cannon, keep the finger down to keep firing. In co-op each half of the screen has its own. */
   private bindTouch(): void {
     this.input.on('pointerdown', (p: Phaser.Input.Pointer) => {
-      if (this.pause.isPaused) return;
-      this.touchX = p.x;
-      this.touchFiring = true;
+      // A touch on the pause menu (the tap that chooses RESUME included) does not steer.
+      if (!this.pause.isPaused) this.fingers.down(p.id, p.x);
     });
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => {
-      if (p.isDown) this.touchX = p.x;
+      if (p.isDown) this.fingers.move(p.id, p.x);
     });
-    const release = () => {
-      this.touchX = null;
-      this.touchFiring = false;
-    };
+    const release = (p: Phaser.Input.Pointer) => this.fingers.up(p.id);
     this.input.on('pointerup', release);
     this.input.on('pointerupoutside', release);
-    if (isTouchDevice()) {
-      const hint = neonText(this, WIDTH / 2, PLAYER_Y - 60, 'DRAG TO MOVE, HOLD TO FIRE', 10, NEON.white);
-      this.tweens.add({ targets: hint, alpha: 0, delay: 2500, duration: 600 });
-    }
+    if (!isTouchDevice()) return;
+    const hint = (x: number, text: string, color: number) => {
+      // Solo it fits between the shields; the two of co-op go above them.
+      const line = neonText(this, x, PLAYER_Y - (this.coop ? 98 : 60), text, 10, color);
+      this.tweens.add({ targets: line, alpha: 0, delay: this.coop ? 4000 : 2500, duration: 600 });
+    };
+    if (this.coop) {
+      hint(WIDTH / 4, 'PLAYER 1: DRAG THIS HALF', NEON.cyan);
+      hint((WIDTH * 3) / 4, 'PLAYER 2: DRAG THIS HALF', NEON.pink);
+    } else hint(WIDTH / 2, 'DRAG TO MOVE, HOLD TO FIRE', NEON.white);
   }
 
   // ---------------------------------------------------------------- waves
@@ -307,12 +308,13 @@ export class GameScene extends Phaser.Scene {
     }
     const c = ship.controls;
     let move = c.axisX;
-    // Solo touch: glide toward the finger.
-    if (this.touchX !== null) move = steerToward(this.touchX, ship.img.x);
+    // Touch: glide toward the finger.
+    const finger = this.fingers.at(ship.id);
+    if (finger !== null) move = steerToward(finger, ship.img.x);
     ship.img.x = moveCannon(ship.img.x, move, dt);
     const invulnerable = this.elapsed < ship.invulnerableUntil;
     ship.img.setAlpha(invulnerable && Math.floor(this.elapsed / 100) % 2 === 0 ? 0.3 : 1);
-    const wantsFire = c.justPressed('action') || c.isDown('action') || c.justPressed('up') || this.touchFiring;
+    const wantsFire = c.justPressed('action') || c.isDown('action') || c.justPressed('up') || finger !== null;
     // One shot on screen per cannon: every miss costs you time, as in the classics.
     if (wantsFire && !ship.shot && !this.over) {
       ship.shot = playerShot(ship.img.x);
