@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { keyCodeOf } from '../../shared/default-keys';
 import { PAD } from '../../shared/gamepad';
 import { getSettings, keyCodesFor, padButtonFor, type RebindableAction } from '../../shared/settings';
 import { EXTRA_CONTROLS } from './controls';
@@ -191,6 +192,19 @@ export function attachPlayerInput(canvas: HTMLCanvasElement, brakeButton: HTMLBu
   };
 
   return { read, release };
+}
+
+/** Key code of 0 on the number pad; 1 to 9 follow it. */
+const NUMPAD_ZERO = 96;
+const DIGIT_ZERO = 48;
+
+/**
+ * The upgrade a key picks, counted from 0, or -1. Matched by key code rather than by the character it
+ * types, which changes with Shift (the fire key) held and on keyboards whose digits need Shift.
+ */
+export function pickedUpgrade(keyCode: number): number {
+  const onRow = keyCode > NUMPAD_ZERO && keyCode <= NUMPAD_ZERO + 9 ? keyCode - NUMPAD_ZERO + DIGIT_ZERO : keyCode;
+  return [EXTRA_CONTROLS.pick1, EXTRA_CONTROLS.pick2, EXTRA_CONTROLS.pick3].findIndex((pick) => pick.keys.some((key) => keyCodeOf(key) === onRow));
 }
 
 /** The gamepad buttons that walk through a panel, read as presses rather than holds. */

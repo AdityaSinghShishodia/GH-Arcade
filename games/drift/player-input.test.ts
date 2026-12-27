@@ -125,3 +125,12 @@ describe('keys held through an upgrade draft', () => {
     expect(read()).toMatchObject({ thrustZ: 0, firing: false });
   });
 });
+
+describe('pickedUpgrade', () => {
+  it('goes by the key, so Shift and keyboards with shifted digits do not matter', async () => {
+    const { pickedUpgrade } = await import('./player-input');
+    expect([49, 50, 51].map(pickedUpgrade)).toEqual([0, 1, 2]);
+    expect([97, 98, 99].map(pickedUpgrade)).toEqual([0, 1, 2]);
+    expect([48, 52, 96, 100, 13].map(pickedUpgrade)).toEqual([-1, -1, -1, -1, -1]);
+  });
+});

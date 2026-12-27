@@ -12,8 +12,7 @@ import { requestPersistence } from '../../shared/storage';
 import { showToast } from '../../shared/toast';
 import { keepScreenAwake } from '../../shared/wake-lock';
 import { upgradeById } from './content/upgrades';
-import { EXTRA_CONTROLS } from './controls';
-import { attachPlayerInput, createPadMenu } from './player-input';
+import { attachPlayerInput, createPadMenu, pickedUpgrade } from './player-input';
 import { createScene } from './render/scene';
 import { snapCamera, syncScene } from './render/sync';
 import { pickDraft } from './sim/draft';
@@ -218,8 +217,8 @@ function start(): void {
       else if (mode === 'paused') resume();
     }
     if (mode !== 'playing' || !ctx.run.draft) return;
-    const digit = [EXTRA_CONTROLS.pick1, EXTRA_CONTROLS.pick2, EXTRA_CONTROLS.pick3].findIndex((pick) => pick.keys.includes(e.key));
-    if (digit >= 0) panel.select(digit);
+    const choice = pickedUpgrade(e.keyCode);
+    if (choice >= 0) panel.select(choice);
   });
   // The run waits when the player looks away, or when the gamepad they were playing on drops out.
   window.addEventListener('blur', pause);

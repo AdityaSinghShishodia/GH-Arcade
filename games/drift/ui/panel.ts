@@ -102,8 +102,10 @@ export function createPanel(root: HTMLElement): Panel {
   window.addEventListener('keydown', (e) => {
     if (!panel.isOpen()) return;
     const step = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
-    if (step !== undefined) panel.move(step);
-    else if (e.key === 'Enter' || e.key === ' ') {
+    if (step !== undefined) {
+      // An arrow still held from the fight must not spin through the cards.
+      if (!e.repeat) panel.move(step);
+    } else if (e.key === 'Enter' || e.key === ' ') {
       if (!e.repeat && root.contains(document.activeElement)) panel.select();
       else if (!root.contains(document.activeElement)) return;
     } else return;
