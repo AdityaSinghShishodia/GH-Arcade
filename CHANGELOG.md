@@ -2,6 +2,12 @@
 
 Notable changes to GH Arcade, newest first. The site deploys from `main` on every push, so there are no version numbers; entries are grouped by date. The [roadmap](README.md#roadmap) lists what is planned.
 
+## 2026-12-27
+
+### Fixed
+
+- Neon Golf: a second finger no longer changes or fires the shot being aimed. Neon Bubbles: letting go of the mouse outside the canvas now fires, instead of leaving the aim on.
+
 ## 2026-12-24
 
 ### Added
