@@ -21,6 +21,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Star Siege and Astro Blaster: in a Daily, the mothership and the saucer now come at the same times and from the same sides for everyone, whether or not the earlier ones were shot.
 - Star Siege: the aliens march at the same speed on every screen. The last ones used to be about 20% faster on a 144 Hz screen than on a 60 Hz one.
 - Snake, Pong and Star Siege: the two-player help names the keys each seat really uses after they are changed on the hub.
+- Neon Crates: a level played at full speed counts again after one that was slowed by the speed assist. Before, the next levels recorded no play, score or trophy until you went back to the menu.
 - Merging a backup keeps the Breakout level you drew on this device instead of mixing it with the one in the backup.
 - Drift Rig: the rig and the field no longer shake on screens faster than 60 Hz or with the speed assist on.
 - Drift Rig: a Fullscreen button, as in every other game, and the page's Pause button turns into Resume while the game is paused.

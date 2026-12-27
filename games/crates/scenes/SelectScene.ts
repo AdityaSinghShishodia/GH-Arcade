@@ -5,6 +5,7 @@ import { type CustomPanel, openCustomPanel } from '../custom-panel';
 import { LEVELS } from '../levels';
 import { firstUnsolved, loadProgress, parCount, solvedCount, totalScore } from '../progress';
 import { ArcadeControls } from '../../../shared/controls';
+import { markRunStart } from '../../../shared/frame';
 import { SCENE } from '../../../shared/scenes';
 import { tone } from '../../../shared/sfx';
 import { bakeTexture, StampLayer } from '../../../shared/stamps';
@@ -183,7 +184,7 @@ export class SelectScene extends Phaser.Scene {
     this.selected = i;
     this.paint();
     tone({ freq: 880, toFreq: 1320, duration: 0.08, type: 'triangle', volume: 0.05 });
-    fadeToScene(this, SCENE.game, { level: i });
+    fadeToScene(this, SCENE.game, { level: i }, markRunStart);
   }
 
   /**
@@ -203,7 +204,7 @@ export class SelectScene extends Phaser.Scene {
         saveCustom(read.rows);
         this.leaving = true;
         tone({ freq: 880, toFreq: 1320, duration: 0.08, type: 'triangle', volume: 0.05 });
-        fadeToScene(this, SCENE.game, { custom: read.rows, more: read.more });
+        fadeToScene(this, SCENE.game, { custom: read.rows, more: read.more }, markRunStart);
         return null;
       },
       onClose: () => {

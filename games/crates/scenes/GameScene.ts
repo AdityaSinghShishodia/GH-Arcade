@@ -105,8 +105,6 @@ export class GameScene extends Phaser.Scene {
     fadeInScene(this);
     drawGrid(this, WIDTH, HEIGHT);
     this.makeTextures();
-    // Each level is a run of its own, so one that was slowed does not mark the levels after it.
-    markRunStart();
     this.progress = loadProgress();
     this.customBests = this.custom ? loadCustomBests() : {};
     this.level = this.custom ? this.custom.level : parseLevel(LEVELS[this.index].map);
@@ -396,7 +394,10 @@ export class GameScene extends Phaser.Scene {
     }
     if (this.index + 1 < LEVELS.length) {
       fadeOutScene(this);
-      this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart({ level: this.index + 1 }));
+      this.cameras.main.once('camerafadeoutcomplete', () => {
+        markRunStart();
+        this.scene.restart({ level: this.index + 1 });
+      });
       return;
     }
     const p = this.progress;

@@ -38,9 +38,9 @@ function applyReducedMotion(): void {
  * a scene's update() (and so `frameMs` / `frameSeconds`), timers, tweens, physics, animations and
  * particles. The setting is followed live, so a change from the pause menu or the hub applies at once.
  *
- * Clear the previous run in the menu or on the game-over screen. Explicit RESTART and REMATCH
- * clear it where they start the next run; rounds and turns within a match keep it. PauseController
- * marks frames actually played below full speed.
+ * Clear the previous run in the menu or on the game-over screen. Explicit RESTART, REMATCH and
+ * each new Crates level clear it where they start the next run; rounds and turns within a match
+ * keep it. PauseController marks frames actually played below full speed.
  */
 function applyGameSpeed(game: Phaser.Game): void {
   followGameSpeed();
