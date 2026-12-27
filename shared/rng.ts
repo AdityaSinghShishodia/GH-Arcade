@@ -79,27 +79,48 @@ export function waitText(ms: number): string {
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const LEGACY_DAY = /^(.+):daily:(\d{4}-\d{2}-\d{2})$/;
 /** How many days of daily results are kept per game; older ones are dropped. */
 export const DAILY_KEEP = 60;
 /** A game's daily bests live in one saved record, keyed by day. */
 const dailyKey = (game: string) => `${game}:daily`;
+const legacyByStorage = new WeakMap<Storage, Map<string, [string, string][]>>();
+
+/** Scans `storage` once per page load and returns any legacy daily keys grouped for `game`. */
+function legacyDaysFor(storage: Storage, game: string): [string, string][] | undefined {
+  let byGame = legacyByStorage.get(storage);
+  if (!byGame) {
+    byGame = new Map();
+    const len = storage.length;
+    for (let i = 0; i < len; i++) {
+      const key = storage.key(i);
+      if (!key?.startsWith(STORAGE_PREFIX)) continue;
+      const match = key.slice(STORAGE_PREFIX.length).match(LEGACY_DAY);
+      if (!match) continue;
+      const [, slug, day] = match;
+      const list = byGame.get(slug) ?? [];
+      list.push([day, key]);
+      byGame.set(slug, list);
+    }
+    legacyByStorage.set(storage, byGame);
+  }
+  const keys = byGame.get(game);
+  byGame.delete(game);
+  return keys;
+}
 
 /**
  * Daily bests were first saved one key per day ("<slug>:daily:<date>"), which grew without limit.
  * Folds any such keys for a game into `history` (keeping the higher score) and removes them.
- * Returns true if anything was folded. Old backups restore those keys, so this runs on every read.
+ * Returns true if anything was folded. Old backups restore those keys, and restoring one reloads the
+ * page, so one scan per page finds them all.
  */
 function foldLegacyDays(game: string, history: Record<string, number>): boolean {
-  const prefix = `${STORAGE_PREFIX}${game}:daily:`;
   let changed = false;
   try {
-    const keys: string[] = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (key?.startsWith(prefix) && DAY.test(key.slice(prefix.length))) keys.push(key);
-    }
-    for (const key of keys) {
-      const day = key.slice(prefix.length);
+    const keys = legacyDaysFor(localStorage, game);
+    if (!keys) return false;
+    for (const [day, key] of keys) {
       const score = savedNumber(loadJSON<unknown>(key.slice(STORAGE_PREFIX.length), 0));
       if (score > (history[day] ?? 0)) history[day] = score;
       localStorage.removeItem(key);
