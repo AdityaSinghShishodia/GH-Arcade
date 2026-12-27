@@ -2,6 +2,12 @@
 
 Notable changes to GH Arcade, newest first. The site deploys from `main` on every push, so there are no version numbers; entries are grouped by date. The [roadmap](README.md#roadmap) lists what is planned.
 
+## 2026-12-27
+
+### Fixed
+
+- Sky Guard: blasts still in the air after the last dome falls finish as effects only and no longer add to the score, award spare domes or count toward trophies.
+
 ## 2026-12-24
 
 ### Added
