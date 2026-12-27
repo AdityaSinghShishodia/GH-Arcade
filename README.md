@@ -334,6 +334,7 @@ Then open **http://localhost:5173/GH-Arcade/**.
 | Script | What it does |
 | --- | --- |
 | `npm run dev` | Dev server with hot reload |
+| `npm run boot-check` | Start the hub and every built game in headless Chrome, to catch a page that cannot start (run `npm run build` first) |
 | `npm run build` | Type-check, then production build into `dist/` (including the service worker) |
 | `npm run preview` | Serve the production build locally, to test offline mode and installing |
 | `npm run typecheck` | TypeScript check only |
@@ -440,7 +441,7 @@ startArcadeGame({ scenes: [MenuScene, GameScene, ArcadeGameOverScene] });
 Every push to `main` publishes the site automatically:
 
 1. **Push** to `main` triggers the [deploy workflow](.github/workflows/deploy.yml).
-2. **GitHub Actions** installs dependencies with `npm ci`, then runs `npm run lint`, `npm test` and `npm run build`.
+2. **GitHub Actions** installs dependencies with `npm ci`, then runs `npm run lint`, `npm test`, `npm run build` and `npm run boot-check`.
 3. **The build** type-checks the code, bundles the hub plus every `games/*/index.html` with Vite, and generates a service worker that precaches all of it.
 4. **GitHub Pages** serves `dist/` at [tmhsdigital.github.io/GH-Arcade](https://tmhsdigital.github.io/GH-Arcade/). After the first visit, the service worker serves every page and game offline and picks up updates automatically.
 

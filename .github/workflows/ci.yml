@@ -31,3 +31,5 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      # Opens the hub and every game in headless Chrome; the tests above never load a page.
+      - run: npm run boot-check

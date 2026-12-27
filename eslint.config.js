@@ -17,7 +17,7 @@ export default tseslint.config(
     // Node scripts and config files.
     files: ['scripts/**/*.mjs', '*.config.{js,ts}'],
     languageOptions: {
-      globals: { console: 'readonly', process: 'readonly' },
+      globals: { console: 'readonly', process: 'readonly', URL: 'readonly' },
     },
   },
 );
