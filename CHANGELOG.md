@@ -33,6 +33,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Hub: the keyboard keeps its place after a key or gamepad button is changed and when the cards are redrawn.
 - Neon Crates: restoring a backup keeps the level you pasted last.
 - Two-player games: when one gamepad drops out, the other stays with its player, and a new one goes to the seat without a pad.
+- Start hints in Neon Breakout and Neon Runner follow rebound keys and use touch wording on touch screens, and the start hints in Neon Breakout and Neon Snake stop blinking when Reduced motion is on.
 - Star Siege: head-on shots always cancel, also at low frame rates, and in co-op the aliens aim at both players.
 - Neon Stack: a piece can no longer be kept off the stack forever by turning it against the floor.
 - The licenses of the libraries and fonts the site uses are published with it, linked at the bottom of the hub.
