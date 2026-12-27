@@ -11,6 +11,7 @@ import { trophiesFor } from '../../../shared/achievements';
 import { ArcadeControls } from '../../../shared/controls';
 import { markRunStart } from '../../../shared/frame';
 import { HoldRepeat } from '../../../shared/hold-repeat';
+import { ownControls, ownHelp } from '../../../shared/own-controls';
 import { PauseController } from '../../../shared/pause';
 import { endRun, finishRun, SCENE } from '../../../shared/scenes';
 import { keyLabel } from '../../../shared/settings';
@@ -120,7 +121,7 @@ export class GameScene extends Phaser.Scene {
     this.burst = burstEmitter(this, 200, 550);
     this.makeHud();
 
-    this.controls = new ArcadeControls<Extra>(this, EXTRA_CONTROLS);
+    this.controls = new ArcadeControls<Extra>(this, ownControls(GAME_ID, EXTRA_CONTROLS));
     this.pause = new PauseController(this, this.controls, { canPause: () => this.phase === 'play' });
     if (isTouchDevice()) {
       const undo = new VirtualButton(this, 70, HEIGHT - 52, 'UNDO', NEON.cyan, 34);
@@ -458,7 +459,7 @@ export class GameScene extends Phaser.Scene {
     }
     if (announce && look === 'stuck') {
       this.time.delayedCall(STEP_MS, () => tone({ freq: 140, toFreq: 70, duration: 0.22, type: 'sawtooth', volume: 0.05 }));
-      showBanner(this, isTouchDevice() ? 'STUCK  TAP UNDO' : 'STUCK  UNDO Z', NEON.pink, HEIGHT / 2);
+      showBanner(this, isTouchDevice() ? 'STUCK  TAP UNDO' : `STUCK  UNDO ${ownHelp(GAME_ID, EXTRA_CONTROLS).key('undo', 'Z').toUpperCase()}`, NEON.pink, HEIGHT / 2);
     }
     if (announce && home) {
       this.time.delayedCall(STEP_MS, () => {
@@ -563,7 +564,9 @@ export class GameScene extends Phaser.Scene {
     this.pushesText = this.add.text(450, 36, '0', HUD_STYLE);
     this.add.text(WIDTH - 150, 20, this.custom ? 'NO PAR' : `PAR ${def.par}`, HUD_LABEL_STYLE);
     this.bestText = this.add.text(WIDTH - 150, 36, '', HUD_STYLE);
-    const help = isTouchDevice() ? 'SWIPE TO MOVE' : `UNDO Z / BACKSPACE    HINT H    RESTART R    PAUSE ${keyLabel('pause')}`;
+    const own = ownHelp(GAME_ID, EXTRA_CONTROLS);
+    const keys = `UNDO ${own.key('undo', 'Z / BACKSPACE')}    HINT ${own.key('hint', 'H')}    RESTART ${own.key('restart', 'R')}`.toUpperCase();
+    const help = isTouchDevice() ? 'SWIPE TO MOVE' : `${keys}    PAUSE ${keyLabel('pause')}`;
     this.add.text(WIDTH / 2, HEIGHT - 30, help, HUD_LABEL_STYLE).setOrigin(0.5);
     this.thinkingText = this.add.text(WIDTH / 2, BOARD.y - 16, 'THINKING...', { ...HUD_LABEL_STYLE, color: hex(NEON.yellow) }).setOrigin(0.5).setVisible(false);
   }

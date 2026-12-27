@@ -43,6 +43,7 @@ import {
 import { trophiesFor } from '../../../shared/achievements';
 import { ArcadeControls } from '../../../shared/controls';
 import { frameMs } from '../../../shared/frame';
+import { ownControls } from '../../../shared/own-controls';
 import { PauseController } from '../../../shared/pause';
 import { endRun, SCENE, TURN_COLORS } from '../../../shared/scenes';
 import { dailyOutcome, type DailyRun, dailyRunFrom } from '../../../shared/rng';
@@ -187,7 +188,7 @@ export class GameScene extends Phaser.Scene {
       );
     }
 
-    this.controls = new ArcadeControls<Extra>(this, EXTRA_CONTROLS);
+    this.controls = new ArcadeControls<Extra>(this, ownControls(GAME_ID, EXTRA_CONTROLS));
     this.pause = new PauseController(this, this.controls, { canPause: () => this.state !== 'over' });
 
     if (isTouchDevice()) {

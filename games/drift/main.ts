@@ -7,6 +7,7 @@ import { hideLoader, initGameChrome } from '../../shared/chrome';
 import { isTouchDevice } from '../../shared/device';
 import { markRunStart, notePlayedFrame, runAssisted, simDelta } from '../../shared/frame';
 import { linkedDay, modeAsked } from '../../shared/modes';
+import { ownHelp } from '../../shared/own-controls';
 import { announcePause, PAUSE_REQUEST_EVENT } from '../../shared/pause-events';
 import { DAILY_KEEP, DAILY_MODE_LABEL, dailyOutcome, type DailyRun, dailyRunFrom, dailySeed, dropPlayedDay, getDailyBest, playedDaily } from '../../shared/rng';
 import { recordGameOver } from '../../shared/run-record';
@@ -15,6 +16,7 @@ import { isMuted, setMuted, tone } from '../../shared/sfx';
 import { canShare } from '../../shared/share';
 import { shareRun } from '../../shared/share-run';
 import { upgradeById } from './content/upgrades';
+import { EXTRA_CONTROLS } from './controls';
 import { attachPlayerInput, createPadMenu, pickedUpgrade } from './player-input';
 import { createScene } from './render/scene';
 import { rememberPositions } from './render/smooth';
@@ -135,6 +137,9 @@ function start(): void {
     setMode('menu');
   };
 
+  /** The key that picks an upgrade, for its card. */
+  const pickKey = (index: number): string => ownHelp(GAME, EXTRA_CONTROLS).key((['pick1', 'pick2', 'pick3'] as const)[index], String(index + 1));
+
   const showDraft = (): void => {
     const { draft, stacks } = ctx.run;
     if (!draft) return;
@@ -149,7 +154,7 @@ function start(): void {
         return {
           label: upgrade?.label ?? id,
           detail: upgrade?.description,
-          note: fitted > 0 ? `${index + 1}   fitted ${fitted} of ${upgrade?.maxStacks}` : String(index + 1),
+          note: fitted > 0 ? `${pickKey(index)}   fitted ${fitted} of ${upgrade?.maxStacks}` : pickKey(index),
           onSelect: () => {
             pickDraft(ctx, index);
             panel.hide();

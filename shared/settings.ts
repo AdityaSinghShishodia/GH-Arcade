@@ -7,7 +7,7 @@ import { isRecord, loadJSON, onExternalChange, saveJSON } from './storage';
  * No Phaser here, so the hub can use it without loading the game engine.
  */
 
-/** Actions players can rebind. Game-specific extras (e.g. Stack's rotate keys) keep their defaults. */
+/** The shared actions players can rebind. What only one game has (e.g. Stack's rotate) is under `ownKeys` and `ownButtons`. */
 export const REBINDABLE = ['left', 'right', 'up', 'down', 'action', 'alt', 'pause', 'mute'] as const;
 export type RebindableAction = (typeof REBINDABLE)[number];
 
@@ -126,6 +126,13 @@ export interface Settings {
   seatBindings: Partial<Record<Seat, Partial<Record<SeatAction, KeyBinding>>>>;
   /** Custom gamepad button per action, replacing that action's default button on every player's pad. */
   padBindings: Partial<Record<RebindableAction, PadBinding>>;
+  /**
+   * Custom keys for the controls only one game has, by game slug and control name (the names in
+   * games/<slug>/controls.ts). A custom key replaces that control's default keys (shared/own-controls.ts).
+   */
+  ownKeys: Record<string, Record<string, KeyBinding>>;
+  /** The same for gamepad buttons. */
+  ownButtons: Record<string, Record<string, PadBinding>>;
   /** Gamepads rumble on impacts (where the gamepad and the browser support it). */
   rumble: boolean;
   touch: TouchSettings;
@@ -143,6 +150,21 @@ function savedKeyBinding(b: unknown): KeyBinding | undefined {
     return { code: b.code as number, label: b.label.slice(0, MAX_KEY_LABEL) };
   }
   return undefined;
+}
+
+/** A saved gamepad button, if it is one a pad can have. */
+function savedPadBinding(b: unknown): PadBinding | undefined {
+  return isRecord(b) && Number.isInteger(b.button) && (b.button as number) >= 0 && (b.button as number) <= MAX_PAD_BUTTON ? { button: b.button as number } : undefined;
+}
+
+/** A name a game or a control can have. */
+const NAME = /^[a-z][\w-]*$/i;
+
+/** Saved bindings by game and control, keeping only the well-formed ones. */
+function savedByGame<T>(raw: Record<string, unknown>, read: (value: unknown) => T | undefined): Record<string, Record<string, T>> {
+  const named = <V>(from: Record<string, unknown>, value: (v: unknown) => V | undefined) =>
+    Object.fromEntries(Object.entries(from).flatMap(([name, v]) => (NAME.test(name) && value(v) !== undefined ? [[name, value(v) as V]] : [])));
+  return named(raw, (game) => (isRecord(game) ? named(game, read) : undefined));
 }
 
 /** Keeps only the well-formed fields of a saved value; anything missing or malformed falls back to its default. */
@@ -180,13 +202,13 @@ function sanitize(raw: unknown): Partial<Settings> {
   if (isRecord(raw.padBindings)) {
     const padBindings: Settings['padBindings'] = {};
     for (const action of REBINDABLE) {
-      const b = raw.padBindings[action];
-      if (isRecord(b) && Number.isInteger(b.button) && (b.button as number) >= 0 && (b.button as number) <= MAX_PAD_BUTTON) {
-        padBindings[action] = { button: b.button as number };
-      }
+      const b = savedPadBinding(raw.padBindings[action]);
+      if (b) padBindings[action] = b;
     }
     out.padBindings = padBindings;
   }
+  if (isRecord(raw.ownKeys)) out.ownKeys = savedByGame(raw.ownKeys, savedKeyBinding);
+  if (isRecord(raw.ownButtons)) out.ownButtons = savedByGame(raw.ownButtons, savedPadBinding);
   if (isRecord(raw.touch)) {
     const t = raw.touch;
     const base = defaults().touch;
@@ -220,6 +242,8 @@ function defaults(): Settings {
     bindings: {},
     seatBindings: {},
     padBindings: {},
+    ownKeys: {},
+    ownButtons: {},
     rumble: true,
     touch: { haptics: true, scale: 1, mirrored: false },
     gameSpeed: 1,

@@ -22,9 +22,10 @@ import {
 
 import { ACTION_NAMES, keyAssignMessage, seatKeyAssignMessage, seatUseName } from './binding-decisions';
 import { replaceKeepingFocus } from './keep-focus';
+import { REBIND_EVENT } from './pad-press';
 
 /** Friendly label for a pressed key: "Space", arrows as symbols, letters uppercase. */
-function keyLabel(e: KeyboardEvent): string {
+export function keyLabel(e: KeyboardEvent): string {
   const arrows: Record<string, string> = { ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓' };
   if (arrows[e.key]) return arrows[e.key];
   if (e.key === ' ') return 'Space';
@@ -33,7 +34,7 @@ function keyLabel(e: KeyboardEvent): string {
 }
 
 /** One row of a bindings table: the action, its key, Change, and Default once it has a custom key. */
-function bindingRow(name: string, label: string, custom: boolean, onChange: (button: HTMLButtonElement) => void, onDefault: () => void): HTMLTableRowElement {
+export function bindingRow(name: string, label: string, custom: boolean, onChange: (button: HTMLButtonElement) => void, onDefault: () => void): HTMLTableRowElement {
   const row = document.createElement('tr');
   row.dataset.key = name;
   row.innerHTML = `<th scope="row">${name}</th><td><kbd class="${custom ? 'custom' : ''}"></kbd></td><td><button type="button" class="rebind">Change</button>${custom ? ' <button type="button" class="rebind default">Default</button>' : ''}</td>`;
@@ -157,11 +158,22 @@ export function initSettingsPanel(): void {
   const startListening = (action: RebindableAction, button: HTMLButtonElement, seat?: Seat) => {
     note('');
     noteSeat('');
-    listening?.button.classList.remove('listening');
+    if (listening) {
+      listening.button.classList.remove('listening');
+      listening.button.textContent = 'Change';
+      listening = null;
+    }
+    dialog.dispatchEvent(new Event(REBIND_EVENT));
     listening = { action, seat, button };
     button.textContent = 'Press a key';
     button.classList.add('listening');
   };
+
+  dialog.addEventListener(REBIND_EVENT, () => {
+    if (!listening) return;
+    listening = null;
+    render();
+  });
 
   // Capture the next key press for the action being rebound. Escape cancels.
   window.addEventListener(

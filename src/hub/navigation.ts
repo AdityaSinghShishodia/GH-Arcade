@@ -257,9 +257,9 @@ export function initHubNavigation(): void {
       const pressed = (k: string) => !answered && down.has(k) && !prev.has(k);
 
       if (dialog && waiting) {
-        // While Settings waits for a gamepad button to bind (src/hub/pad-bindings.ts), every press is
+        // While Settings waits for a gamepad button to bind (src/hub/pad-press.ts), every press is
         // an answer. A key binding waits for a key instead, so B stands in for Escape and cancels it.
-        if (pressed('b') && !waiting.closest('#pad-bindings')) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+        if (pressed('b') && !waiting.closest('#pad-bindings, #own-buttons')) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
         heldDir = '';
       } else if (dialog) {
         if (pressed('b')) dialog.close();

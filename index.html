@@ -132,7 +132,7 @@
 
         <section>
           <h3>Keyboard controls</h3>
-          <p class="hint">Click Change, then press a new key (Esc cancels). Game-specific keys stay the same.</p>
+          <p class="hint">Click Change, then press a new key (Esc cancels). Keys that only one game has are under Game controls.</p>
           <table class="bindings">
             <tbody id="bindings"></tbody>
           </table>
@@ -157,7 +157,7 @@
 
         <section>
           <h3>Gamepad controls</h3>
-          <p class="hint">Click Change, then press a button on the gamepad (Esc cancels). The left stick always moves, and game-specific buttons stay the same.</p>
+          <p class="hint">Click Change, then press a button on the gamepad (Esc cancels). The left stick always moves. Buttons that only one game has are under Game controls.</p>
           <table class="bindings">
             <tbody id="pad-bindings"></tbody>
           </table>
@@ -167,6 +167,25 @@
             <span>Rumble on impacts <small>On gamepads and browsers that support it</small></span>
           </label>
           <button id="reset-pad-bindings" class="text-button" type="button">Reset gamepad</button>
+        </section>
+
+        <section>
+          <h3>Game controls</h3>
+          <p class="hint">What only one game has, such as Neon Stack's rotate and hold. A key or button you choose takes the place of the ones listed (Esc cancels).</p>
+          <label class="row">
+            <span>Game</span>
+            <select id="own-game"></select>
+          </label>
+          <table class="bindings seat-bindings">
+            <caption>Keyboard</caption>
+            <tbody id="own-keys"></tbody>
+          </table>
+          <table class="bindings seat-bindings">
+            <caption>Gamepad</caption>
+            <tbody id="own-buttons"></tbody>
+          </table>
+          <p id="own-note" class="hint" role="status" hidden></p>
+          <button id="reset-own" class="text-button" type="button">Reset this game</button>
         </section>
 
         <section id="your-data">

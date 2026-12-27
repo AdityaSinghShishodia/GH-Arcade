@@ -53,6 +53,7 @@ import { type Table, tableFor, TABLES } from '../table';
 import { trophiesFor } from '../../../shared/achievements';
 import { ArcadeControls } from '../../../shared/controls';
 import { frameSeconds } from '../../../shared/frame';
+import { ownControls, ownHelp } from '../../../shared/own-controls';
 import { PauseController } from '../../../shared/pause';
 import { endRun, SCENE } from '../../../shared/scenes';
 import { getSettings, helpKeys } from '../../../shared/settings';
@@ -137,14 +138,15 @@ export class GameScene extends Phaser.Scene {
     this.multText = this.add.text(30, 238, '', { ...value, color: '#ffe45e' });
     this.add.text(30, 290, 'TABLE', label);
     this.add.text(30, 308, this.table.label, value);
-    // The rebindable keys follow the player's settings; Z and / are this game's own extras.
+    // The keys and buttons follow the player's settings.
     // The pixel font has no arrow glyphs, so arrows are spelled out.
     const words: Record<string, string> = { '←': 'LEFT', '→': 'RIGHT', '↑': 'UP', '↓': 'DOWN' };
     const spell = (keys: string) => keys.toUpperCase().replace(/[←→↑↓]/g, (arrow) => words[arrow]);
     // One line per flipper once rebound, so the column stays clear of the table.
     const flipKeys = spell(helpKeys(['left', 'right'], 'LEFT / RIGHT\nA D')).replace(', ', '\n');
     const launchKeys = spell(`${helpKeys('action', 'SPACE')} / ${helpKeys('down', 'DOWN')}`);
-    const help = ['FLIPPERS', `${flipKeys} / Z /`, 'LB RB', '', 'LAUNCH', `HOLD ${launchKeys}`, '', 'TOUCH', 'HOLD EACH SIDE'];
+    const own = ownHelp(GAME_ID, EXTRA_CONTROLS);
+    const help = ['FLIPPERS', `${flipKeys} / ${spell(`${own.key('flipL', 'Z')} ${own.key('flipR', '/')}`)}`, `${own.button('flipL', 'LB')} ${own.button('flipR', 'RB')}`.toUpperCase(), '', 'LAUNCH', `HOLD ${launchKeys}`, '', 'TOUCH', 'HOLD EACH SIDE'];
     this.add.text(WIDTH - 30, 80, help.join('\n'), { ...label, align: 'right', lineSpacing: 8 }).setOrigin(1, 0);
 
     this.flippers = this.table.flipperPivots.map((pivot, i) => {
@@ -153,7 +155,7 @@ export class GameScene extends Phaser.Scene {
     });
 
     // Z and / and the shoulder buttons and triggers work the flippers too (controls.ts).
-    this.controls = new ArcadeControls(this, EXTRA_CONTROLS);
+    this.controls = new ArcadeControls(this, ownControls(GAME_ID, EXTRA_CONTROLS));
     this.pause = new PauseController(this, this.controls, { canPause: () => this.state !== 'over' });
     this.bindTouch();
     this.readyBall();

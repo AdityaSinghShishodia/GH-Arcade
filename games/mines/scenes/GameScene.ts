@@ -44,6 +44,7 @@ import { trophiesFor } from '../../../shared/achievements';
 import { ArcadeControls } from '../../../shared/controls';
 import { clockMs, frameMs } from '../../../shared/frame';
 import { GridCursor } from '../../../shared/grid-cursor';
+import { ownControls } from '../../../shared/own-controls';
 import { PauseController } from '../../../shared/pause';
 import { dailyOutcome, dailyRng, type DailyRun, dailyRunFrom } from '../../../shared/rng';
 import { endRun, SCENE } from '../../../shared/scenes';
@@ -203,7 +204,7 @@ export class GameScene extends Phaser.Scene {
     this.burst = burstEmitter(this, 320, 800);
     this.buildHud();
 
-    this.controls = new ArcadeControls(this, EXTRA_CONTROLS);
+    this.controls = new ArcadeControls(this, ownControls(GAME_ID, EXTRA_CONTROLS));
     this.pause = new PauseController(this, this.controls, {
       canPause: () => !this.finished,
       // Pausing (the page being hidden pauses too) is the last moment to write down the time played.

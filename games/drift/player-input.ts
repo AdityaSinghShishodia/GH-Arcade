@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { keyCodeOf } from '../../shared/default-keys';
+import { ownControls } from '../../shared/own-controls';
 import { getSettings, keyCodesFor, padButtonFor, type RebindableAction } from '../../shared/settings';
 import { EXTRA_CONTROLS } from './controls';
 import type { Renderable } from './render/scene';
@@ -169,7 +170,7 @@ export function attachPlayerInput(canvas: HTMLCanvasElement, brakeButton: HTMLBu
     const pz = Position.z[ctx.player];
     const aimTouch = touchPush(aim);
     const push = aimTouch.amount > 0 ? aimTouch : stickPush(pad?.axes[2] ?? 0, pad?.axes[3] ?? 0);
-    const trigger = EXTRA_CONTROLS.fire.buttons.some(pressed);
+    const trigger = (ownControls('drift', EXTRA_CONTROLS).fire.buttons ?? []).some(pressed);
     const fireKey = down('alt') || pressed(padButtonFor('alt'));
     if (push.amount > 0) {
       mouseAims = false;
@@ -221,7 +222,8 @@ const DIGIT_ZERO = 48;
  */
 export function pickedUpgrade(keyCode: number): number {
   const onRow = keyCode > NUMPAD_ZERO && keyCode <= NUMPAD_ZERO + 9 ? keyCode - NUMPAD_ZERO + DIGIT_ZERO : keyCode;
-  return [EXTRA_CONTROLS.pick1, EXTRA_CONTROLS.pick2, EXTRA_CONTROLS.pick3].findIndex((pick) => pick.keys.some((key) => keyCodeOf(key) === onRow));
+  const { pick1, pick2, pick3 } = ownControls('drift', EXTRA_CONTROLS);
+  return [pick1, pick2, pick3].findIndex(({ keys = [] }) => keys.some((key) => [keyCode, onRow].includes(keyCodeOf(key) ?? -1)));
 }
 
 /** The gamepad buttons that walk through a panel, read as presses rather than holds. */

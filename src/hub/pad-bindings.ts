@@ -8,8 +8,9 @@ import {
   type RebindableAction,
   updateSettings,
 } from '../../shared/settings';
-import { ACTION_NAMES, nextPadPress, padAssignMessage } from './binding-decisions';
+import { ACTION_NAMES, padAssignMessage } from './binding-decisions';
 import { replaceKeepingFocus } from './keep-focus';
+import { REBIND_EVENT, waitForPadButton } from './pad-press';
 
 /**
  * Wires up the "Gamepad controls" section of the settings dialog: each action shows its gamepad
@@ -20,24 +21,12 @@ export function initPadPanel(): void {
   const dialog = document.querySelector<HTMLDialogElement>('#settings')!;
   const list = dialog.querySelector<HTMLTableSectionElement>('#pad-bindings')!;
   const noteEl = dialog.querySelector<HTMLParagraphElement>('#pad-binding-note')!;
-  /** The action waiting for a button, and the buttons that were already down when it started waiting. */
-  let listening: { action: RebindableAction; held: Set<string> } | null = null;
+  /** The action waiting for a button. */
+  let listening: { action: RebindableAction } | null = null;
 
   const note = (text: string) => {
     noteEl.textContent = text;
     noteEl.hidden = text === '';
-  };
-
-  /** Every button currently pressed, as "<pad>:<button>", so two pads never get confused. */
-  const pressedNow = (): Set<string> => {
-    const down = new Set<string>();
-    for (const pad of navigator.getGamepads?.() ?? []) {
-      if (!pad?.connected) continue;
-      pad.buttons.forEach((b, i) => {
-        if (b.pressed) down.add(`${pad.index}:${i}`);
-      });
-    }
-    return down;
   };
 
   const render = () => {
@@ -80,32 +69,25 @@ export function initPadPanel(): void {
     updateSettings({ padBindings });
   };
 
-  const poll = () => {
-    if (!listening) return;
-    if (!dialog.open) {
-      listening = null;
-      return;
-    }
-    // A button already down has to be let go before it can count as a press.
-    const { held, button } = nextPadPress(listening.held, pressedNow());
-    listening.held = held;
-    if (button !== null) {
-      const { action } = listening;
-      listening = null;
-      assign(action, button);
-      render();
-      return;
-    }
-    requestAnimationFrame(poll);
-  };
-
   const startListening = (action: RebindableAction) => {
-    const already = listening !== null;
-    listening = { action, held: pressedNow() };
+    dialog.dispatchEvent(new Event(REBIND_EVENT));
+    const mine = (listening = { action });
     render();
     note('getGamepads' in navigator ? '' : 'This browser cannot read gamepads.');
-    if (!already) requestAnimationFrame(poll);
+    waitForPadButton(
+      () => listening === mine && dialog.open,
+      (button) => {
+        listening = null;
+        assign(action, button);
+        render();
+      },
+    );
   };
+  dialog.addEventListener(REBIND_EVENT, () => {
+    if (!listening) return;
+    listening = null;
+    render();
+  });
 
   // Escape cancels, without also closing the dialog.
   window.addEventListener(

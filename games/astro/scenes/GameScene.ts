@@ -48,6 +48,7 @@ import {
 import { trophiesFor } from '../../../shared/achievements';
 import { ArcadeControls } from '../../../shared/controls';
 import { frameSeconds } from '../../../shared/frame';
+import { ownControls } from '../../../shared/own-controls';
 import { PauseController } from '../../../shared/pause';
 import { dailyOutcome, type DailyRun, dailyRunFrom, type Dice, diceFor } from '../../../shared/rng';
 import { endRun, SCENE } from '../../../shared/scenes';
@@ -147,7 +148,7 @@ export class GameScene extends Phaser.Scene {
     this.waveText = this.add.text(WIDTH - 20, 24, '', { ...style, fontSize: '12px' }).setOrigin(1, 0.5).setDepth(100);
     if (this.daily) dailyHudLabel(this, 20, 10, GAME_ID, this.daily, { depth: 100 });
 
-    this.controls = new ArcadeControls<Extra>(this, EXTRA_CONTROLS);
+    this.controls = new ArcadeControls<Extra>(this, ownControls(GAME_ID, EXTRA_CONTROLS));
     this.pause = new PauseController(this, this.controls, { canPause: () => !this.over });
 
     if (isTouchDevice()) {

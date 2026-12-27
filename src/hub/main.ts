@@ -13,6 +13,7 @@ import { escapeHtml } from './html';
 import { initInstallPrompt } from './install';
 import { replaceKeepingFocus } from './keep-focus';
 import { initHubNavigation } from './navigation';
+import { initGameBindings } from './game-bindings';
 import { initPadPanel } from './pad-bindings';
 import { initSettingsPanel } from './settings-panel';
 import { initTrophiesPanel } from './trophies-panel';
@@ -180,7 +181,7 @@ const initSuggestions = () => {
   showSuggestions();
 };
 // Everything else is wired up after the grid is on screen, and a part that fails must never hide the games.
-for (const init of [initInstallPrompt, initDaily, initSuggestions, initSettingsPanel, initPadPanel, initDataPanel, initTrophiesPanel, initHubNavigation]) {
+for (const init of [initInstallPrompt, initDaily, initSuggestions, initSettingsPanel, initPadPanel, initGameBindings, initDataPanel, initTrophiesPanel, initHubNavigation]) {
   try {
     init();
   } catch (err) {
