@@ -250,13 +250,13 @@ function start(): void {
     if (detail) lines.push(sentence(detail));
     const beatResult = takeBeatResult(score);
     if (beatResult) lines.push(sentence(beatResult));
-    else if (assisted) lines.push(`Assist best ${getAssistScores(GAME)[0]?.score ?? score}`);
+    if (assisted) lines.push(`Assist best ${getAssistScores(GAME)[0]?.score ?? score}`);
     else {
       // Not a record, but a run that made the game's top scores still gets a mention.
       if (!isRecord && rank > 1) lines.push(`No. ${rank} in your top ${TOP_SIZE}`);
       lines.push(...(isRecord ? ['New best'] : bestLine()));
+      if (earned.length > 0) lines.push(`Trophies: ${earned.map((trophy) => trophy.title).join(', ')}`);
     }
-    if (!assisted && earned.length > 0) lines.push(`Trophies: ${earned.map((trophy) => trophy.title).join(', ')}`);
     setMode('over');
     // An assisted run is not the day's result, so its shared text does not claim to be.
     const day = assisted ? undefined : daily?.day;

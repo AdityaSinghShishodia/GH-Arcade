@@ -6,9 +6,9 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 
 ### Added
 
-- Shared result links include the score to beat (`?beat=<score>`), shown on the menu and as the outcome on the game-over screen for one run without affecting saved records.
 - Neon Pong, Neon Snake and Star Siege: choose PHONES on the title or pause screen to add a phone for either player or both. Player 1 can also play solo, against the CPU or in a daily challenge. Off until the site names a pairing service in `shared/phone-host.ts`.
 - Hub: several filters can be on at once, and only games that match all of them are shown. On a gamepad, LB and RB go along the filters and A turns one on or off.
+- Shared result links include the score to beat (`?beat=<score>`), shown on the menu and as the outcome on the game-over screen for one run without affecting saved records.
 - Hub: a Not played filter, a line with games to try next based on what you play most, and a Surprise me button that opens one you have not played. The trophy for playing every game shows how far you are.
 - Hub: the cards of Neon Mines and Neon Nonogram show Continue while an unfinished board is saved, and open on it.
 - Drift Rig has a Daily mode: the same asteroid field and the same enemies for everyone on a given date, with its own best, streak and shared link.

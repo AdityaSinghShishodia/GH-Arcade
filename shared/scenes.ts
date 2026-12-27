@@ -294,8 +294,9 @@ export class ArcadeGameOverScene extends Phaser.Scene {
 
     const outcome = takeBeatResult(data.score);
     if (outcome) {
-      neonText(this, width / 2, 315, outcome, 16, NEON.yellow);
+      neonText(this, width / 2, 315, isRecord ? `${outcome}   NEW HIGH SCORE!` : outcome, 16, NEON.yellow);
       announce(outcome);
+      if (isRecord) announce('NEW HIGH SCORE');
     } else if (isRecord) {
       const record = neonText(this, width / 2, 315, 'NEW HIGH SCORE!', 18, NEON.yellow);
       announce('NEW HIGH SCORE');

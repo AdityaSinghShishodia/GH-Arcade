@@ -424,8 +424,7 @@ describe('shared score-to-beat links', () => {
 
     const over = Object.assign(new ArcadeGameOverScene(), uiScene());
     over.create({ gameId: 'stack', score: 5000 });
-    expect(ui.texts).toContain(`${(7400).toLocaleString()} SHORT`);
-    expect(ui.texts).not.toContain('NEW HIGH SCORE!');
+    expect(ui.texts).toContain(`${(7400).toLocaleString()} SHORT   NEW HIGH SCORE!`);
     expect(ui.texts.some((t) => t.includes('BEST '))).toBe(false);
     expect(replaceState).toHaveBeenCalledTimes(1);
     expect(location.search).toBe('?mode=daily&day=2026-11-13');
@@ -454,7 +453,12 @@ describe('shared score-to-beat links', () => {
     installLocation('?beat=12400');
     const over = Object.assign(new ArcadeGameOverScene(), uiScene());
     over.create({ gameId: 'stack', score: 15000 });
+    expect(ui.texts).toContain('YOU BEAT IT   NEW HIGH SCORE!');
+
+    // Beating the friend but not the player's own best says only that.
+    clearUi();
+    installLocation('?beat=12400');
+    over.create({ gameId: 'stack', score: 13000 });
     expect(ui.texts).toContain('YOU BEAT IT');
-    expect(ui.texts).not.toContain('NEW HIGH SCORE!');
   });
 });
