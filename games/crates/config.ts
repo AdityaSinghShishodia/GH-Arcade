@@ -24,6 +24,8 @@ export const SOLVED_MS = 1400;
 
 /** A hint search gives up after looking at this many positions, */
 export const HINT_LIMIT = 150_000;
+/** after storing this many positions, */
+export const HINT_MAX_NODES = 300_000;
 /** or after this many ms of work. */
 export const HINT_MAX_MS = 3000;
 /** It works for this many ms of each frame, so the game stays responsive while it thinks. */
