@@ -25,6 +25,7 @@ export class MenuScene extends Phaser.Scene {
       help: `Flippers: ${helpKeys(['left', 'right'], 'left / right, A D')}, ${own.key('flipL', 'Z')} ${own.key('flipR', '/')}, ${own.button('flipL', 'LB')} ${own.button('flipR', 'RB')}, or hold each side of the screen\nLaunch: hold ${helpKeys('action', 'Space')} / ${helpKeys('down', 'Down')} / A and release    Pause: ${helpKeys('pause', 'P')} / Start`,
       // One choice per table. They share the best score above: every table has the same parts worth the same points.
       modes: TABLES.map((table) => ({ label: table.label, data: { table: table.id } })),
+      turns: true,
     });
   }
 

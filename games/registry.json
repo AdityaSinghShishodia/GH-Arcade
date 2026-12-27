@@ -124,7 +124,8 @@
     "description": "Two glowing tables of bumpers, slingshots, drop targets and rollover lanes. Build the multiplier to x5 across three balls.",
     "tags": [
       "arcade",
-      "action"
+      "action",
+      "2-player"
     ],
     "accent": "#ff2e97",
     "controls": "Left / right / hold sides / gamepad",
@@ -255,7 +256,8 @@
     "tags": [
       "memory",
       "casual",
-      "daily"
+      "daily",
+      "2-player"
     ],
     "accent": "#ff5ecb",
     "controls": "Arrows / WASD / d-pad, or tap a pad",

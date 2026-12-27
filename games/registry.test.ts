@@ -104,6 +104,18 @@ describe('daily challenge tag', () => {
   });
 });
 
+describe('2-player tag', () => {
+  const menuOf = (slug: string) => [resolve(gamesDir, slug, 'scenes', 'MenuScene.ts'), resolve(gamesDir, slug, 'main.ts')].find((file) => existsSync(file))!;
+
+  it('is on every game whose menu offers TURNS', () => {
+    const offering = games
+      .filter((g) => /\bturns:\s*true\b/.test(readFileSync(menuOf(g.slug), 'utf8')))
+      .map((g) => g.slug);
+    expect(offering).toEqual(expect.arrayContaining(['stack', 'pinball', 'echo']));
+    for (const slug of offering) expect(games.find((g) => g.slug === slug)!.tags, slug).toContain('2-player');
+  });
+});
+
 describe('README project layout', () => {
   it('lists every game folder', () => {
     const readme = readFileSync(resolve(gamesDir, '..', 'README.md'), 'utf8');
