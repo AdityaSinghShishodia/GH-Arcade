@@ -79,7 +79,7 @@ function isCarried(key: string): boolean {
 
 /** Why a value is not acceptable for its key, or null if it is fine. */
 function problemWith(key: string, value: unknown): string | null {
-  if (!isCarried(key)) return `"${key}" is not something the arcade saves`;
+  if (!isCarried(key)) return `"${key.length > 40 ? `${key.slice(0, 40)}...` : key}" is not something the arcade saves`;
   // Best scores were once saved per game under "<slug>:highscore". Backups from then still restore;
   // the stats module folds those keys into the trophies save on the next load.
   if (HIGH_SCORE.test(key) || DAILY_SCORE.test(key)) {
@@ -128,7 +128,7 @@ function failed(before: [string, string][] | null, verb: string): ImportResult {
 
 /** Checks a whole backup file before anything is written. Returns its entries, or why it cannot be used. */
 function check(raw: unknown): { ok: true; entries: [string, unknown][] } | { ok: false; reason: string } {
-  if (!isRecord(raw) || raw.app !== APP || !isRecord(raw.data)) return { ok: false, reason: 'This is not a GH Arcade backup file.' };
+  if (!isRecord(raw) || raw.app !== APP || !isRecord(raw.data)) return { ok: false, reason: 'This is not a GH Arcade backup.' };
   if (typeof raw.version !== 'number' || raw.version > BACKUP_VERSION) {
     return { ok: false, reason: 'This backup was made by a newer version of the arcade.' };
   }
@@ -150,6 +150,8 @@ export function importBackup(raw: unknown): ImportResult {
   const checked = check(raw);
   if (!checked.ok) return checked;
   const { entries } = checked;
+  // Nothing to put in place of what is here, so replacing would only erase it.
+  if (!entries.length) return { ok: false, reason: 'This backup is empty.' };
   let before: [string, string][] | null = null;
   try {
     before = snapshot();

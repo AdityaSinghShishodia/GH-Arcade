@@ -545,6 +545,20 @@ main {
 .data-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .data-actions .text-button { margin-top: 0; }
 
+.backup-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.backup-box[hidden] { display: none; }
+.backup-box textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #08081a;
+  color: var(--fg);
+  font: 13px ui-monospace, monospace;
+  resize: vertical;
+}
+.backup-box textarea:focus-visible { border-color: var(--cyan); outline: none; }
+
 .panel-foot {
   display: flex;
   flex-wrap: wrap;

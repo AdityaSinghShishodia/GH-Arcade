@@ -83,6 +83,7 @@ describe('importBackup', () => {
     ['an array', [1, 2]],
     ['another app', { app: 'other', version: 1, data: {} }],
     ['missing data', { app: 'gh-arcade', version: 1 }],
+    ['an empty backup', { app: 'gh-arcade', version: 1, data: {} }],
     ['a newer version', { app: 'gh-arcade', version: 99, data: {} }],
     ['a bad score', { app: 'gh-arcade', version: 1, data: { 'snake:highscore': 'lots' } }],
     ['a negative score', { app: 'gh-arcade', version: 1, data: { 'snake:highscore': -1 } }],
