@@ -1,7 +1,7 @@
 import type { GameEntry } from '../../games/registry';
 import { modeQuery } from '../../shared/modes';
 import { DAILY_MODE_LABEL, dayNumber } from '../../shared/rng';
-import { isRecord } from '../../shared/storage';
+import { isRecord, STORAGE_PREFIX } from '../../shared/storage';
 
 /**
  * The decisions behind the hub's game cards: their order, which one was played last, where a card
@@ -78,6 +78,25 @@ export function lastPlayedSlug(games: GameEntry[], statsFor: StatsFor): string |
 /** True for a saved board its game would offer on CONTINUE: a normal one, or today's daily (a daily of another day is dropped). */
 export function boardWaiting(saved: unknown, today: string): boolean {
   return isRecord(saved) && (saved.day === 0 || saved.day === dayNumber(today));
+}
+
+/**
+ * True when another tab's change to `key` can show on the hub: a full clear (`null`), the trophies and
+ * stats, any game's daily record, or an unfinished board that starts or stops waiting. Boards are saved
+ * on every move, so the moves in between must not redraw the cards.
+ */
+export function shouldRenderForStorage(
+  key: string | null,
+  unfinishedKeys: readonly string[],
+  waiting: (storageKey: string) => boolean,
+  wasWaiting: ReadonlyMap<string, boolean>,
+): boolean {
+  if (key === null) return true;
+  if (!key.startsWith(STORAGE_PREFIX)) return false;
+  const shortKey = key.slice(STORAGE_PREFIX.length);
+  if (shortKey === 'trophies' || shortKey.endsWith(':daily')) return true;
+  if (unfinishedKeys.includes(shortKey)) return waiting(shortKey) !== (wasWaiting.get(shortKey) ?? false);
+  return false;
 }
 
 /**

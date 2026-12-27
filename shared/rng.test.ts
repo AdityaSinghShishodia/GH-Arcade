@@ -275,6 +275,25 @@ describe('daily history', () => {
     expect([...storage.data.keys()].sort()).toEqual(['gh-arcade:hop:daily', 'gh-arcade:stack:daily']);
   });
 
+  it('scans storage once across repeated daily history reads for multiple games', () => {
+    const storage = installMemoryStorage({
+      'gh-arcade:stack:daily:2026-11-11': '900',
+      'gh-arcade:hop:daily:2026-11-12': '33',
+      'gh-arcade:snake:daily': JSON.stringify({ '2026-11-13': 50 }),
+      'unrelated:key': '1',
+    });
+    const keySpy = vi.spyOn(storage, 'key');
+    const totalKeys = storage.length;
+    expect(getDailyHistory('stack')).toEqual({ '2026-11-11': 900 });
+    expect(getDailyHistory('stack')).toEqual({ '2026-11-11': 900 });
+    expect(getDailyBest('hop', '2026-11-12')).toBe(33);
+    expect(playedDaily('snake', '2026-11-13')).toBe(true);
+    expect(getDailyHistory('runner')).toEqual({});
+    expect(dailyStreak('stack', '2026-11-11')).toBe(1);
+    expect(arcadeDailyStreak(['stack', 'hop', 'snake'], '2026-11-13')).toBe(3);
+    expect(keySpy).toHaveBeenCalledTimes(totalKeys);
+  });
+
   it('ignores malformed saved entries', () => {
     installMemoryStorage({ 'gh-arcade:hop:daily': JSON.stringify({ '2026-11-12': 'lots', tomorrow: 5, '2026-11-13': -2, '2026-11-14': 80 }) });
     expect(getDailyHistory('hop')).toEqual({ '2026-11-14': 80 });

@@ -5,7 +5,7 @@ import { gameToSaved } from '../../games/mines/saved';
 import type { GameEntry } from '../../games/registry';
 import { GAME_MANIFESTS } from '../../shared/game-manifests';
 import { createRng } from '../../shared/rng';
-import { boardWaiting, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NEW_FOR_DAYS, NOT_PLAYED, passesFilters, sorted, type StatsFor, validFilters, validSort } from './cards';
+import { boardWaiting, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NEW_FOR_DAYS, NOT_PLAYED, passesFilters, shouldRenderForStorage, sorted, type StatsFor, validFilters, validSort } from './cards';
 
 describe('cardBest', () => {
   it('shows the arcade score, or nothing before a score', () => {
@@ -83,6 +83,63 @@ describe('boardWaiting', () => {
     reveal(mines.board, mines.start);
     for (const day of [null, '2026-12-27']) expect(boardWaiting(gameToSaved({ difficulty: 'easy', day, elapsedMs: 5, placedFlag: false, board: mines.board }), '2026-12-27')).toBe(true);
     expect(GAME_MANIFESTS.filter((m) => m.UNFINISHED_KEY).map((m) => m.slug)).toEqual(['mines', 'nonogram']);
+  });
+});
+
+describe('shouldRenderForStorage', () => {
+  const WATCHED = ['mines:board', 'nonogram:board'];
+
+  it('re-renders for clears, trophies and daily records only', () => {
+    const states = new Map<string, boolean>();
+    const check = (key: string | null) => shouldRenderForStorage(key, WATCHED, () => false, states);
+    for (const key of [null, 'gh-arcade:trophies', 'gh-arcade:snake:daily']) {
+      expect(check(key), String(key)).toBe(true);
+    }
+    for (const key of [
+      'other:trophies',
+      'gh-arcade:settings',
+      'gh-arcade:hub:tag',
+      'gh-arcade:hub:sort',
+      'gh-arcade:mines:best-times',
+      'gh-arcade:crates:custom',
+      'gh-arcade:persist-asked',
+      'gh-arcade:storage-check',
+      'gh-arcade:hub:ios-install-hint',
+      'gh-arcade:stack:daily:2026-11-12',
+    ]) {
+      expect(check(key), key).toBe(false);
+    }
+  });
+
+  it('re-renders when an unfinished board starts or ends, not on each saved move', () => {
+    const today = '2026-12-27';
+    const saved: Record<string, unknown> = {};
+    const waiting = (key: string) => boardWaiting(saved[key] ?? null, today);
+    const states = new Map(WATCHED.map((key) => [key, false]));
+    let renders = 0;
+    const onStorage = (key: string | null) => {
+      if (!shouldRenderForStorage(key, WATCHED, waiting, states)) return;
+      renders++;
+      for (const watched of WATCHED) states.set(watched, waiting(watched));
+    };
+
+    saved['nonogram:board'] = { day: 0, cells: [1] };
+    onStorage('gh-arcade:nonogram:board');
+    expect(renders).toBe(1);
+
+    saved['nonogram:board'] = { day: 0, cells: [1, 2] };
+    onStorage('gh-arcade:nonogram:board');
+    saved['nonogram:board'] = { day: 20261227, cells: [1, 2, 3] };
+    onStorage('gh-arcade:nonogram:board');
+    expect(renders).toBe(1);
+
+    delete saved['nonogram:board'];
+    onStorage('gh-arcade:nonogram:board');
+    expect(renders).toBe(2);
+
+    saved['mines:board'] = { day: 20261226 };
+    onStorage('gh-arcade:mines:board');
+    expect(renders).toBe(2);
   });
 });
 

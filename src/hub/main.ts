@@ -4,9 +4,9 @@ import { registerOffline } from '../../shared/pwa';
 import { getHighScore, getStats, trophyProgress, unplayedGames } from '../../shared/achievements';
 import { GAME_MANIFESTS } from '../../shared/game-manifests';
 import { DAILY_TAG, dailySeed, getDailyBest, playedDaily } from '../../shared/rng';
-import { loadJSON, saveJSON, STORAGE_PREFIX } from '../../shared/storage';
+import { loadJSON, saveJSON } from '../../shared/storage';
 import { initStorageNotice } from '../../shared/storage-notice';
-import { type BestLabel, boardWaiting, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NOT_PLAYED, passesFilters, type Sort, sorted, validFilters, validSort } from './cards';
+import { type BestLabel, boardWaiting, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NOT_PLAYED, passesFilters, shouldRenderForStorage, type Sort, sorted, validFilters, validSort } from './cards';
 import { initDailyBanner } from './daily-banner';
 import { initDataPanel } from './data-panel';
 import { escapeHtml } from './html';
@@ -45,11 +45,14 @@ const dailySlugs = new Set(games.filter((g) => g.tags.includes(DAILY_TAG)).map((
 const bestLabels: Record<string, BestLabel | undefined> = Object.fromEntries(GAME_MANIFESTS.map((manifest) => [manifest.slug, manifest.bestLabel]));
 
 const unfinishedKeys: Record<string, string | undefined> = Object.fromEntries(GAME_MANIFESTS.map((manifest) => [manifest.slug, manifest.UNFINISHED_KEY]));
+const watchedBoards = Object.values(unfinishedKeys).filter((key): key is string => key !== undefined);
+const boardStates = new Map<string, boolean>();
+const readBoardWaiting = (key: string): boolean => boardWaiting(loadJSON<unknown>(key, null), dailySeed());
 
 /** Whether a game has a board to carry on. */
 function hasUnfinished(slug: string): boolean {
   const key = unfinishedKeys[slug];
-  return key !== undefined && boardWaiting(loadJSON<unknown>(key, null), dailySeed());
+  return key !== undefined && readBoardWaiting(key);
 }
 
 /** Where a game opens from the hub: on its unfinished board, or else on today's daily challenge while that is waiting. */
@@ -130,6 +133,7 @@ function showFilters(unplayed: number): void {
 }
 
 function render(): void {
+  for (const key of watchedBoards) boardStates.set(key, readBoardWaiting(key));
   const unplayed = unplayedGames();
   // Its button goes with the last unplayed game, so the filter must not outlive it.
   if (!unplayed.length) active = active.filter((f) => f !== NOT_PLAYED);
@@ -192,7 +196,7 @@ for (const init of [initInstallPrompt, initDaily, initSuggestions, initSettingsP
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) render();
 });
-// Another tab finished a run, a daily or a reset: its bests, trophies and daily chips belong on these cards too.
+// Another tab finished a run, a daily or a reset, or started or ended a board: that belongs on these cards too.
 window.addEventListener('storage', (e) => {
-  if (e.key === null || e.key.startsWith(STORAGE_PREFIX)) render();
+  if (shouldRenderForStorage(e.key, watchedBoards, readBoardWaiting, boardStates)) render();
 });

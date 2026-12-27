@@ -20,6 +20,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Every Phaser game: Enter and Space work on the page's own buttons (Pause, Fullscreen, the rotate hint), and Enter follows the Arcade link, instead of acting in the game.
 - Drift Rig: the press that picks an upgrade, resumes or starts a run no longer fires the brake as well.
 - Drift Rig: 1, 2 and 3 pick an upgrade with the fire key held and on every keyboard layout, a held arrow key no longer spins the cards, and thrust and fire keys held through a pick keep working.
+- Hub: legacy daily scores are folded with one storage scan per page, and changes from another tab redraw the cards only for keys they show.
 - Drift Rig: the Sympathetic charge upgrade now hurts the enemies around a breaking rock. Before, it never damaged anything.
 - Neon Golf: pausing, losing the window's focus or losing the gamepad while charging a shot cancels it, instead of playing it on resume.
 - Drift Rig: enemies no longer appear on screen when the rig is away from the middle of the arena.
