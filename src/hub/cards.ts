@@ -82,9 +82,19 @@ export function cardHref(slug: string, dailyWaiting: boolean): string {
   return `games/${encodeURIComponent(slug)}/${dailyWaiting ? modeQuery(DAILY_MODE_LABEL) : ''}`;
 }
 
-/** The remembered tag filter, or null ("All") for a tag no game has any more or anything unexpected. */
-export function validTag(saved: unknown, games: GameEntry[]): string | null {
-  return typeof saved === 'string' && games.some((g) => g.tags.includes(saved)) ? saved : null;
+/** The filter for games not played yet, saved beside the tags. No tag has a space in front. */
+export const NOT_PLAYED = ' not-played';
+
+/** The remembered filters. Tags no game has any more are dropped, and so is anything unexpected. The hub used to save one tag, or null for "All". */
+export function validFilters(saved: unknown, games: GameEntry[]): string[] {
+  const list: unknown[] = Array.isArray(saved) ? saved : [saved];
+  const known = new Set([NOT_PLAYED, ...games.flatMap((g) => g.tags)]);
+  return [...new Set(list.filter((f): f is string => typeof f === 'string' && known.has(f)))];
+}
+
+/** True for a game that every chosen filter lets through; none chosen is "All". */
+export function passesFilters(game: GameEntry, filters: readonly string[], unplayed: readonly string[]): boolean {
+  return filters.every((f) => (f === NOT_PLAYED ? unplayed.includes(game.slug) : game.tags.includes(f)));
 }
 
 /** The remembered order, or registry order for anything unexpected. */

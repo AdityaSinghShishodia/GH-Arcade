@@ -298,7 +298,7 @@ Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pau
 <p align="center">
   <img src=".github/assets/hub.png" alt="The GH Arcade hub with game cabinets, tag filters, and Trophies and Settings buttons" width="100%" />
   <br />
-  <sub>The hub: every game gets a cabinet card, filterable by tag, with your best score on it once you've played.</sub>
+  <sub>The hub: every game gets a cabinet card, filterable by tags and by what you have not played, with your best score on it once you've played.</sub>
 </p>
 
 | Feature | Details |
@@ -310,7 +310,7 @@ Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pau
 | **Daily challenges** | Seventeen games have a Daily mode: the same run for everyone on a given UTC date, with its own best score and a streak. The hub counts down to the next one (midnight UTC), a card whose daily is still waiting opens straight on DAILY, and a shared result links back to it (`games/<slug>/?mode=daily`). <details><summary>What each daily shares</summary>Stack, Hop and Runner are seeded from the date. Snake shares its food and bonus stars, so runs match as long as players steer the same way. Astro Blaster and Star Siege share the rocks, saucer, alien fire and mothership. Lander shares its terrain, pads and wind; Mines and Match their boards; Bubbles its starting field, new rows and the bubbles it deals. Circuit shares its boards, Echo its pattern, Sky Guard its waves, Nonogram its puzzle and Glide its cavern.</details> |
 | **Pause menu and game over** | Every game pauses into a menu: resume, restart, settings (volume, sound, motion, colors and gamepad rumble), main menu or back to the arcade. Game over shows the trophies you just earned, with Play again, Menu and Arcade options. Drift Rig has shorter versions of both. |
 | **Page controls** | On-screen pause and fullscreen buttons, a loading indicator, and a hint to rotate your phone for games that play best in landscape. The screen stays on during a run, even when you play with a gamepad, and may sleep again once you pause or the run ends. |
-| **Couch-friendly hub** | Browse the cabinets with the arrow keys or a gamepad: <kbd>A</kbd> opens a game, <kbd>LB</kbd> <kbd>RB</kbd> switch filters, <kbd>Y</kbd> shows the trophies of the game you are on and <kbd>Start</kbd> opens settings. Panels work the same way, and <kbd>B</kbd> closes them. |
+| **Couch-friendly hub** | Browse the cabinets with the arrow keys or a gamepad: <kbd>A</kbd> opens a game, <kbd>LB</kbd> <kbd>RB</kbd> go along the filters (several can be on at once) and Surprise me, <kbd>Y</kbd> shows the trophies of the game you are on and <kbd>Start</kbd> opens settings. Panels work the same way, and <kbd>B</kbd> closes them. |
 | **Trophies and stats** | 102 trophies across the arcade, with plays and best scores per game in the Trophies panel. Saved on your device, no sign-up. |
 | **Settings and accessibility** | Volume, reduced motion (no shake or flashes), a colorblind-friendly palette, rebindable keys and gamepad buttons, gamepad rumble on impacts (can be turned off), and touch options: button size, a left-handed layout and vibration. |
 | **Zero-asset audio** | Sound effects are synthesized live with the Web Audio API, so there are no audio files to download. |

@@ -265,6 +265,11 @@ export function getTopScores(game: string): TopScore[] {
   return best > (list[0]?.score ?? 0) ? [{ score: best, at: 0 }, ...list].slice(0, TOP_SIZE) : list;
 }
 
+/** The games without a run at full speed yet, in the arcade's order. The trophy for playing every game waits for these. */
+export function unplayedGames(): string[] {
+  return GAME_SLUGS.filter((slug) => getStats(slug).plays <= (getStats(slug).assistedPlays ?? 0));
+}
+
 /** A game's highest scores in runs slowed by the speed assist, best first. */
 export function getAssistScores(game: string): TopScore[] {
   return save.assist[game] ?? [];
@@ -314,7 +319,7 @@ export function recordRun(game: string, runScore?: number): { isRecord: boolean;
   persist();
   // A game can have stats without a play (a best score kept through a reset), so count plays, not entries.
   const everyGame: ArcadeTrophyId = 'arcade.all';
-  if (GAME_SLUGS.every((slug) => getStats(slug).plays > (getStats(slug).assistedPlays ?? 0))) unlock(everyGame);
+  if (!unplayedGames().length) unlock(everyGame);
   return { isRecord, rank };
 }
 

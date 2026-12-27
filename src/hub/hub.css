@@ -182,6 +182,10 @@ main {
   border-color: var(--cyan);
 }
 
+/* The one a gamepad is on (src/hub/navigation.ts). */
+.toolbar .nav-focus,
+.next-daily .nav-focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
 .sort { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 
 .sort select {
@@ -222,10 +226,11 @@ main {
 .no-match { margin: 24px 0; color: var(--muted); }
 
 .next-daily { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.next-daily a { color: var(--cyan); }
+.next-daily a:hover { color: var(--fg); }
+.next-daily .text-button { margin: 0 0 0 6px; }
 .dailies-left { display: block; margin-top: 4px; }
 .dailies-left[hidden] { display: none; }
-.dailies-left a { color: var(--cyan); }
-.dailies-left a:hover { color: var(--fg); }
 
 .grid {
   list-style: none;

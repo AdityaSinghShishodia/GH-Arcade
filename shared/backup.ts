@@ -89,8 +89,10 @@ function problemWith(key: string, value: unknown): string | null {
   // A game's own records are also cleaned by the game when it reads them.
   if (key === 'settings' || key === 'trophies' || DAILY_RECORD.test(key) || isGameKey(key)) return isRecord(value) ? null : `"${key}" is not an object`;
   if (key === 'hub:sort') return typeof value === 'string' ? null : `"${key}" is not text`;
-  // The hub's tag filter: a tag, or null for "All".
-  if (key === 'hub:tag') return typeof value === 'string' || value === null ? null : `"${key}" is not a tag`;
+  // The hub's filters: a list of them, or from older versions one tag, or null for "All".
+  if (key === 'hub:tag') {
+    return value === null || (Array.isArray(value) ? value : [value]).every((tag) => typeof tag === 'string') ? null : `"${key}" is not a list of tags`;
+  }
   // hub:ios-install-hint
   return typeof value === 'boolean' ? null : `"${key}" is not true or false`;
 }

@@ -2,7 +2,7 @@
  * Couch-friendly hub navigation: arrow keys or a gamepad move between cabinet cards.
  *
  * Gamepad: d-pad / left stick move, A opens the game, B closes an open panel,
- * LB / RB switch tag filters, Y opens Trophies, Start opens Settings.
+ * LB / RB go along the filters and the Surprise me button, where A presses the one in focus, Y opens Trophies, Start opens Settings.
  *
  * Inside an open panel the gamepad works its controls: up / down move between them (scrolling the
  * panel on the way), left / right change a slider or a list, A presses a button or ticks a box.
@@ -48,7 +48,7 @@ function moveFocus(dx: number, dy: number): boolean {
 }
 
 function focusCard(card: HTMLAnchorElement): void {
-  cards().forEach((c) => c.classList.remove('nav-focus'));
+  clearGridFocus();
   // A class as well as :focus-visible, because focus moved by a gamepad isn't always "visible" to the browser.
   card.classList.add('nav-focus');
   card.focus({ preventScroll: true });
@@ -163,11 +163,24 @@ function activatePanelControl(dialog: HTMLDialogElement): void {
   ) el.click();
 }
 
-function cycleFilter(dir: number): void {
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#filters button')];
+/** The buttons above the grid that a gamepad can reach. */
+const ABOVE_GRID = '#filters button, #surprise';
+
+/** Moves the focus along the buttons above the grid, around the ends. */
+function moveAboveGrid(dir: number): void {
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(ABOVE_GRID)].filter((b) => b.getClientRects().length > 0);
   if (!buttons.length) return;
-  const current = buttons.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
-  buttons[(current + dir + buttons.length) % buttons.length].click();
+  const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+  clearGridFocus();
+  const next = buttons[current < 0 ? (dir > 0 ? 0 : buttons.length - 1) : (current + dir + buttons.length) % buttons.length];
+  next.classList.add('nav-focus');
+  next.focus({ preventScroll: true });
+  next.scrollIntoView({ block: 'nearest' });
+}
+
+/** Takes the gamepad's highlight off the page behind the panels. */
+function clearGridFocus(): void {
+  document.querySelectorAll('main .nav-focus').forEach((el) => el.classList.remove('nav-focus'));
 }
 
 function openFocusedTrophies(): void {
@@ -191,7 +204,7 @@ export function initHubNavigation(): void {
   });
   // Mouse or touch use drops the gamepad highlight so it doesn't linger.
   document.addEventListener('pointerdown', () => {
-    cards().forEach((c) => c.classList.remove('nav-focus'));
+    clearGridFocus();
     clearPanelFocus();
   });
   // Each panel starts from its first control again the next time it opens.
@@ -255,11 +268,11 @@ export function initHubNavigation(): void {
       if (!dialog) {
         if (pressed('a')) {
           const active = document.activeElement as HTMLElement | null;
-          if (active?.classList.contains('card-link')) active.click();
+          if (active?.matches(`.card-link, ${ABOVE_GRID}`)) active.click();
           else moveFocus(0, 0);
         }
-        if (pressed('lb')) cycleFilter(-1);
-        if (pressed('rb')) cycleFilter(1);
+        if (pressed('lb')) moveAboveGrid(-1);
+        if (pressed('rb')) moveAboveGrid(1);
         if (pressed('y')) openFocusedTrophies();
         if (pressed('start')) document.querySelector<HTMLButtonElement>('#open-settings')?.click();
       }
@@ -287,7 +300,8 @@ export function initHubNavigation(): void {
     const d: Record<string, [number, number]> = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
     const [dx, dy] = d[dir];
     const dialog = openDialog();
-    if (!dialog) moveFocus(dx, dy);
+    if (!dialog && dx && document.activeElement?.matches(ABOVE_GRID)) moveAboveGrid(dx);
+    else if (!dialog) moveFocus(dx, dy);
     else if (dy) movePanelFocus(dialog, dy);
     else adjustPanelControl(dx);
   };

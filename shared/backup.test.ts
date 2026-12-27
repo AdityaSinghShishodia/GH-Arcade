@@ -134,8 +134,8 @@ describe('importBackup', () => {
 });
 
 describe('the hub tag filter in a backup', () => {
-  it('round-trips a chosen tag and "All"', () => {
-    for (const tag of ['"2-player"', 'null']) {
+  it('round-trips the chosen filters, and the one tag or "All" of older versions', () => {
+    for (const tag of ['["2-player","daily"]', '[]', '"2-player"', 'null']) {
       const storage = installMemoryStorage({ 'gh-arcade:hub:tag': tag });
       const backup = JSON.parse(JSON.stringify(exportBackup()));
       storage.clear();
@@ -146,8 +146,7 @@ describe('the hub tag filter in a backup', () => {
 
   it('rejects a tag that is not text', () => {
     installMemoryStorage();
-    const result = importBackup({ app: 'gh-arcade', version: 1, data: { 'hub:tag': 7 } });
-    expect(result.ok).toBe(false);
+    for (const tag of [7, ['daily', 7]]) expect(importBackup({ app: 'gh-arcade', version: 1, data: { 'hub:tag': tag } }).ok).toBe(false);
   });
 });
 

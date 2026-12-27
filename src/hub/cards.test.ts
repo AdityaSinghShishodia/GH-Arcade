@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { GameEntry } from '../../games/registry';
-import { cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NEW_FOR_DAYS, sorted, type StatsFor, validSort, validTag } from './cards';
+import { cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NEW_FOR_DAYS, NOT_PLAYED, passesFilters, sorted, type StatsFor, validFilters, validSort } from './cards';
 
 describe('cardBest', () => {
   it('shows the arcade score, or nothing before a score', () => {
@@ -80,15 +80,13 @@ describe('cardHref', () => {
 });
 
 describe('remembered choices', () => {
-  it('keeps a tag some game still has', () => {
-    expect(validTag('daily', GAMES)).toBe('daily');
+  it('keeps the filters that still mean something, once each', () => {
+    expect(validFilters(['daily', NOT_PLAYED, 'retired', 7, 'daily'], GAMES)).toEqual(['daily', NOT_PLAYED]);
   });
 
-  it('falls back to All for a tag no game has, or anything that is not a tag', () => {
-    expect(validTag('retired', GAMES)).toBeNull();
-    expect(validTag(null, GAMES)).toBeNull();
-    expect(validTag(7, GAMES)).toBeNull();
-    expect(validTag(['daily'], GAMES)).toBeNull();
+  it('still reads the one tag, or "All", that was saved before', () => {
+    expect(validFilters('daily', GAMES)).toEqual(['daily']);
+    for (const saved of [null, 'retired', 7, { daily: true }]) expect(validFilters(saved, GAMES)).toEqual([]);
   });
 
   it('keeps a known sort and falls back to featured for anything else', () => {
@@ -96,6 +94,22 @@ describe('remembered choices', () => {
     expect(validSort('bogus')).toBe('featured');
     expect(validSort(null)).toBe('featured');
     expect(validSort(2)).toBe('featured');
+  });
+});
+
+describe('passesFilters', () => {
+  const shown = (...filters: string[]) => slugs(GAMES.filter((g) => passesFilters(g, filters, ['hop', 'astro'])));
+
+  it('shows everything without a filter, and only what matches all of several', () => {
+    expect(shown()).toEqual(slugs(GAMES));
+    expect(shown('daily')).toEqual(['snake', 'hop']);
+    expect(shown('daily', 'classic')).toEqual(['snake']);
+    expect(shown('classic', 'shooter')).toEqual([]);
+  });
+
+  it('lists the games not played yet, alone or with a tag', () => {
+    expect(shown(NOT_PLAYED)).toEqual(['hop', 'astro']);
+    expect(shown(NOT_PLAYED, 'daily')).toEqual(['hop']);
   });
 });
 

@@ -28,7 +28,7 @@
     <main>
       <div class="toolbar">
         <h2 class="section-title">Cabinets <span id="game-count" class="count"></span></h2>
-        <div id="filters" class="filters" role="group" aria-label="Filter by tag"></div>
+        <div id="filters" class="filters" role="group" aria-label="Filter the games"></div>
         <label class="search">
           <span class="visually-hidden">Search games</span>
           <input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" enterkeyhint="search" />
@@ -44,12 +44,13 @@
         </label>
       </div>
       <p id="next-daily" class="next-daily" hidden></p>
+      <p id="try-next" class="next-daily" hidden><span></span> <button id="surprise" class="text-button" type="button">Surprise me</button></p>
       <ul id="game-grid" class="grid"></ul>
-      <p id="no-match" class="no-match" role="status" hidden>No games match. Press Esc to clear the search.</p>
+      <p id="no-match" class="no-match" role="status" hidden>No games match. Clear the search, or choose All to drop the filters.</p>
     </main>
 
     <footer class="footer">
-      <p class="nav-tip">Tip: browse with the arrow keys or a gamepad, and press Enter or A to play.</p>
+      <p class="nav-tip">Tip: browse with the arrow keys or a gamepad, and press Enter or A to play. LB and RB go to the filters.</p>
       <a href="https://github.com/TMHSDigital/GH-Arcade">Source on GitHub</a> · <a href="./licenses.txt">Licenses</a>
     </footer>
 

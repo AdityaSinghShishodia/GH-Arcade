@@ -1,12 +1,12 @@
 import './hub.css';
 import { GAMES, type GameEntry, thumbnailUrl } from '../../games/registry';
 import { registerOffline } from '../../shared/pwa';
-import { getHighScore, getStats, trophyProgress } from '../../shared/achievements';
+import { getHighScore, getStats, trophyProgress, unplayedGames } from '../../shared/achievements';
 import { GAME_MANIFESTS } from '../../shared/game-manifests';
 import { DAILY_TAG, getDailyBest, playedDaily } from '../../shared/rng';
 import { loadJSON, saveJSON, STORAGE_PREFIX } from '../../shared/storage';
 import { initStorageNotice } from '../../shared/storage-notice';
-import { type BestLabel, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, type Sort, sorted, validSort, validTag } from './cards';
+import { type BestLabel, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NOT_PLAYED, passesFilters, type Sort, sorted, validFilters, validSort } from './cards';
 import { initDailyBanner } from './daily-banner';
 import { initDataPanel } from './data-panel';
 import { escapeHtml } from './html';
@@ -16,6 +16,7 @@ import { initHubNavigation } from './navigation';
 import { initPadPanel } from './pad-bindings';
 import { initSettingsPanel } from './settings-panel';
 import { initTrophiesPanel } from './trophies-panel';
+import { initTryNext } from './try-next';
 
 // Filled in by vite.config.ts: a version for each thumbnail in public/, keyed by its path there.
 declare const __THUMBNAIL_VERSIONS__: Record<string, string>;
@@ -31,14 +32,19 @@ const sortSelect = document.querySelector<HTMLSelectElement>('#sort')!;
 const searchInput = document.querySelector<HTMLInputElement>('#search')!;
 const noMatch = document.querySelector<HTMLParagraphElement>('#no-match')!;
 
-// The chosen tag and order are remembered, so they are still on after a game (src/hub/cards.ts
+// The chosen filters and order are remembered, so they are still on after a game (src/hub/cards.ts
 // decides what to do with anything unexpected in storage).
-let activeTag = validTag(loadJSON<unknown>('hub:tag', null), games);
+let active = validFilters(loadJSON<unknown>('hub:tag', null), games);
 let sort: Sort = validSort(loadJSON<unknown>('hub:sort', 'featured'));
+
+const dailySlugs = new Set(games.filter((g) => g.tags.includes(DAILY_TAG)).map((g) => g.slug));
 
 // Games whose arcade score is not what a player would call their best (Golf's is a points total)
 // word it themselves through bestLabel in their trophies.ts.
 const bestLabels: Record<string, BestLabel | undefined> = Object.fromEntries(GAME_MANIFESTS.map((manifest) => [manifest.slug, manifest.bestLabel]));
+
+/** Where a game opens from the hub: on today's daily challenge while that is waiting. */
+const hrefOf = (slug: string): string => cardHref(slug, dailySlugs.has(slug) && !playedDaily(slug));
 
 function card(game: GameEntry, isLastPlayed: boolean): HTMLLIElement {
   const li = document.createElement('li');
@@ -51,11 +57,11 @@ function card(game: GameEntry, isLastPlayed: boolean): HTMLLIElement {
   const trophyLabel = `Trophies ${trophies.unlocked}/${trophies.total}`;
   // Games with a daily challenge say whether today's has been played (the day is the UTC date, as in the games).
   // A day counts as played from its first finished run, even one that scored nothing.
-  const hasDaily = game.tags.includes(DAILY_TAG);
+  const hasDaily = dailySlugs.has(game.slug);
   const dailyDone = hasDaily && playedDaily(game.slug);
   const dailyWaiting = hasDaily && !dailyDone;
   li.innerHTML = `
-    <a class="card-link" href="${cardHref(game.slug, dailyWaiting)}">
+    <a class="card-link" href="${hrefOf(game.slug)}">
       <div class="card-art" aria-hidden="true">${
         game.thumbnail
           ? `<img src="${escapeHtml(thumbnailUrl(game.thumbnail, __THUMBNAIL_VERSIONS__))}" alt="" loading="lazy" decoding="async" />`
@@ -83,12 +89,41 @@ function card(game: GameEntry, isLastPlayed: boolean): HTMLLIElement {
   return li;
 }
 
-// Brings the line about today's dailies up to date; set once that line is wired up (initDaily below).
+// Bring the lines above the grid up to date; set once those are wired up (initDaily and initSuggestions below).
 let showDailies = (): void => undefined;
+let showSuggestions = (): void => undefined;
+
+/** One button per filter, plus "All". Several can be on at once, and a game has to match all of them. */
+const filterButtons = new Map<string | null, HTMLButtonElement>();
+const tags = [...new Set(games.flatMap((g) => g.tags))].sort();
+for (const filter of [null, ...tags, NOT_PLAYED]) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = filter ?? 'All';
+  b.addEventListener('click', () => {
+    if (filter === null) active = [];
+    else active = active.includes(filter) ? active.filter((f) => f !== filter) : [...active, filter];
+    saveJSON('hub:tag', active);
+    render();
+  });
+  filterButtons.set(filter, b);
+}
+filters.replaceChildren(...filterButtons.values());
+
+/** Shows which filters are on. "Not played" counts the games left and is gone once there are none. */
+function showFilters(unplayed: number): void {
+  for (const [filter, b] of filterButtons) b.setAttribute('aria-pressed', String(filter === null ? !active.length : active.includes(filter)));
+  const notPlayed = filterButtons.get(NOT_PLAYED)!;
+  notPlayed.textContent = `Not played (${unplayed})`;
+  notPlayed.hidden = unplayed === 0;
+}
 
 function render(): void {
-  const tagged = activeTag ? games.filter((g) => g.tags.includes(activeTag!)) : games;
-  const visible = sorted(tagged.filter((g) => matchesSearch(g, searchInput.value)), sort, getStats);
+  const unplayed = unplayedGames();
+  // Its button goes with the last unplayed game, so the filter must not outlive it.
+  if (!unplayed.length) active = active.filter((f) => f !== NOT_PLAYED);
+  showFilters(unplayed.length);
+  const visible = sorted(games.filter((g) => passesFilters(g, active, unplayed) && matchesSearch(g, searchInput.value)), sort, getStats);
   const last = lastPlayedSlug(games, getStats);
   replaceKeepingFocus(
     grid,
@@ -97,9 +132,10 @@ function render(): void {
   count.textContent = `(${visible.length})`;
   noMatch.hidden = visible.length > 0;
   showDailies();
+  showSuggestions();
 }
 
-// Search narrows the grid as you type, on top of the tag filter. "/" jumps to the box and Esc clears it.
+// Search narrows the grid as you type, on top of the filters. "/" jumps to the box and Esc clears it.
 searchInput.addEventListener('input', render);
 searchInput.addEventListener('keydown', (e) => {
   if (e.key !== 'Escape' || !searchInput.value) return;
@@ -113,26 +149,6 @@ document.addEventListener('keydown', (e) => {
   searchInput.focus();
 });
 
-function renderFilters(): void {
-  const tags = [...new Set(games.flatMap((g) => g.tags))].sort();
-  if (tags.length < 2) return; // Not worth a filter bar yet.
-  const make = (label: string, tag: string | null) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    b.setAttribute('aria-pressed', String(activeTag === tag));
-    b.addEventListener('click', () => {
-      activeTag = tag;
-      saveJSON('hub:tag', tag);
-      filters.querySelectorAll('button').forEach((el) => el.setAttribute('aria-pressed', 'false'));
-      b.setAttribute('aria-pressed', 'true');
-      render();
-    });
-    return b;
-  };
-  filters.replaceChildren(make('All', null), ...tags.map((t) => make(t, t)));
-}
-
 sortSelect.value = sort;
 sortSelect.addEventListener('change', () => {
   sort = validSort(sortSelect.value);
@@ -140,7 +156,6 @@ sortSelect.addEventListener('change', () => {
   render();
 });
 
-renderFilters();
 render();
 // Trophies can be reset in their dialog, which changes the chips on the cards.
 document.querySelector('#trophies')?.addEventListener('close', render);
@@ -150,8 +165,12 @@ const initDaily = () => {
   const dailyGames = games.filter((g) => g.tags.includes(DAILY_TAG));
   if (dailyGames.length) showDailies = initDailyBanner(render, dailyGames);
 };
+const initSuggestions = () => {
+  showSuggestions = initTryNext(games, getStats, hrefOf);
+  showSuggestions();
+};
 // Everything else is wired up after the grid is on screen, and a part that fails must never hide the games.
-for (const init of [initInstallPrompt, initDaily, initSettingsPanel, initPadPanel, initDataPanel, initTrophiesPanel, initHubNavigation]) {
+for (const init of [initInstallPrompt, initDaily, initSuggestions, initSettingsPanel, initPadPanel, initDataPanel, initTrophiesPanel, initHubNavigation]) {
   try {
     init();
   } catch (err) {

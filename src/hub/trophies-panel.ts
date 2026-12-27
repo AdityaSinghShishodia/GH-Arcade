@@ -2,7 +2,7 @@ import { GAMES } from '../../games/registry';
 import { askToConfirm } from './confirm';
 import { escapeHtml } from './html';
 import { afterJump } from './navigation';
-import { getAssistScores, getCounter, getStats, getTopScores, isUnlocked, resetTrophies, TROPHIES, unlockedAt } from '../../shared/achievements';
+import { getAssistScores, getCounter, getStats, getTopScores, isUnlocked, resetTrophies, TROPHIES, unlockedAt, unplayedGames } from '../../shared/achievements';
 import { canReplay, missedDays, pastDailyHref } from './past-dailies';
 import { dailiesTodayText } from './dailies-today';
 import { arcadeDailyStreak, dailiesPlayed, DAILY_TAG, dailySeed, dailyStreak, getDailyHistory } from '../../shared/rng';
@@ -102,6 +102,7 @@ export function initTrophiesPanel(): void {
               const count = getCounter(t.counter);
               progress = done ? ` (${count.toLocaleString()} so far)` : ` (${Math.min(count, t.target)}/${t.target})`;
             }
+            if (t.id === 'arcade.all' && !done) progress = ` (${GAMES.length - unplayedGames().length}/${GAMES.length})`;
             const when = done ? new Date(unlockedAt(t.id)!).toLocaleDateString() : 'Locked';
             return `<li class="trophy ${done ? 'done' : ''}">
               <strong>${escapeHtml(t.title)}</strong>
