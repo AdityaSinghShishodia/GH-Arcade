@@ -43,8 +43,8 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Start hints in Neon Breakout and Neon Runner follow rebound keys and use touch wording on touch screens, and the start hints in Neon Breakout and Neon Snake stop blinking when Reduced motion is on.
 - Star Siege: head-on shots always cancel, also at low frame rates, and in co-op the aliens aim at both players.
 - Neon Stack: a piece can no longer be kept off the stack forever by turning it against the floor.
-- The licenses of the libraries and fonts the site uses are published with it, linked at the bottom of the hub.
 - Neon Crates: the hint search now stops at a memory cap on large pasted levels and stores less per position.
+- The licenses of the libraries and fonts the site uses are published with it, linked at the bottom of the hub.
 
 ## 2026-12-26
 
