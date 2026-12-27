@@ -7,6 +7,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 ### Fixed
 
 - Every Phaser game: Enter and Space work on the page's own buttons (Pause, Fullscreen, the rotate hint), and Enter follows the Arcade link, instead of acting in the game.
+- Drift Rig: the press that picks an upgrade, resumes or starts a run no longer fires the brake as well.
 
 ## 2026-12-25
 

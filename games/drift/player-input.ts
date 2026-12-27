@@ -7,7 +7,10 @@ import { nearestEnemy } from './sim/aim';
 import { input } from './sim/input';
 import { Position, type GameWorld } from './sim/world';
 
-/** Stick travel ignored around the centre. */
+/** Keys that choose in a panel whatever the player's own Action key is. */
+const PANEL_KEYS = [13, 32];
+
+/** Stick travel ignored around the center. */
 const DEAD_ZONE = 0.2;
 /** How far the aim stick must be pushed before the gun fires. */
 const FIRE_ZONE = 0.4;
@@ -27,7 +30,7 @@ export function activePad(): Gamepad | null {
   return navigator.getGamepads?.().find((pad) => pad?.connected) ?? null;
 }
 
-/** A stick's push from its centre: 0 inside the dead zone, 1 at full throw. */
+/** A stick's push from its center: 0 inside the dead zone, 1 at full throw. */
 export function stickPush(x: number, y: number): { x: number; y: number; amount: number } {
   const amount = Math.hypot(x, y);
   if (amount < DEAD_ZONE) return { x: 0, y: 0, amount: 0 };
@@ -41,7 +44,11 @@ export function stickPush(x: number, y: number): { x: number; y: number; amount:
  * a stick, or, for a player on the keyboard alone, the nearest enemy.
  */
 export function attachPlayerInput(canvas: HTMLCanvasElement, brakeButton: HTMLButtonElement, view: Renderable): { read: (ctx: GameWorld) => void; release: () => void } {
+  /** Every key that is physically down. */
   const held = new Set<number>();
+  /** Keys and gamepad buttons that chose something in a panel: they do nothing in the run until let go. */
+  const spentKeys = new Set<number>();
+  const spentButtons = new Set<number>();
   const pointer = new THREE.Vector2();
   const ray = new THREE.Raycaster();
   const hit = new THREE.Vector3();
@@ -51,13 +58,28 @@ export function attachPlayerInput(canvas: HTMLCanvasElement, brakeButton: HTMLBu
   let aim: Stick | null = null;
   let touchBrake = false;
 
-  const down = (action: RebindableAction): boolean => keyCodesFor(action).some((code) => held.has(code));
+  const down = (action: RebindableAction): boolean => keyCodesFor(action).some((code) => held.has(code) && !spentKeys.has(code));
 
-  window.addEventListener('keydown', (e) => {
-    held.add(e.keyCode);
-    if (keyCodesFor('alt').includes(e.keyCode)) mouseAims = false;
+  // On the way down, so a key that chooses in a panel is already known as held when the panel acts on it.
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      held.add(e.keyCode);
+      if (keyCodesFor('alt').includes(e.keyCode)) mouseAims = false;
+    },
+    true,
+  );
+  window.addEventListener('keyup', (e) => {
+    held.delete(e.keyCode);
+    spentKeys.delete(e.keyCode);
   });
-  window.addEventListener('keyup', (e) => held.delete(e.keyCode));
+  // Whatever is let go in another window is never heard of here.
+  window.addEventListener('blur', () => {
+    held.clear();
+    spentKeys.clear();
+    mouseFires = false;
+    move = aim = null;
+  });
 
   canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   window.addEventListener('pointermove', (e) => {
@@ -104,7 +126,9 @@ export function attachPlayerInput(canvas: HTMLCanvasElement, brakeButton: HTMLBu
 
   const read = (ctx: GameWorld): void => {
     const pad = activePad();
-    const pressed = (button: number): boolean => pad?.buttons[button]?.pressed ?? false;
+    const isDown = (button: number): boolean => pad?.buttons[button]?.pressed ?? false;
+    for (const button of spentButtons) if (!isDown(button)) spentButtons.delete(button);
+    const pressed = (button: number): boolean => isDown(button) && !spentButtons.has(button);
 
     // Thrust: digital directions first, then a stick, which can also push gently.
     let x = Number(down('right') || pressed(padButtonFor('right'))) - Number(down('left') || pressed(padButtonFor('left')));
@@ -152,11 +176,16 @@ export function attachPlayerInput(canvas: HTMLCanvasElement, brakeButton: HTMLBu
     input.firing = mouseFires || trigger || fireKey || push.amount > FIRE_ZONE;
   };
 
-  /** Lets go of everything, so a key held into a pause is not still held after it. */
+  /**
+   * Hands the controls over between the run and a panel. The key or button that chooses in a panel
+   * is also the brake, so one that is down now has to be let go before it counts in the run again.
+   * Anything else still held, such as thrust and fire through an upgrade draft, goes on working.
+   */
   const release = (): void => {
-    held.clear();
-    mouseFires = touchBrake = false;
-    move = aim = null;
+    for (const code of [...PANEL_KEYS, ...keyCodesFor('action')]) if (held.has(code)) spentKeys.add(code);
+    const buttons = activePad()?.buttons ?? [];
+    for (const button of [PAD.a, padButtonFor('action')]) if (buttons[button]?.pressed) spentButtons.add(button);
+    touchBrake = false;
     input.firing = input.braking = false;
     input.thrustX = input.thrustZ = 0;
   };
