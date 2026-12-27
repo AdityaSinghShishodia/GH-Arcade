@@ -11,6 +11,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Drift Rig: 1, 2 and 3 pick an upgrade with the fire key held and on every keyboard layout, a held arrow key no longer spins the cards, and thrust and fire keys held through a pick keep working.
 - Neon Golf: pausing, losing the window's focus or losing the gamepad while charging a shot cancels it, instead of playing it on resume.
 - Drift Rig: enemies no longer appear on screen when the rig is away from the middle of the arena.
+- Hub: after Jump to in the Trophies panel, down on a gamepad or Tab goes to that game's links, and the panel's header no longer covers the focused one.
 
 ## 2026-12-25
 

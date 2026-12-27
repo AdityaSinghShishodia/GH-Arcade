@@ -84,22 +84,42 @@ function clearPanelFocus(): void {
   document.querySelectorAll('.panel .nav-focus').forEach((el) => el.classList.remove('nav-focus'));
 }
 
+/** Node.DOCUMENT_POSITION_FOLLOWING, which is also set for a node inside the other one. */
+const FOLLOWING = 4;
+
+/** The first link or button inside or after the section that Jump to went to, or null without a jump. */
+export function afterJump(dialog: HTMLElement): HTMLElement | null {
+  const section = dialog.querySelector('[data-jumped]');
+  return (section && panelControls(dialog).find((el) => section.compareDocumentPosition(el) & FOLLOWING)) ?? null;
+}
+
 /**
  * Moves the gamepad's focus up or down a panel. A control that is off screen is scrolled toward
- * first, a screenful at a time, so long panels (the trophy list) can be read on the way.
+ * first, a screenful at a time, so long panels (the trophy list) can be read on the way. Under a
+ * sticky header counts as off screen. Exported for its test.
  */
-function movePanelFocus(dialog: HTMLDialogElement, dir: number): void {
+export function movePanelFocus(dialog: HTMLDialogElement, dir: number): void {
   const controls = panelControls(dialog);
+  const header = dialog.querySelector<HTMLElement>('.trophy-nav');
   const active = controls.indexOf(document.activeElement as HTMLElement);
   const from = active >= 0 ? active : Math.min(panelIndex, controls.length - 1);
-  const next = stepIndex(controls.length, from, dir);
+  let next = stepIndex(controls.length, from, dir);
+  // Down from the header goes on from the game that Jump to showed, not from the top of the list.
+  if (dir > 0 && header?.contains(controls[from] ?? null) && !header.contains(controls[next])) {
+    const start = afterJump(dialog);
+    if (start) next = controls.indexOf(start);
+  }
   const target = controls[next];
   const view = dialog.getBoundingClientRect();
-  const box = target?.getBoundingClientRect();
-  const offScreen = box !== undefined && (box.top < view.top || box.bottom > view.bottom);
-  if (!target || next === from || offScreen) {
+  const top = header ? Math.max(view.top, header.getBoundingClientRect().bottom) : view.top;
+  const box = target && !header?.contains(target) ? target.getBoundingClientRect() : undefined;
+  const above = box ? top - box.top : 0;
+  const below = box ? box.bottom - view.bottom : 0;
+  if (!target || next === from || above > 0 || below > 0) {
     const before = dialog.scrollTop;
-    dialog.scrollBy({ top: dir * dialog.clientHeight * 0.6, behavior: 'auto' });
+    const screenful = dialog.clientHeight * 0.6;
+    const by = !target || next === from ? dir * screenful : above > 0 ? -Math.min(above, screenful) : Math.min(below, screenful);
+    dialog.scrollBy({ top: by, behavior: 'auto' });
     // Still more to read (or nowhere left to go): the focus stays where it is.
     if (dialog.scrollTop !== before || !target || next === from) return;
   }
@@ -108,6 +128,7 @@ function movePanelFocus(dialog: HTMLDialogElement, dir: number): void {
   // A class as well as :focus-visible, because focus moved by a gamepad isn't always "visible" to the browser.
   target.classList.add('nav-focus');
   target.focus({ preventScroll: true });
+  // The Trophies panel's scroll padding keeps this clear of its header.
   target.scrollIntoView({ block: 'nearest' });
 }
 
