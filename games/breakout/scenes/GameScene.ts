@@ -38,8 +38,10 @@ import { frameSeconds } from '../../../shared/frame';
 import { PauseController } from '../../../shared/pause';
 import { dailyOutcome, type DailyRun, dailyRunFrom, diceFor } from '../../../shared/rng';
 import { endRun, SCENE, showMatchResult } from '../../../shared/scenes';
+import { helpKeys } from '../../../shared/settings';
 import { noise, playNotes, SUCCESS_NOTES, tone } from '../../../shared/sfx';
-import { addGlow, burstEmitter, dailyHudLabel, fadeInScene, fadeOutScene, floatText, HUD_STYLE, impact, neonText, PIXEL_FONT, reducedMotion, showBanner, sparkTexture } from '../../../shared/ui';
+import { isTouchDevice } from '../../../shared/touch';
+import { addGlow, blinkingPrompt, burstEmitter, dailyHudLabel, fadeInScene, fadeOutScene, floatText, HUD_STYLE, impact, PIXEL_FONT, reducedMotion, showBanner, sparkTexture } from '../../../shared/ui';
 import type { TROPHIES } from '../trophies';
 
 const { reach, unlock } = trophiesFor<typeof TROPHIES>();
@@ -262,8 +264,8 @@ export class GameScene extends Phaser.Scene {
     this.scoreText = this.add.text(WIDTH / 2, 24, '', style).setOrigin(0.5);
     this.comboText = this.add.text(WIDTH / 2, 50, '', { ...style, fontSize: '12px', color: '#ffe45e' }).setOrigin(0.5);
     this.levelText = this.add.text(WIDTH - 20, 24, this.levelLabel, style).setOrigin(1, 0.5);
-    this.hint = neonText(this, WIDTH / 2, PADDLE_Y - 70, 'CLICK OR SPACE TO LAUNCH', 12, COLORS.white).setAlpha(0.8);
-    this.tweens.add({ targets: this.hint, alpha: 0.2, duration: 600, yoyo: true, repeat: -1 });
+    const launch = isTouchDevice() ? 'TAP TO LAUNCH' : `CLICK OR ${helpKeys('action', 'SPACE').toUpperCase()} TO LAUNCH`;
+    this.hint = blinkingPrompt(this, WIDTH / 2, PADDLE_Y - 70, launch, 12).setAlpha(0.8);
     // Top left: the daily challenge's label.
     if (this.daily) dailyHudLabel(this, 20, 16, GAME_ID, this.daily);
     this.updateHud();

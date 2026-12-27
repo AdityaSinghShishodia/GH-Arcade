@@ -2,6 +2,12 @@
 
 Notable changes to GH Arcade, newest first. The site deploys from `main` on every push, so there are no version numbers; entries are grouped by date. The [roadmap](README.md#roadmap) lists what is planned.
 
+## 2026-12-27
+
+### Fixed
+
+- Start hints in Neon Breakout and Neon Runner follow rebound keys and use touch wording on touch screens, and the start hints in Neon Breakout and Neon Snake stop blinking when Reduced motion is on.
+
 ## 2026-12-24
 
 ### Added
