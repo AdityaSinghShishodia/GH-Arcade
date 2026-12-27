@@ -2,6 +2,12 @@
 
 Notable changes to GH Arcade, newest first. The site deploys from `main` on every push, so there are no version numbers; entries are grouped by date. The [roadmap](README.md#roadmap) lists what is planned.
 
+## 2026-12-27
+
+### Fixed
+
+- Neon Crates: a level played at full speed counts again after one that was slowed by the speed assist. Before, the next levels recorded no play, score or trophy until you went back to the menu.
+
 ## 2026-12-24
 
 ### Added

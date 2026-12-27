@@ -9,6 +9,7 @@ import { beginSearch, type Hint, hintFrom, hintFromPath, type SearchRun } from '
 import type { TROPHIES } from '../trophies';
 import { trophiesFor } from '../../../shared/achievements';
 import { ArcadeControls } from '../../../shared/controls';
+import { markRunStart } from '../../../shared/frame';
 import { HoldRepeat } from '../../../shared/hold-repeat';
 import { PauseController } from '../../../shared/pause';
 import { endRun, finishRun, SCENE } from '../../../shared/scenes';
@@ -393,7 +394,10 @@ export class GameScene extends Phaser.Scene {
     }
     if (this.index + 1 < LEVELS.length) {
       fadeOutScene(this);
-      this.cameras.main.once('camerafadeoutcomplete', () => this.scene.restart({ level: this.index + 1 }));
+      this.cameras.main.once('camerafadeoutcomplete', () => {
+        markRunStart();
+        this.scene.restart({ level: this.index + 1 });
+      });
       return;
     }
     const p = this.progress;
