@@ -260,7 +260,7 @@ export class EditorScene extends Phaser.Scene {
         this.panel = null;
         this.sharing = false;
         if (this.alive) this.readyAt = this.time.now + 300;
-      });
+      }, 'level');
       return;
     }
     this.sharing = false;
