@@ -333,6 +333,7 @@ main {
 .best,
 .trophies,
 .daily,
+.unfinished,
 .recent,
 .new {
   font-size: 12px;
@@ -359,6 +360,7 @@ main {
 
 .new { color: var(--bg); background: var(--yellow); border-color: var(--yellow); font-weight: 600; }
 .recent { color: var(--cyan); border-color: color-mix(in srgb, var(--cyan) 40%, transparent); }
+.unfinished { color: var(--bg); background: var(--green); border-color: var(--green); font-weight: 600; }
 .daily { color: var(--muted); }
 .daily.done { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, transparent); }
 

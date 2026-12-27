@@ -2,7 +2,7 @@ import { BLANK, cluesOf, FILLED, isSolved, MARKED } from './clues';
 import { BOARD_KEY, DAILY_DIFFICULTY, DIFFICULTIES, DIFFICULTY_ORDER, type DifficultyId } from './config';
 import type { Puzzle } from './generator';
 import { solvePuzzle } from './solver';
-import { dailySeed } from '../../shared/rng';
+import { dailySeed, dayNumber } from '../../shared/rng';
 import { isRecord, loadJSON, removeJSON, saveJSON } from '../../shared/storage';
 
 /**
@@ -40,11 +40,6 @@ export interface SavedGame {
   picture: number[];
   /** What the player has put down: BLANK, FILLED or MARKED per cell, row by row. */
   cells: number[];
-}
-
-/** A daily puzzle's day as a number: "2026-12-04" is 20261204. */
-function dayNumber(day: string): number {
-  return Number(day.replaceAll('-', ''));
 }
 
 /** FNV-1a over every field but `sum`, in key order. */

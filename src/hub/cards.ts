@@ -1,6 +1,7 @@
 import type { GameEntry } from '../../games/registry';
 import { modeQuery } from '../../shared/modes';
-import { DAILY_MODE_LABEL } from '../../shared/rng';
+import { DAILY_MODE_LABEL, dayNumber } from '../../shared/rng';
+import { isRecord } from '../../shared/storage';
 
 /**
  * The decisions behind the hub's game cards: their order, which one was played last, where a card
@@ -72,6 +73,11 @@ export function lastPlayedSlug(games: GameEntry[], statsFor: StatsFor): string |
     }
   }
   return best?.slug ?? null;
+}
+
+/** True for a saved board its game would offer on CONTINUE: a normal one, or today's daily (a daily of another day is dropped). */
+export function boardWaiting(saved: unknown, today: string): boolean {
+  return isRecord(saved) && (saved.day === 0 || saved.day === dayNumber(today));
 }
 
 /**

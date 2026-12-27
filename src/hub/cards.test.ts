@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { reveal, seededBoard } from '../../games/mines/board';
+import { DIFFICULTIES } from '../../games/mines/config';
+import { gameToSaved } from '../../games/mines/saved';
 import type { GameEntry } from '../../games/registry';
-import { cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NEW_FOR_DAYS, NOT_PLAYED, passesFilters, sorted, type StatsFor, validFilters, validSort } from './cards';
+import { GAME_MANIFESTS } from '../../shared/game-manifests';
+import { createRng } from '../../shared/rng';
+import { boardWaiting, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NEW_FOR_DAYS, NOT_PLAYED, passesFilters, sorted, type StatsFor, validFilters, validSort } from './cards';
 
 describe('cardBest', () => {
   it('shows the arcade score, or nothing before a score', () => {
@@ -62,6 +67,22 @@ describe('lastPlayedSlug', () => {
 
   it('names the game with the latest run', () => {
     expect(lastPlayedSlug(GAMES, stats({ snake: { plays: 1, lastPlayed: 50 }, astro: { plays: 1, lastPlayed: 80 }, pong: { plays: 1, lastPlayed: 20 } }))).toBe('astro');
+  });
+});
+
+describe('boardWaiting', () => {
+  it('is true for an unfinished normal board and for one of today, and for nothing else', () => {
+    expect(boardWaiting({ day: 0 }, '2026-12-27')).toBe(true);
+    expect(boardWaiting({ day: 20261227 }, '2026-12-27')).toBe(true);
+    expect(boardWaiting({ day: 20261226 }, '2026-12-27')).toBe(false);
+    for (const saved of [null, 7, [], {}]) expect(boardWaiting(saved, '2026-12-27')).toBe(false);
+  });
+
+  it('reads the boards that the games save', () => {
+    const mines = seededBoard(DIFFICULTIES.easy, createRng(1).next);
+    reveal(mines.board, mines.start);
+    for (const day of [null, '2026-12-27']) expect(boardWaiting(gameToSaved({ difficulty: 'easy', day, elapsedMs: 5, placedFlag: false, board: mines.board }), '2026-12-27')).toBe(true);
+    expect(GAME_MANIFESTS.filter((m) => m.UNFINISHED_KEY).map((m) => m.slug)).toEqual(['mines', 'nonogram']);
   });
 });
 

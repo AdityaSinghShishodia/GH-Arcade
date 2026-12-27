@@ -3,10 +3,10 @@ import { GAMES, type GameEntry, thumbnailUrl } from '../../games/registry';
 import { registerOffline } from '../../shared/pwa';
 import { getHighScore, getStats, trophyProgress, unplayedGames } from '../../shared/achievements';
 import { GAME_MANIFESTS } from '../../shared/game-manifests';
-import { DAILY_TAG, getDailyBest, playedDaily } from '../../shared/rng';
+import { DAILY_TAG, dailySeed, getDailyBest, playedDaily } from '../../shared/rng';
 import { loadJSON, saveJSON, STORAGE_PREFIX } from '../../shared/storage';
 import { initStorageNotice } from '../../shared/storage-notice';
-import { type BestLabel, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NOT_PLAYED, passesFilters, type Sort, sorted, validFilters, validSort } from './cards';
+import { type BestLabel, boardWaiting, cardBest, cardHref, isNew, lastPlayedSlug, matchesSearch, NOT_PLAYED, passesFilters, type Sort, sorted, validFilters, validSort } from './cards';
 import { initDailyBanner } from './daily-banner';
 import { initDataPanel } from './data-panel';
 import { escapeHtml } from './html';
@@ -43,8 +43,16 @@ const dailySlugs = new Set(games.filter((g) => g.tags.includes(DAILY_TAG)).map((
 // word it themselves through bestLabel in their trophies.ts.
 const bestLabels: Record<string, BestLabel | undefined> = Object.fromEntries(GAME_MANIFESTS.map((manifest) => [manifest.slug, manifest.bestLabel]));
 
-/** Where a game opens from the hub: on today's daily challenge while that is waiting. */
-const hrefOf = (slug: string): string => cardHref(slug, dailySlugs.has(slug) && !playedDaily(slug));
+const unfinishedKeys: Record<string, string | undefined> = Object.fromEntries(GAME_MANIFESTS.map((manifest) => [manifest.slug, manifest.UNFINISHED_KEY]));
+
+/** Whether a game has a board to carry on. */
+function hasUnfinished(slug: string): boolean {
+  const key = unfinishedKeys[slug];
+  return key !== undefined && boardWaiting(loadJSON<unknown>(key, null), dailySeed());
+}
+
+/** Where a game opens from the hub: on its unfinished board, or else on today's daily challenge while that is waiting. */
+const hrefOf = (slug: string): string => cardHref(slug, dailySlugs.has(slug) && !playedDaily(slug) && !hasUnfinished(slug));
 
 function card(game: GameEntry, isLastPlayed: boolean): HTMLLIElement {
   const li = document.createElement('li');
@@ -60,6 +68,7 @@ function card(game: GameEntry, isLastPlayed: boolean): HTMLLIElement {
   const hasDaily = dailySlugs.has(game.slug);
   const dailyDone = hasDaily && playedDaily(game.slug);
   const dailyWaiting = hasDaily && !dailyDone;
+  const unfinished = hasUnfinished(game.slug);
   li.innerHTML = `
     <a class="card-link" href="${hrefOf(game.slug)}">
       <div class="card-art" aria-hidden="true">${
@@ -74,7 +83,8 @@ function card(game: GameEntry, isLastPlayed: boolean): HTMLLIElement {
           ${game.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
           ${best ? `<span class="best">${escapeHtml(best)}</span>` : ''}
           ${dailyDone ? `<span class="daily done" title="Your best in today's daily challenge">Daily ${getDailyBest(game.slug).toLocaleString()}</span>` : ''}
-          ${dailyWaiting ? '<span class="daily" title="Today\'s daily challenge is waiting: this card opens on it">Daily: not played</span>' : ''}
+          ${dailyWaiting ? '<span class="daily" title="Today\'s daily challenge is waiting">Daily: not played</span>' : ''}
+          ${unfinished ? '<span class="unfinished" title="Your unfinished board is waiting: this card opens on it">Continue</span>' : ''}
           ${isNew(game, getStats(game.slug).plays, new Date().toISOString().slice(0, 10)) ? '<span class="new">New</span>' : ''}
           ${isLastPlayed ? '<span class="recent">Last played</span>' : ''}
         </div>

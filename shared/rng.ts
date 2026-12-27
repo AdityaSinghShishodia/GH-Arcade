@@ -59,6 +59,11 @@ export function dailySeed(date: Date = new Date()): string {
   return date.toISOString().slice(0, 10);
 }
 
+/** A day as a whole number, 20261113 for 2026-11-13: how an unfinished daily board remembers its day. */
+export function dayNumber(day: string): number {
+  return Number(day.replaceAll('-', ''));
+}
+
 /** Milliseconds from `now` until the next daily challenge starts, which is the next midnight UTC. */
 export function msUntilNextDaily(now: number = Date.now()): number {
   const DAY_MS = 86_400_000;
