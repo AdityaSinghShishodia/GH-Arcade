@@ -17,6 +17,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Neon Golf: pausing, losing the window's focus or losing the gamepad while charging a shot cancels it, instead of playing it on resume.
 - Drift Rig: enemies no longer appear on screen when the rig is away from the middle of the arena.
 - Hub: after Jump to in the Trophies panel, down on a gamepad or Tab goes to that game's links, and the panel's header no longer covers the focused one.
+- Game pages can be zoomed by pinching beside the game, and the hub's Trophies buttons are spoken as they read, so voice control finds them.
 - Star Siege and Astro Blaster: in a Daily, the mothership and the saucer now come at the same times and from the same sides for everyone, whether or not the earlier ones were shot.
 - Star Siege: the aliens march at the same speed on every screen. The last ones used to be about 20% faster on a 144 Hz screen than on a 60 Hz one.
 - Snake, Pong and Star Siege: the two-player help names the keys each seat really uses after they are changed on the hub.
