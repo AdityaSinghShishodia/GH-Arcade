@@ -173,9 +173,10 @@
   {
     "slug": "crates",
     "title": "Neon Crates",
-    "description": "Push glowing crates onto their targets across 15 hand-built warehouse puzzles. Push one at a time, never pull, and chase par on every level.",
+    "description": "Push glowing crates onto their targets across 15 hand-built warehouse puzzles, or take on a new one every day. Push one at a time, never pull, and chase par on every level.",
     "tags": [
-      "puzzle"
+      "puzzle",
+      "daily"
     ],
     "accent": "#8a9bff",
     "controls": "Arrows + Z/R / swipe / d-pad",

@@ -291,6 +291,10 @@ export class ArcadeGameOverScene extends Phaser.Scene {
     neonText(this, width / 2, 220, data.score.toLocaleString(), 40, NEON.cyan);
     if (detail) neonText(this, width / 2, 270, detail, 14, NEON.white);
     for (const line of ['GAME OVER', `SCORE ${data.score.toLocaleString()}`, ...(detail ? [detail] : [])]) announce(line);
+    if (data.note) {
+      neonText(this, width / 2, 292, data.note, 11, NEON.white);
+      announce(data.note);
+    }
 
     const outcome = takeBeatResult(data.score);
     if (outcome) {
@@ -301,7 +305,7 @@ export class ArcadeGameOverScene extends Phaser.Scene {
       const record = neonText(this, width / 2, 315, 'NEW HIGH SCORE!', 18, NEON.yellow);
       announce('NEW HIGH SCORE');
       this.tweens.add({ targets: record, scale: 1.15, duration: 400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    } else {
+    } else if (!data.ownScore) {
       // Not a record, but a run that made the game's top scores still gets a mention.
       const placed = rank > 1 ? `NO. ${rank} IN YOUR TOP ${TOP_SIZE}   ` : '';
       const best = data.assisted ? `ASSIST BEST ${(getAssistScores(data.gameId)[0]?.score ?? 0).toLocaleString()}` : `${placed}BEST ${getHighScore(data.gameId).toLocaleString()}`;

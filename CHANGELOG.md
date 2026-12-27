@@ -18,6 +18,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Settings: a Game controls section where the keys and gamepad buttons that only one game has can be changed and reset, such as Neon Stack's rotate and hold or Neon Pinball's flippers. The games' help text follows.
 - Star Siege: co-op works by touch. Each half of the screen steers and fires its own cannon.
 - Settings: copy and paste a backup under Your data to move progress between devices without a file.
+- Neon Crates has a Daily mode: a new level every day, the same for everyone, made in the browser from the date and proven by the game's own solver. Up to 1,000 points at par, less 50 for each hint, with its own best, streak, past days and shared link. The total of the 15 levels stays as it is.
 
 ### Fixed
 

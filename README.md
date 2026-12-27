@@ -36,7 +36,7 @@ No accounts. No ads. Keyboard, touch or gamepad, solo or with a friend. Install 
 
 ## Games
 
-<p align="center"><b>24 games</b> · <b>18</b> with a daily challenge · <b>9</b> with modes for two or more players · <b>102</b> trophies to earn</p>
+<p align="center"><b>24 games</b> · <b>19</b> with a daily challenge · <b>9</b> with modes for two or more players · <b>102</b> trophies to earn</p>
 
 <h3 align="center"><a href="https://tmhsdigital.github.io/GH-Arcade/games/breakout/">Neon Breakout</a></h3>
 
@@ -141,8 +141,8 @@ No accounts. No ads. Keyboard, touch or gamepad, solo or with a friend. Install 
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/crates/"><img src=".github/assets/crates.gif" alt="Neon Crates gameplay: a robot pushing three crates onto their targets at par" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/crates/">Neon Crates</a></h3>
-      <sub>PUZZLE · 15 LEVELS · PASTE YOUR OWN</sub>
-      <p>Push every crate onto a target across 15 hand-built warehouse puzzles. Push one at a time, never pull, undo freely, ask for a hint and chase par, or paste in a level of your own.</p>
+      <sub>PUZZLE · 15 LEVELS · DAILY · PASTE YOUR OWN</sub>
+      <p>Push every crate onto a target across 15 hand-built warehouse puzzles. Push one at a time, never pull, undo freely, ask for a hint and chase par. A new level is built every day, and you can paste in one of your own.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/match/"><img src=".github/assets/match.gif" alt="Neon Match gameplay: gem swaps setting off chained cascades" width="100%" /></a>
@@ -277,7 +277,7 @@ Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pau
 | **Neon Lander** | Each landing pays a base that grows with the stage, more for a narrow pad, 2 per unit of fuel left, and 50 for a soft touchdown. |
 | **Neon Mines** | A cleared board scores its difficulty's base points plus a bonus for every second under par. A lost board scores the safe cells uncovered. |
 | **Neon Golf** | `(11 - strokes) × 100` per hole, so fewer strokes always score higher. Water costs a penalty stroke and each hole is capped at 10. |
-| **Neon Crates** | Up to 1,000 per level, scaled by par over your moves. |
+| **Neon Crates** | Up to 1,000 per level, scaled by par over your moves. The daily level scores the same way, less 50 for each hint, and keeps its own best. |
 | **Neon Match** | Each match scores by its size, multiplied by the cascade chain. Line gems clear a row or column, bombs clear the area around them. |
 | **Neon Bubbles** | Popped bubbles score, dropped ones score a growing bonus each, a streak of popping shots multiplies up to ×4, and clearing the field pays a big bonus. |
 | **Neon Tanks** | Win two rounds to take the match. Against the CPU a match scores 5 per point of damage, 300 per round won and 1,000 for the match, ×2 against the normal CPU and ×3 against the hard one, and wins build a saved streak. A match between two players has no score. |
@@ -309,7 +309,7 @@ Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pau
 | **Installable, works offline** | Install GH Arcade as an app from the hub. After one visit, every game plays with no connection. |
 | **Keyboard, touch or gamepad** | Every game supports all three. Plug in a controller and it just works, including pause on <kbd>Start</kbd>. If a controller disconnects mid-run, the game pauses. |
 | **Two or more players** | Neon Snake and Neon Pong have versus modes and Star Siege has co-op, on one keyboard, two gamepads or one touch screen. Neon Tanks and Neon Four are hot-seat duels, Neon Golf has hot-seat stroke play for 2 to 4 players, and Neon Stack, Neon Pinball and Neon Echo have a TURNS mode where two players take a run each. |
-| **Daily challenges** | Eighteen games have a Daily mode: the same run for everyone on a given UTC date, with its own best score and a streak. The hub counts down to the next one (midnight UTC), and a card whose daily is still waiting opens straight on DAILY. Missed one? The Trophies panel has replay links to past days, which leave your results as they are. <details><summary>What each daily shares</summary>Stack, Hop and Runner are seeded from the date. Breakout hides the same power-ups in the same bricks, and Maze gives its chasers the same coin-flip choices. Snake shares its food and bonus stars, so runs match as long as players steer the same way. Astro Blaster and Star Siege share the rocks, saucer, alien fire and mothership. Lander shares its terrain, pads and wind; Mines and Match their boards; Bubbles its starting field, new rows and the bubbles it deals. Circuit shares its boards, Echo its pattern, Sky Guard its waves, Nonogram its puzzle, Glide its cavern and Drift Rig its asteroid field and the enemies that come.</details> |
+| **Daily challenges** | Nineteen games have a Daily mode: the same run for everyone on a given UTC date, with its own best score and a streak. The hub counts down to the next one (midnight UTC), and a card whose daily is still waiting opens straight on DAILY. Missed one? The Trophies panel has replay links to past days, which leave your results as they are. <details><summary>What each daily shares</summary>Stack, Hop and Runner are seeded from the date. Breakout hides the same power-ups in the same bricks, and Maze gives its chasers the same coin-flip choices. Snake shares its food and bonus stars, so runs match as long as players steer the same way. Astro Blaster and Star Siege share the rocks, saucer, alien fire and mothership. Lander shares its terrain, pads and wind; Mines and Match their boards; Bubbles its starting field, new rows and the bubbles it deals. Circuit shares its boards, Echo its pattern, Sky Guard its waves, Nonogram its puzzle, Crates a level made from the date and checked by its solver, Glide its cavern and Drift Rig its asteroid field and the enemies that come.</details> |
 | **Links to share** | A shared result carries its score (`?beat=12400`), so whoever opens it has a target for one run, and a shared daily opens the same day's challenge. The Breakout editor shares a whole level as a link. |
 | **Pause menu and game over** | Every game pauses into a menu: resume, restart, settings, main menu or back to the arcade. Its settings cover volume, sound, colors, rumble and speed, motion in every game but Drift Rig, and the touch controls on touch screens. Game over shows the trophies you just earned and your place among your five best, with Play again, Menu and Arcade options. |
 | **Pick up where you left off** | Neon Mines and Neon Nonogram keep an unfinished board. Its card on the hub says Continue and opens on it. |
@@ -483,7 +483,7 @@ GH-Arcade/
 │   ├── lander/             # Neon Lander (physics and terrain in rules.ts)
 │   ├── mines/              # Neon Mines (board logic in board.ts)
 │   ├── golf/               # Neon Golf (the holes as text grids in holes.ts)
-│   ├── crates/             # Neon Crates (the levels as text grids in levels.ts)
+│   ├── crates/             # Neon Crates (levels as text grids in levels.ts, the daily level in daily.ts)
 │   ├── match/              # Neon Match (board logic in rules.ts)
 │   ├── bubbles/            # Neon Bubbles (hex grid in grid.ts)
 │   ├── tanks/              # Neon Tanks (terrain, ballistics and the CPU)
@@ -539,7 +539,7 @@ Each Phaser game folder has the same shape: `index.html`, `main.ts` (boots Phase
 - [x] Hub navigation with the keyboard or a gamepad
 - [x] One-command game scaffolding with a shared toolkit
 - [x] Automatic GitHub Pages deploys
-- [x] Daily challenges with a shared seed in eighteen games, and replays of past ones
+- [x] Daily challenges with a shared seed in nineteen games, and replays of past ones
 - [x] A second maze layout for Neon Maze (levels alternate between the two) and a second table for Neon Pinball
 - [x] A level editor for Neon Breakout, with levels shared as links
 - [x] Shared results with a score to beat

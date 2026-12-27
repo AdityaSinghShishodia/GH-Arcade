@@ -34,6 +34,14 @@ export interface EndedRun {
   score: number;
   /** Optional extra line, e.g. "REACHED LEVEL 4". */
   detail?: string;
+  /** Optional line that is shown whatever else is said about the run, e.g. "31 MOVES   PAR 29" under a daily result. */
+  note?: string;
+  /**
+   * True when the score is on a scale of its own, not the one the game's best and top scores are on
+   * (one level of a game that is scored by the total of its levels). The run counts as a play and
+   * as the day's result, and leaves the best scores alone.
+   */
+  ownScore?: boolean;
   /**
    * The UTC date of the daily challenge this run was, if it was one. The end screen records
    * the score as that day's result and names the day in the shared result.
@@ -53,7 +61,8 @@ export interface EndedRun {
  */
 export function recordGameOver(data: EndedRun): { isRecord: boolean; rank: number; earned: Trophy[]; detail?: string } {
   // The assist mark is read when the run ends (endRun); by now the game-over screen has reset it.
-  if (data.assisted) return { ...finishAssistedRun(data.gameId, data.score), detail: ASSIST_LINE };
+  const score = data.ownScore ? undefined : data.score;
+  if (data.assisted) return { ...finishAssistedRun(data.gameId, score), detail: ASSIST_LINE };
   let detail = data.detail;
   if (data.daily && data.dailyPast) detail = pastDailyLine(data.daily);
   else if (data.daily) {
@@ -62,5 +71,5 @@ export function recordGameOver(data: EndedRun): { isRecord: boolean; rank: numbe
     detail = dailyResult(data.gameId, data.score, data.daily);
     recordDailyPlay(data.daily, first);
   }
-  return { ...finishRun(data.gameId, data.score), detail };
+  return { ...finishRun(data.gameId, score), detail };
 }

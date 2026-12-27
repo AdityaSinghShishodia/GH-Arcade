@@ -4,6 +4,7 @@ import { EXTRA_CONTROLS } from '../controls';
 import { LEVELS } from '../levels';
 import { loadProgress, solvedCount } from '../progress';
 import { ownHelp } from '../../../shared/own-controls';
+import { DAILY_MODES } from '../../../shared/rng';
 import { buildMenu, SCENE } from '../../../shared/scenes';
 import { helpKeys } from '../../../shared/settings';
 import { drawGrid, NEON, neonText, reducedMotion } from '../../../shared/ui';
@@ -26,6 +27,8 @@ export class MenuScene extends Phaser.Scene {
       title: ['NEON', 'CRATES'],
       colors: [NEON.orange, NEON.green],
       startScene: SELECT_SCENE,
+      // Both go to the level select, which sends DAILY straight on to the day's level.
+      modes: DAILY_MODES,
       help: `Move: ${helpKeys(['left', 'right', 'up', 'down'], 'arrows / WASD')} / d-pad / swipe    Undo: ${own.key('undo', 'Z')} / pad ${own.button('undo', 'B')}    Hint: ${own.key('hint', 'H')} / pad ${own.button('hint', 'LB')}    Restart: ${own.key('restart', 'R')} / pad ${own.button('restart', 'Y')}\nPush every crate onto a target, one at a time. No pulling    Pause: ${helpKeys('pause', 'P')} / Start`,
     });
     const solved = solvedCount(loadProgress());

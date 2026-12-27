@@ -50,7 +50,7 @@ export class SelectScene extends Phaser.Scene {
     super(SELECT_SCENE);
   }
 
-  init(data: { level?: number; custom?: boolean }): void {
+  init(data: { level?: number; custom?: boolean; daily?: boolean }): void {
     const progress = loadProgress();
     this.solved = LEVELS.map((l) => progress[l.name] !== undefined);
     this.selected = data.custom ? CUSTOM : typeof data.level === 'number' && LEVELS[data.level] ? data.level : firstUnsolved(progress);
@@ -59,7 +59,14 @@ export class SelectScene extends Phaser.Scene {
     this.panel = null;
   }
 
-  create(): void {
+  create(data: { daily?: boolean } = {}): void {
+    if (data.daily) {
+      // Phaser keeps a scene's data for a later start that passes none, so the choice is used once.
+      data.daily = false;
+      this.leaving = true;
+      this.scene.start(SCENE.game, { daily: true });
+      return;
+    }
     fadeInScene(this);
     drawGrid(this, WIDTH, HEIGHT);
     const progress = loadProgress();

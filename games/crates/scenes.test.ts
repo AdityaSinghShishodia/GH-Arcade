@@ -92,3 +92,60 @@ describe('Crates speed assist', () => {
     expect(calls.start).toHaveBeenCalledWith('Game', { custom: ['#####', '#@$.#', '#####'], more: false });
   });
 });
+
+describe('Crates daily', () => {
+  type Daily = {
+    init(d: object): void;
+    update(time: number, delta: number): void;
+    build(): void;
+    next(): void;
+    phase: string;
+    daily: { day: string };
+    dailyLevel: { par: number; level: unknown } | null;
+    puzzle: { moves: number };
+    hints: number;
+  };
+
+  it('goes from the level select straight to the day, once per pick', async () => {
+    const { SelectScene, calls, base } = await setup();
+    const data = { daily: true };
+    const select = Object.assign(new SelectScene() as object, base) as unknown as { init(d: object): void; create(d: object): void };
+    select.init(data);
+    select.create(data);
+    expect(calls.start).toHaveBeenCalledWith('Game', { daily: true });
+    // Phaser hands the same data to a later start that passes none.
+    expect(data.daily).toBe(false);
+  });
+
+  it('builds the level over frames, then ends with its score, the day and the moves', async () => {
+    const { GameScene, calls, base } = await setup();
+    const build = vi.fn();
+    const scene = Object.assign(new GameScene() as object, base, { events: new FakeEmitter(), sys: { settings: { data: { daily: true } } }, build }) as unknown as Daily;
+    scene.init({ daily: true });
+    expect(scene.phase).toBe('making');
+    const rng = await import('../../shared/rng');
+    const { startDaily } = await import('./daily');
+    Object.assign(scene, { making: startDaily(scene.daily as never) });
+    for (let i = 0; i < 5000 && scene.phase === 'making'; i++) scene.update(0, 16);
+    expect(build).toHaveBeenCalledTimes(1);
+    expect(scene.phase).toBe('play');
+    const { par } = scene.dailyLevel!;
+
+    Object.assign(scene, { puzzle: { moves: par }, hints: 2 });
+    scene.next();
+    expect(calls.start).toHaveBeenCalledWith('GameOver', expect.objectContaining({ gameId: 'crates', score: 900, ownScore: true, note: `${par} MOVES   PAR ${par}   2 HINTS`, daily: rng.dailySeed(), dailyPast: false, restartData: { daily: true } }));
+
+    // PLAY AGAIN has the level ready and shows it at once.
+    scene.init({ daily: true });
+    expect(scene.phase).toBe('play');
+    expect(scene.hints).toBe(0);
+  });
+
+  it('leaves a normal level as it was', async () => {
+    const { GameScene, base } = await setup();
+    const scene = Object.assign(new GameScene() as object, base) as unknown as Daily;
+    scene.init({ level: 3 });
+    expect(scene.phase).toBe('play');
+    expect(scene.dailyLevel).toBeNull();
+  });
+});

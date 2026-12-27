@@ -30,5 +30,9 @@ export const HINT_MAX_NODES = 300_000;
 export const HINT_MAX_MS = 3000;
 /** It works for this many ms of each frame, so the game stays responsive while it thinks. */
 export const HINT_SLICE_MS = 10;
+/** The daily level is made for this many ms of each frame, so the page never stalls (see daily.ts). */
+export const MAKE_SLICE_MS = 8;
+/** Points each hint costs in the daily. */
+export const DAILY_HINT_COST = 50;
 /** How long a hint arrow stays on its crate, in ms. */
 export const HINT_SHOW_MS = 2400;
