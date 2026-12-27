@@ -55,11 +55,12 @@ import { ArcadeControls } from '../../../shared/controls';
 import { frameSeconds } from '../../../shared/frame';
 import { ownControls, ownHelp } from '../../../shared/own-controls';
 import { PauseController } from '../../../shared/pause';
-import { endRun, SCENE } from '../../../shared/scenes';
+import { endRun, SCENE, TURN_COLORS } from '../../../shared/scenes';
 import { getSettings, helpKeys } from '../../../shared/settings';
 import { noise, playNotes, tone } from '../../../shared/sfx';
 import { bakeTexture, StampLayer } from '../../../shared/stamps';
-import { burstEmitter, fadeInScene, floatText, HUD_LABEL_STYLE, HUD_STYLE, impact, NEON, showBanner } from '../../../shared/ui';
+import { type Turn, turnFrom, turnHudLines, type TurnData } from '../../../shared/turns';
+import { burstEmitter, fadeInScene, floatText, hex, HUD_LABEL_STYLE, HUD_STYLE, impact, NEON, showBanner } from '../../../shared/ui';
 import type { TROPHIES } from '../trophies';
 
 const { reach, unlock } = trophiesFor<typeof TROPHIES>();
@@ -69,6 +70,8 @@ type BallState = 'ready' | 'live' | 'over';
 export class GameScene extends Phaser.Scene {
   /** The table in play, picked on the menu. */
   private table: Table = TABLES[0];
+  /** Whose run this is in the two-player TURNS mode, or null in a one-player game. */
+  private turn: Turn | null = null;
   private ball: Ball = { x: 0, y: 0, vx: 0, vy: 0 };
   private state: BallState = 'ready';
   private charge = 0;
@@ -104,8 +107,9 @@ export class GameScene extends Phaser.Scene {
     super(SCENE.game);
   }
 
-  init(data?: { table?: string }): void {
-    this.table = tableFor(data?.table);
+  init(data: { table?: string } & TurnData = {}): void {
+    this.table = tableFor(data.table);
+    this.turn = turnFrom(data);
     this.score = 0;
     this.ballsLeft = BALLS;
     this.multiplier = 1;
@@ -138,6 +142,12 @@ export class GameScene extends Phaser.Scene {
     this.multText = this.add.text(30, 238, '', { ...value, color: '#ffe45e' });
     this.add.text(30, 290, 'TABLE', label);
     this.add.text(30, 308, this.table.label, value);
+    const turn = this.turn;
+    if (turn) {
+      turnHudLines(turn).forEach((line, i) =>
+        this.add.text(30, 360 + i * 16, line, { ...label, color: i === 0 ? hex(TURN_COLORS[turn.player]) : label.color }),
+      );
+    }
     // The keys and buttons follow the player's settings.
     // The pixel font has no arrow glyphs, so arrows are spelled out.
     const words: Record<string, string> = { '←': 'LEFT', '→': 'RIGHT', '↑': 'UP', '↓': 'DOWN' };
