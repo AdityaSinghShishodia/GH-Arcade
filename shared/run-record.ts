@@ -1,5 +1,6 @@
-import { clearRecentUnlocks, drainRecentUnlocks, recordAssistedRun, recordRun, type Trophy } from './achievements';
+import { clearRecentUnlocks, drainRecentUnlocks, recordAssistedRun, recordDailyPlay, recordRun, type Trophy } from './achievements';
 import { runAssisted } from './frame';
+import { dailyResult, pastDailyLine, playedDaily } from './rng';
 import { requestPersistence } from './storage';
 
 /**
@@ -22,4 +23,44 @@ export function finishAssistedRun(gameId: string, score?: number): { isRecord: f
   recordAssistedRun(gameId, score);
   requestPersistence();
   return { isRecord: false, rank: 0, earned: [] };
+}
+
+/** What the game-over screen says in place of a run's own detail line when the speed assist was on. */
+export const ASSIST_LINE = 'ASSIST RUN: NO RECORDS';
+
+/** A finished run as an end screen gets it. */
+export interface EndedRun {
+  gameId: string;
+  score: number;
+  /** Optional extra line, e.g. "REACHED LEVEL 4". */
+  detail?: string;
+  /**
+   * The UTC date of the daily challenge this run was, if it was one. The end screen records
+   * the score as that day's result and names the day in the shared result.
+   */
+  daily?: string;
+  /** True when `daily` is an earlier day replayed from a shared link, which is not recorded. */
+  dailyPast?: boolean;
+  /** True when any part of the run was slowed by the speed assist: it is shown but sets no record, daily result or trophy. */
+  assisted?: boolean;
+}
+
+/**
+ * Records the run the game-over screen is about to show, and returns what to say about it. A daily
+ * run (one that carries its day) is recorded as that day's result here as well, for every game, and
+ * its daily line takes the place of the game's own detail line. A replay of an earlier day
+ * (`dailyPast`) is a normal run as far as the records go: it leaves the daily results alone.
+ */
+export function recordGameOver(data: EndedRun): { isRecord: boolean; rank: number; earned: Trophy[]; detail?: string } {
+  // The assist mark is read when the run ends (endRun); by now the game-over screen has reset it.
+  if (data.assisted) return { ...finishAssistedRun(data.gameId, data.score), detail: ASSIST_LINE };
+  let detail = data.detail;
+  if (data.daily && data.dailyPast) detail = pastDailyLine(data.daily);
+  else if (data.daily) {
+    // The day's result comes before the run, so an arcade trophy for daily play is among the trophies this run earned.
+    const first = !playedDaily(data.gameId, data.daily);
+    detail = dailyResult(data.gameId, data.score, data.daily);
+    recordDailyPlay(data.daily, first);
+  }
+  return { ...finishRun(data.gameId, data.score), detail };
 }

@@ -6,14 +6,14 @@ function eligible(ctx: GameWorld) {
   return UPGRADES.filter((u) => (ctx.run.stacks[u.id] ?? 0) < u.maxStacks);
 }
 
-/** Weighted draw without replacement, seeded from `ctx.rng`. */
+/** Weighted draw without replacement, from the run's own dice for drafts. */
 export function drawOffers(ctx: GameWorld, count = 3): string[] {
   const remaining = eligible(ctx);
   const picked: string[] = [];
   while (picked.length < count && remaining.length > 0) {
     let total = 0;
     for (const u of remaining) total += u.weight;
-    let roll = ctx.rng() * total;
+    let roll = ctx.draftDice() * total;
     let idx = remaining.length - 1;
     for (let i = 0; i < remaining.length; i++) {
       roll -= remaining[i].weight;

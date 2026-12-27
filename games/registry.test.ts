@@ -91,12 +91,13 @@ describe('trophies', () => {
 });
 
 describe('daily challenge tag', () => {
+  /** Where a game builds its menu: a game that does not run on Phaser has no menu scene (games/drift). */
+  const menuOf = (slug: string) => [resolve(gamesDir, slug, 'scenes', 'MenuScene.ts'), resolve(gamesDir, slug, 'main.ts')].find((file) => existsSync(file))!;
+
   it('is on exactly the games whose menu offers a daily mode', () => {
     const tagged = games.filter((g) => g.tags.includes('daily')).map((g) => g.slug).sort();
     const offering = games
-      // A game that does not run on Phaser has no menu scene (games/drift).
-      .filter((g) => existsSync(resolve(gamesDir, g.slug, 'scenes', 'MenuScene.ts')))
-      .filter((g) => readFileSync(resolve(gamesDir, g.slug, 'scenes', 'MenuScene.ts'), 'utf8').match(/DAILY_MODES|DAILY_MODE_LABEL/))
+      .filter((g) => readFileSync(menuOf(g.slug), 'utf8').match(/DAILY_MODES|DAILY_MODE_LABEL/))
       .map((g) => g.slug)
       .sort();
     expect(tagged).toEqual(offering);

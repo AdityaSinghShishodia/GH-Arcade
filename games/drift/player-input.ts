@@ -87,10 +87,11 @@ export function attachPlayerInput(canvas: HTMLCanvasElement, brakeButton: HTMLBu
     },
     true,
   );
+  // As early, because the share panel keeps the keys pressed in it from going any further.
   window.addEventListener('keyup', (e) => {
     held.delete(e.keyCode);
     spentKeys.delete(e.keyCode);
-  });
+  }, true);
   // Whatever is let go in another window is never heard of here.
   window.addEventListener('blur', () => {
     held.clear();

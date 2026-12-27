@@ -19,8 +19,10 @@ export interface PanelContent {
   /** Paragraphs under the title. */
   lines?: string[];
   items: PanelItem[];
-  /** 'cards' lays the items out side by side, for the upgrade draft. */
-  layout?: 'list' | 'cards';
+  /** 'cards' lays the items out side by side, for the upgrade draft; 'grid' in two columns, for the settings. */
+  layout?: 'list' | 'cards' | 'grid';
+  /** The item that starts with the focus, counted from 0 (the first by default). */
+  focus?: number;
 }
 
 export interface Panel {
@@ -89,7 +91,7 @@ export function createPanel(root: HTMLElement): Panel {
       // The dialog's name and the focused item are read out by themselves; the text between them is not.
       for (const line of content.lines ?? []) announce(line);
       openedAt = performance.now();
-      items()[0]?.focus();
+      items()[content.focus ?? 0]?.focus();
     },
     hide() {
       refreshers = [];

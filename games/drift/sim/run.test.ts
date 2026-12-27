@@ -8,7 +8,7 @@ import { input, resetInput } from './input';
 import { modsAreIdentity } from './mods';
 import { stepWorld } from './step';
 import { generateAsteroidField } from './systems/asteroids';
-import { AsteroidTag, createRun, EnemyTag, OreTag, Position, Radius, spawn, Tier, Velocity, type GameWorld } from './world';
+import { Archetype, AsteroidTag, createRun, EnemyTag, OreTag, Position, Radius, spawn, Tier, Velocity, type GameWorld } from './world';
 
 /**
  * The whole simulation in its real system order, flown by a scripted pilot that writes the `input`
@@ -142,6 +142,32 @@ describe('a run', () => {
       return summary(ctx);
     };
     expect(fly()).toEqual(fly());
+  });
+
+  it('brings the same field and the same enemies at the same times, however it is flown', () => {
+    const field = (): number[] => [...query(boot('drift:2026-12-27').world, [AsteroidTag, Position, Tier])].flatMap((rock) => [Position.x[rock], Position.z[rock], Tier.id[rock]]);
+    expect(field()).toEqual(field());
+    const enemies = (fly: (ctx: GameWorld) => void): { came: string[]; broken: number } => {
+      const ctx = boot('drift:2026-12-27');
+      const came: string[] = [];
+      while (ctx.run.elapsed < 40) {
+        if (ctx.run.draft) pickDraft(ctx, 0);
+        fly(ctx);
+        ctx.run.hull = ctx.run.hullMax;
+        const before = ctx.run.enemiesSpawned;
+        const known = new Set(query(ctx.world, [EnemyTag]));
+        stepWorld(ctx, FIXED_DT);
+        if (ctx.run.enemiesSpawned === before) continue;
+        const eid = [...query(ctx.world, [EnemyTag])].find((enemy) => !known.has(enemy));
+        came.push(`${ctx.run.elapsed.toFixed(2)} ${eid === undefined ? '?' : Archetype.id[eid]}`);
+      }
+      return { came, broken: ctx.run.rocksBroken };
+    };
+    const idle = enemies(() => undefined);
+    const miner = enemies(seekMine);
+    expect(miner.broken).toBeGreaterThan(idle.broken);
+    expect(idle.came.length).toBeGreaterThan(50);
+    expect(miner.came).toEqual(idle.came);
   });
 
   it('leaves the baseline tuning alone until an upgrade is fitted', () => {

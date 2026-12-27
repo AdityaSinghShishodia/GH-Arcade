@@ -15,7 +15,7 @@ export const SPAWN_CLEARANCE = 80;
 const SPAWN_TRIES = 8;
 
 export function spawnSystem(ctx: GameWorld, dt: number): void {
-  const { run, rng } = ctx;
+  const { run } = ctx;
   run.spawnTimer -= dt;
   if (run.spawnTimer > 0 || run.enemyCount >= TUNING.maxEnemies) return;
 
@@ -24,6 +24,8 @@ export function spawnSystem(ctx: GameWorld, dt: number): void {
   const ramp = 1 + run.elapsed / 90;
   run.spawnTimer = TUNING.spawnInterval / ramp;
 
+  // Dice of its own for every enemy: how many rolls a clear spot takes depends on where the rig is.
+  const rng = ctx.dice(`enemy:${run.enemiesSpawned++}`);
   const unlocked = ENEMY_TYPES.filter((t) => run.elapsed >= t.unlockAt);
   const type = unlocked[Math.floor(rng() * unlocked.length)] ?? ENEMY_TYPES[0];
   const typeIndex = ENEMY_TYPES.indexOf(type);

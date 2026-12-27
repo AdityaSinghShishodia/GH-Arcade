@@ -1,4 +1,4 @@
-import { linkedDay, modeAsked } from './modes';
+import { linkedDay, modeAsked, withoutDay } from './modes';
 import { isRecord, loadJSON, saveJSON, savedNumber, STORAGE_PREFIX } from './storage';
 
 /**
@@ -244,6 +244,13 @@ export function takeLinkedDayPlayed(): boolean {
   const played = linkedDayPlayed;
   linkedDayPlayed = false;
   return played;
+}
+
+/** Back on a game's menu after a run from a linked day: the link has done its job, so the day leaves the address and DAILY is today's again. */
+export function dropPlayedDay(): void {
+  if (!takeLinkedDayPlayed()) return;
+  const { pathname, search, hash } = window.location;
+  window.history.replaceState(window.history.state, '', pathname + withoutDay(search) + hash);
 }
 
 /**

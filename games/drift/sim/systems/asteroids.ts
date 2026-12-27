@@ -102,7 +102,7 @@ function bounceWall(eid: number): void {
 
 /** Seeded, uniform field. Every rock stays outside the 30-unit origin keepout. */
 export function generateAsteroidField(ctx: GameWorld): void {
-  const { rng } = ctx;
+  const rng = ctx.dice('field');
   placedX.length = 0;
   placedZ.length = 0;
   placedR.length = 0;
@@ -190,7 +190,7 @@ export function asteroidBreakSystem(ctx: GameWorld): void {
     if (Health.hp[eid] <= 0) dead.push(eid);
   }
 
-  const { rng } = ctx;
+  const { rockDice: rng } = ctx;
   const { mods } = ctx.run;
   const fragmentKick = scaled(
     TUNING.fragmentImpulse,

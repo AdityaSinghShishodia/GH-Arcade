@@ -1,17 +1,16 @@
 import Phaser from 'phaser';
-import { clearRecentUnlocks, getAssistScores, getHighScore, recordDailyPlay, TOP_SIZE, type Trophy } from './achievements';
+import { clearRecentUnlocks, getAssistScores, getHighScore, TOP_SIZE, type Trophy } from './achievements';
 import { announce } from './announce';
 import { ArcadeControls } from './controls';
 import { markRunStart, runAssisted } from './frame';
 import { OptionMenu } from './menu';
-import { modeIndex, modeQuery, withoutDay } from './modes';
-import { DAILY_MODE_LABEL, dailyResult, pastDailyLine, playedDaily, takeLinkedDayPlayed } from './rng';
-import { finishAssistedRun, finishRun } from './run-record';
+import { modeIndex } from './modes';
+import { dropPlayedDay } from './rng';
+import { ASSIST_LINE, type EndedRun, finishRun, recordGameOver } from './run-record';
 import { playNotes, SUCCESS_NOTES } from './sfx';
 import { keyLabel } from './settings';
-import { canShare, resultText, shareResult } from './share';
-import { openSharePanel } from './share-panel';
-import { showToast } from './toast';
+import { canShare } from './share';
+import { shareRun } from './share-run';
 import { isTouchDevice } from './touch';
 import { secondTurnData, setTurnRun, type Turn, turnFrom, TURNS_START, turnsResult, withTurns } from './turns';
 import { blinkingPrompt, fadeInScene, fadeToScene, MUTED_COLOR, NEON, neonText, onStart } from './ui';
@@ -88,10 +87,7 @@ export function buildMenu(scene: Phaser.Scene, opts: MenuOptions): void {
 
   const startScene = opts.startScene ?? SCENE.game;
   // Back on the menu after a run from a linked day: the link has done its job, so DAILY is today's again.
-  if (takeLinkedDayPlayed()) {
-    const { pathname, search, hash } = window.location;
-    window.history.replaceState(window.history.state, '', pathname + withoutDay(search) + hash);
-  }
+  dropPlayedDay();
   const modes = opts.turns ? withTurns(opts.modes, opts.startData) : opts.modes;
   if (modes) {
     let started = false;
@@ -125,30 +121,7 @@ export function buildMenu(scene: Phaser.Scene, opts: MenuOptions): void {
   onStart(scene, () => fadeToScene(scene, startScene, opts.startData ?? {}));
 }
 
-export { finishRun };
-
-/** What the game-over screen says in place of a run's own detail line when the speed assist was on. */
-export const ASSIST_LINE = 'ASSIST RUN: NO RECORDS';
-
-/**
- * Records the run the game-over screen is about to show, and returns what to say about it. A daily
- * run (one that carries its day) is recorded as that day's result here as well, for every game, and
- * its daily line takes the place of the game's own detail line. A replay of an earlier day
- * (`dailyPast`) is a normal run as far as the records go: it leaves the daily results alone.
- */
-export function recordGameOver(data: GameOverData): { isRecord: boolean; rank: number; earned: Trophy[]; detail?: string } {
-  // The assist mark is read when the run ends (endRun); by now the game-over screen has reset it.
-  if (data.assisted) return { ...finishAssistedRun(data.gameId, data.score), detail: ASSIST_LINE };
-  let detail = data.detail;
-  if (data.daily && data.dailyPast) detail = pastDailyLine(data.daily);
-  else if (data.daily) {
-    // The day's result comes before the run, so an arcade trophy for daily play is among the trophies this run earned.
-    const first = !playedDaily(data.gameId, data.daily);
-    detail = dailyResult(data.gameId, data.score, data.daily);
-    recordDailyPlay(data.daily, first);
-  }
-  return { ...finishRun(data.gameId, data.score), detail };
-}
+export { ASSIST_LINE, finishRun, recordGameOver };
 
 const restartData = new WeakMap<Phaser.Scene, object>();
 
@@ -292,20 +265,7 @@ export function showMatchResult(
   });
 }
 
-export interface GameOverData {
-  gameId: string;
-  score: number;
-  /** Optional extra line, e.g. "REACHED LEVEL 4". */
-  detail?: string;
-  /**
-   * The UTC date of the daily challenge this run was, if it was one. The game-over screen records
-   * the score as that day's result and names the day in the shared result.
-   */
-  daily?: string;
-  /** True when `daily` is an earlier day replayed from a shared link, which is not recorded. */
-  dailyPast?: boolean;
-  /** True when any part of the run was slowed by the speed assist: it is shown but sets no record, daily result or trophy. */
-  assisted?: boolean;
+export interface GameOverData extends EndedRun {
   /** Carry extra controllers into PLAY AGAIN without changing the next run's data. */
   menuControls?: (scene: Phaser.Scene, gameId: string, controls: ArcadeControls) => void;
   restartScene?: string;
@@ -364,32 +324,26 @@ export class ArcadeGameOverScene extends Phaser.Scene {
       const share = async () => {
         if (chosen || sharing) return;
         sharing = true;
-        // The page is titled "<game> · GH Arcade" (build/game-pages.ts).
-        const text = resultText({ title: document.title.split(' · ')[0], score: data.score, daily: sharedDaily });
-        // A daily result links to its day, so whoever opens it gets the same board even after midnight UTC.
-        const page = window.location.origin + window.location.pathname;
-        const url = sharedDaily ? page + modeQuery(DAILY_MODE_LABEL, sharedDaily) : page;
-        const outcome = await shareResult(text, url);
-        if (outcome === 'copied') showToast('Copied', 'Paste your result anywhere');
-        if (outcome !== 'failed' || chosen) {
-          sharing = false;
-          return;
-        }
-        // The browser refused (it does for a gamepad press): show the result to copy by hand. The
-        // options wait under the panel until B, Esc or CLOSE hands them back.
-        menu.setEnabled(false);
+        // The options wait under the panel until B, Esc or CLOSE hands them back.
         let leaving = false;
-        const panel = openSharePanel(text, url, () => {
-          sharing = false;
-          this.events.off(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
-          if (!leaving) menu.setEnabled(true);
+        const panel = await shareRun({ score: data.score, daily: sharedDaily }, {
+          onPanel: () => {
+            if (!chosen) menu.setEnabled(false);
+            return !chosen;
+          },
+          onPanelClose: () => {
+            sharing = false;
+            this.events.off(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
+            if (!leaving) menu.setEnabled(true);
+          },
         });
         // The panel is not part of the scene, so it has to be taken down with it.
         const onShutdown = () => {
           leaving = true;
-          panel.close();
+          panel?.close();
         };
-        this.events.once(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
+        if (panel) this.events.once(Phaser.Scenes.Events.SHUTDOWN, onShutdown);
+        else sharing = false;
       };
       const shareable = canShare();
       const controls = new ArcadeControls(this);

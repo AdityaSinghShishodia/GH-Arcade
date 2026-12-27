@@ -25,6 +25,6 @@ function imports(entry: string): Set<string> {
 it('shares the arcade shell without loading Phaser', () => {
   const used = imports('main.ts');
   expect(used).toContain('three');
-  for (const shared of ['boot', 'chrome', 'run-record', 'rng']) expect(used, shared).toContain(resolve(import.meta.dirname, `../../shared/${shared}.ts`));
+  for (const shared of ['boot', 'chrome', 'run-record', 'rng', 'share-run']) expect(used, shared).toContain(resolve(import.meta.dirname, `../../shared/${shared}.ts`));
   expect(used).not.toContain('phaser');
 });

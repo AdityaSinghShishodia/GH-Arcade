@@ -53,6 +53,8 @@ export interface RunState {
   ramContact: Set<number>;
   /** Rocks broken so far. */
   rocksBroken: number;
+  /** Enemies that have come so far. */
+  enemiesSpawned: number;
 }
 
 export function createGameWorld(seed: number | string) {
@@ -78,8 +80,12 @@ export function createGameWorld(seed: number | string) {
     draft: null,
     ramContact: new Set<number>(),
     rocksBroken: 0,
+    enemiesSpawned: 0,
   };
-  return { world, run, rng: createRng(seed).next, player: 0 };
+  // Each part of a run rolls its own dice, so nothing the player does (breaking a rock, reaching an
+  // upgrade) changes the field or which enemies come next. A daily challenge depends on that.
+  const dice = (part: string) => createRng(`${seed}:${part}`).next;
+  return { world, run, dice, rockDice: dice('rocks'), draftDice: dice('drafts'), player: 0 };
 }
 
 /** A new run: the rig at rest in the middle of a fresh asteroid field. The same seed gives the same field. */
