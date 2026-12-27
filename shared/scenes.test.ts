@@ -29,7 +29,9 @@ vi.mock('./ui', () => {
   const drawn = (): object => ({ setDepth: drawn, setOrigin: drawn });
   return {
     NEON: {},
+    MUTED_COLOR: '',
     blinkingPrompt: drawn,
+    fadeInScene: () => undefined,
     fadeToScene: (_scene: unknown, key: string, data: unknown, beforeStart?: () => void) => {
       beforeStart?.();
       ui.fades.push([key, data]);
@@ -328,5 +330,135 @@ describe('speed assist', () => {
     frame.setGameSpeed(1);
     frame.markRunStart();
     expect(scenes.finishRun('snake', 100)).toMatchObject({ isRecord: true, rank: 1 });
+  });
+});
+
+describe('shared score-to-beat links', () => {
+  const clearUi = () => {
+    ui.texts.length = 0;
+    ui.onStart.length = 0;
+    ui.fades.length = 0;
+  };
+
+  function installLocation(initialSearch: string, pathname = '/games/stack/', hash = '') {
+    const location = { origin: 'https://example.test', pathname, search: initialSearch, hash };
+    const replaceState = vi.fn((_state: unknown, _title: string, url: string) => {
+      const [pathAndSearch, nextHash = ''] = url.split('#');
+      const q = pathAndSearch.indexOf('?');
+      location.pathname = q < 0 ? pathAndSearch : pathAndSearch.slice(0, q);
+      location.search = q < 0 ? '' : pathAndSearch.slice(q);
+      location.hash = nextHash ? `#${nextHash}` : '';
+    });
+    vi.stubGlobal('window', {
+      matchMedia: () => ({ matches: false }),
+      addEventListener: () => undefined,
+      location,
+      history: { state: null, replaceState },
+    });
+    return { location, replaceState };
+  }
+
+  function uiScene(): Phaser.Scene {
+    const drawn = (): object => ({ setDepth: drawn, setOrigin: drawn });
+    const base = fakeScene();
+    return Object.assign(base.scene, {
+      add: { rectangle: drawn, text: drawn },
+      tweens: { add: () => undefined },
+    }) as unknown as Phaser.Scene;
+  }
+
+  it('includes beat=<score> in shared normal and daily links', async () => {
+    const share = vi.fn(() => Promise.resolve());
+    await fresh();
+    installLocation('');
+    vi.stubGlobal('document', { title: 'Neon Stack · GH Arcade' });
+    vi.stubGlobal('navigator', { share });
+    const { shareRun } = await import('./share-run');
+    const hooks = { onPanel: () => false, onPanelClose: () => undefined };
+
+    await shareRun({ score: 12400 }, hooks);
+    expect(share).toHaveBeenLastCalledWith({
+      text: `Neon Stack: ${(12400).toLocaleString()}`,
+      url: 'https://example.test/games/stack/?beat=12400',
+    });
+
+    await shareRun({ score: 48200, daily: '2026-11-13' }, hooks);
+    expect(share).toHaveBeenLastCalledWith({
+      text: `Neon Stack daily 2026-11-13: ${(48200).toLocaleString()}`,
+      url: 'https://example.test/games/stack/?mode=daily&day=2026-11-13&beat=48200',
+    });
+
+    await shareRun({ score: 0 }, hooks);
+    expect(share).toHaveBeenLastCalledWith({
+      text: 'Neon Stack: 0',
+      url: 'https://example.test/games/stack/',
+    });
+  });
+
+  it('words the outcome against the target score', async () => {
+    const { beatResultLine } = await import('./modes');
+    expect(beatResultLine(15000, 12400)).toBe('YOU BEAT IT');
+    expect(beatResultLine(12400, 12400)).toBe('TIED IT');
+    expect(beatResultLine(5000, 12400)).toBe(`${(7400).toLocaleString()} SHORT`);
+  });
+
+  it('shows BEAT n on the menu only for a valid target', async () => {
+    clearUi();
+    const { buildMenu } = await fresh();
+    installLocation('?beat=12400');
+    buildMenu(uiScene(), { gameId: 'stack', title: ['NEON', 'STACK'], help: 'Move' });
+    expect(ui.texts).toContain(`BEAT ${(12400).toLocaleString()}`);
+
+    clearUi();
+    installLocation('?beat=huge999999999999');
+    buildMenu(uiScene(), { gameId: 'stack', title: ['NEON', 'STACK'], help: 'Move' });
+    expect(ui.texts.some((t) => t.startsWith('BEAT '))).toBe(false);
+  });
+
+  it('shows the outcome in place of BEST, drops beat after one run and never records the target', async () => {
+    clearUi();
+    const { ArcadeGameOverScene, buildMenu } = await fresh();
+    const { getHighScore, getStats, getTopScores } = await import('./achievements');
+    const { getDailyHistory } = await import('./rng');
+    const { location, replaceState } = installLocation('?mode=daily&day=2026-11-13&beat=12400', '/games/stack/', '#top');
+
+    const over = Object.assign(new ArcadeGameOverScene(), uiScene());
+    over.create({ gameId: 'stack', score: 5000 });
+    expect(ui.texts).toContain(`${(7400).toLocaleString()} SHORT   NEW HIGH SCORE!`);
+    expect(ui.texts.some((t) => t.includes('BEST '))).toBe(false);
+    expect(replaceState).toHaveBeenCalledTimes(1);
+    expect(location.search).toBe('?mode=daily&day=2026-11-13');
+    expect(location.hash).toBe('#top');
+    // Only the player's own 5,000 is recorded; 12,400 never touches storage or records.
+    expect(getHighScore('stack')).toBe(5000);
+    expect(getTopScores('stack').map((e) => e.score)).toEqual([5000]);
+    expect(getStats('stack')).toMatchObject({ plays: 1, best: 5000, totalScore: 5000 });
+    expect(getDailyHistory('stack')).toEqual({});
+    const stored = Array.from({ length: localStorage.length }, (_, i) => localStorage.getItem(localStorage.key(i) ?? '') ?? '').join('\n');
+    expect(stored).not.toContain('12400');
+
+    clearUi();
+    buildMenu(uiScene(), { gameId: 'stack', title: ['NEON', 'STACK'], help: 'Move' });
+    expect(ui.texts.some((t) => t.startsWith('BEAT '))).toBe(false);
+
+    clearUi();
+    over.create({ gameId: 'stack', score: 3000 });
+    expect(ui.texts.some((t) => t.includes(`BEST ${(5000).toLocaleString()}`))).toBe(true);
+    expect(ui.texts.some((t) => t.includes('SHORT') || t === 'YOU BEAT IT')).toBe(false);
+  });
+
+  it('shows YOU BEAT IT when the player beats the target', async () => {
+    clearUi();
+    const { ArcadeGameOverScene } = await fresh();
+    installLocation('?beat=12400');
+    const over = Object.assign(new ArcadeGameOverScene(), uiScene());
+    over.create({ gameId: 'stack', score: 15000 });
+    expect(ui.texts).toContain('YOU BEAT IT   NEW HIGH SCORE!');
+
+    // Beating the friend but not the player's own best says only that.
+    clearUi();
+    installLocation('?beat=12400');
+    over.create({ gameId: 'stack', score: 13000 });
+    expect(ui.texts).toContain('YOU BEAT IT');
   });
 });

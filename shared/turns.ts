@@ -76,9 +76,14 @@ export function turnsResult(first: number, second: number): TurnsResult {
   };
 }
 
+/** The score-to-beat line shared by turns and shared challenge links. */
+export function beatLine(score: number): string {
+  return `BEAT ${score.toLocaleString()}`;
+}
+
 /** The HUD line that says whose run it is, and under it the score to beat once there is one. */
 export function turnHudLines(turn: Turn): string[] {
-  return turn.toBeat === undefined ? [`PLAYER ${turn.player}`] : [`PLAYER ${turn.player}`, `BEAT ${turn.toBeat.toLocaleString()}`];
+  return turn.toBeat === undefined ? [`PLAYER ${turn.player}`] : [`PLAYER ${turn.player}`, beatLine(turn.toBeat)];
 }
 
 /**

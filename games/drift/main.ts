@@ -6,7 +6,7 @@ import { bootPage, followGameSpeed } from '../../shared/boot';
 import { hideLoader, initGameChrome } from '../../shared/chrome';
 import { isTouchDevice } from '../../shared/device';
 import { markRunStart, notePlayedFrame, runAssisted, simDelta } from '../../shared/frame';
-import { linkedDay, modeAsked } from '../../shared/modes';
+import { linkedDay, modeAsked, scoreToBeat, takeBeatResult } from '../../shared/modes';
 import { ownHelp } from '../../shared/own-controls';
 import { announcePause, PAUSE_REQUEST_EVENT } from '../../shared/pause-events';
 import { DAILY_KEEP, DAILY_MODE_LABEL, dailyOutcome, type DailyRun, dailyRunFrom, dailySeed, dropPlayedDay, getDailyBest, playedDaily } from '../../shared/rng';
@@ -113,6 +113,12 @@ function start(): void {
   /** The best run so far, once there is one. */
   const bestLine = (): string[] => (getHighScore(GAME) > 0 ? [`Best: ${getHighScore(GAME)} ore`] : []);
 
+  /** The score a shared link asks the player to beat. */
+  const beatLine = (): string[] => {
+    const target = scoreToBeat();
+    return target === null ? [] : [`To beat: ${target.toLocaleString()} ore`];
+  };
+
   /** What the Daily item says about the challenge it starts. */
   const dailyDetail = (): string => {
     const linked = linkedDay(window.location.search, dailySeed(), DAILY_KEEP);
@@ -129,7 +135,7 @@ function start(): void {
       : `Thrust with ${helpKeys(['up', 'left', 'down', 'right'], 'WASD or the arrow keys')}. Aim and fire with the mouse, or hold ${keyLabel('alt', true)} to fire at the nearest wreck. ${keyLabel('action', true)} brakes.`;
     panel.show({
       title: 'Drift Rig',
-      lines: [steer, 'The drill cuts by itself when you match speed with a rock. Collect the ore and it buys upgrades.', ...bestLine()],
+      lines: [steer, 'The drill cuts by itself when you match speed with a rock. Collect the ore and it buys upgrades.', ...bestLine(), ...beatLine()],
       items: [{ label: 'Undock', onSelect: () => play(false) }, { label: 'Daily', detail: dailyDetail(), onSelect: () => play(true) }, arcade],
       // A link such as "?mode=daily" opens the menu on that choice, as in the other games.
       focus: modeAsked(window.location.search, DAILY_MODE_LABEL) ? 1 : 0,
@@ -242,6 +248,8 @@ function start(): void {
     // A run slowed by the speed assist counts as a play with scores of its own, and sets no record (shared/frame.ts).
     const { isRecord, rank, earned, detail } = recordGameOver({ gameId: GAME, score, assisted, ...dailyOutcome(daily) });
     if (detail) lines.push(sentence(detail));
+    const beatResult = takeBeatResult(score);
+    if (beatResult) lines.push(sentence(beatResult));
     if (assisted) lines.push(`Assist best ${getAssistScores(GAME)[0]?.score ?? score}`);
     else {
       // Not a record, but a run that made the game's top scores still gets a mention.
