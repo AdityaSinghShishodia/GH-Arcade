@@ -167,13 +167,13 @@ No accounts. No ads. Keyboard, touch or gamepad, solo or with a friend. Install 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://tmhsdigital.github.io/GH-Arcade/games/circuit/"><img src="public/thumbs/circuit.jpg" alt="Neon Circuit screenshot: a grid of wire tiles, some lit from the power source" width="100%" /></a>
+      <a href="https://tmhsdigital.github.io/GH-Arcade/games/circuit/"><img src=".github/assets/circuit.gif" alt="Neon Circuit gameplay: wire tiles turning one by one until power reaches the whole board and it lights up green" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/circuit/">Neon Circuit</a></h3>
       <sub>PUZZLE · TIMED · DAILY</sub>
       <p>Turn the wire tiles until power from the source lights every one. Each solved board adds time and brings a bigger grid.</p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://tmhsdigital.github.io/GH-Arcade/games/four/"><img src="public/thumbs/four.jpg" alt="Neon Four screenshot: a line of four pink discs winning on the grid" width="100%" /></a>
+      <a href="https://tmhsdigital.github.io/GH-Arcade/games/four/"><img src=".github/assets/four.gif" alt="Neon Four gameplay: pink and yellow discs dropping in turn until a diagonal of four pink ones wins" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/four/">Neon Four</a></h3>
       <sub>BOARD · VS CPU · 2-PLAYER HOT SEAT</sub>
       <p>Drop discs and line up four in a row. Beat the CPU at three strengths for a winning run, or play a friend in <b>two-player hot seat</b>, first to 3.</p>
@@ -181,13 +181,13 @@ No accounts. No ads. Keyboard, touch or gamepad, solo or with a friend. Install 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://tmhsdigital.github.io/GH-Arcade/games/echo/"><img src="public/thumbs/echo.jpg" alt="Neon Echo screenshot: four colored pads in a diamond around the round counter" width="100%" /></a>
+      <a href="https://tmhsdigital.github.io/GH-Arcade/games/echo/"><img src=".github/assets/echo.gif" alt="Neon Echo gameplay: four colored pads playing a pattern, then the player repeating it for a perfect round" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/echo/">Neon Echo</a></h3>
       <sub>MEMORY · CLASSIC OR BLITZ · 2-PLAYER TURNS · DAILY</sub>
       <p>Watch four glowing pads play a pattern, then play it back before the ring runs out. It grows and speeds up every round, solo or in <b>two-player turns</b>.</p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://tmhsdigital.github.io/GH-Arcade/games/guard/"><img src="public/thumbs/guard.jpg" alt="Sky Guard screenshot: meteors falling toward five domes and a central spire" width="100%" /></a>
+      <a href="https://tmhsdigital.github.io/GH-Arcade/games/guard/"><img src=".github/assets/guard.gif" alt="Sky Guard gameplay: interceptors bursting among falling meteors in chains over five domes while a carrier passes" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/guard/">Sky Guard</a></h3>
       <sub>SHOOTER · WAVES · DAILY</sub>
       <p>Defend five domes from meteors, splitters, darts and carriers. Shots cost charge and blasts chain, so place them well.</p>
@@ -195,13 +195,13 @@ No accounts. No ads. Keyboard, touch or gamepad, solo or with a friend. Install 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://tmhsdigital.github.io/GH-Arcade/games/nonogram/"><img src="public/thumbs/nonogram.jpg" alt="Neon Nonogram screenshot: a 10 by 10 picture-logic grid partly filled in" width="100%" /></a>
+      <a href="https://tmhsdigital.github.io/GH-Arcade/games/nonogram/"><img src=".github/assets/nonogram.gif" alt="Neon Nonogram gameplay: rows being filled in from the clues until the finished picture lights up" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/nonogram/">Neon Nonogram</a></h3>
       <sub>PUZZLE · 3 BOARD SIZES · DAILY</sub>
       <p>Use the number clues on every row and column to fill in the hidden picture. Every puzzle solves by logic alone, no guessing.</p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://tmhsdigital.github.io/GH-Arcade/games/glide/"><img src="public/thumbs/glide.jpg" alt="Neon Glide screenshot: a glider following a line of orbs through a cavern" width="100%" /></a>
+      <a href="https://tmhsdigital.github.io/GH-Arcade/games/glide/"><img src=".github/assets/glide.gif" alt="Neon Glide gameplay: a glider following lines of orbs past spikes, blocks and moving gates in a cavern" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/glide/">Neon Glide</a></h3>
       <sub>ENDLESS · ONE BUTTON · DAILY</sub>
       <p>Hold to thrust, let go to sink, and thread a winding cavern that narrows and speeds up. Chain orbs for a multiplier up to ×8.</p>
@@ -209,7 +209,7 @@ No accounts. No ads. Keyboard, touch or gamepad, solo or with a friend. Install 
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://tmhsdigital.github.io/GH-Arcade/games/drift/"><img src="public/thumbs/drift.jpg" alt="Drift Rig screenshot: a mining rig drilling an asteroid while wrecks close in" width="100%" /></a>
+      <a href="https://tmhsdigital.github.io/GH-Arcade/games/drift/"><img src=".github/assets/drift.gif" alt="Drift Rig gameplay: a mining rig drilling asteroids and collecting ore while it shoots at wrecks" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/drift/">Drift Rig</a></h3>
       <sub>ACTION · SHOOTER · 3D · DAILY</sub>
       <p>Fly a mining rig that never quite stops. Match speed with an asteroid to drill it, spend the ore on upgrades, and hold off a growing swarm.</p>
