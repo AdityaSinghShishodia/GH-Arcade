@@ -152,14 +152,14 @@ describe('restoreText', () => {
   });
 
   it('passes through shape refusals with the message a file gets, saying text', async () => {
-    const refused: ImportResult = { ok: false, reason: 'This is not a GH Arcade backup file.' };
+    const refused: ImportResult = { ok: false, reason: 'This is not a GH Arcade backup.' };
     expect(await restoreText('{}', false, deps(true, refused))).toEqual({
       kind: 'failed',
-      message: 'This is not a GH Arcade backup file. Nothing was changed.',
+      message: 'This is not a GH Arcade backup. Nothing was changed.',
     });
     expect(await restoreText('{}', true, deps(true, refused))).toEqual({
       kind: 'failed',
-      message: 'This is not a GH Arcade backup file. Nothing was changed.',
+      message: 'This is not a GH Arcade backup. Nothing was changed.',
     });
   });
 });
@@ -393,7 +393,7 @@ describe('initDataPanel', () => {
   it('shows the same size, JSON and shape errors for pasted text without reloading', async () => {
     const page = installPage();
     confirm.askToConfirm.mockResolvedValue(true);
-    backup.importBackup.mockReturnValue({ ok: false, reason: 'This is not a GH Arcade backup file.' });
+    backup.importBackup.mockReturnValue({ ok: false, reason: 'This is not a GH Arcade backup.' });
     initDataPanel();
     page.paste.click();
 
@@ -410,7 +410,7 @@ describe('initDataPanel', () => {
 
     page.field.value = '{}';
     await page.backupReplace.fire('click');
-    expect(page.note.textContent).toBe('This is not a GH Arcade backup file. Nothing was changed.');
+    expect(page.note.textContent).toBe('This is not a GH Arcade backup. Nothing was changed.');
     expect(page.reload).not.toHaveBeenCalled();
   });
 
