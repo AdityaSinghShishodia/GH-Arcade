@@ -2,6 +2,12 @@
 
 Notable changes to GH Arcade, newest first. The site deploys from `main` on every push, so there are no version numbers; entries are grouped by date. The [roadmap](README.md#roadmap) lists what is planned.
 
+## 2026-12-27
+
+### Fixed
+
+- Every Phaser game: Enter and Space work on the page's own buttons (Pause, Fullscreen, the rotate hint), and Enter follows the Arcade link, instead of acting in the game.
+
 ## 2026-12-25
 
 ### Added

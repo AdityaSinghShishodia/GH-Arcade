@@ -1,3 +1,4 @@
+import { givePageKeysBack } from './page-keys';
 import { PAUSE_REQUEST_EVENT, PAUSE_STATE_EVENT } from './pause';
 import { STORAGE_PREFIX } from './storage';
 import { toolbarStrip } from './toolbar-strip';
@@ -13,6 +14,7 @@ export { hideLoader, showBootError } from './loader';
  */
 export function initGameChrome(aspect: number): void {
   keepToolbarClear(aspect);
+  givePageKeysBack();
 
   const bar = document.createElement('div');
   bar.className = 'game-toolbar';
