@@ -190,13 +190,23 @@
 
         <section id="your-data">
           <h3>Your data</h3>
-          <p class="hint">Trophies, stats, best scores and settings are saved in this browser only. Download a backup to keep them safe or to move them to another device. Restoring replaces what is here; merging keeps the best of both.</p>
+          <p class="hint">Trophies, stats, best scores and settings are saved in this browser only. Download or copy a backup to keep them safe or to move them to another device. Restoring replaces what is here; merging keeps the best of both.</p>
           <p id="data-protection" class="hint" hidden></p>
           <div class="data-actions">
             <button id="export-data" class="text-button" type="button">Download backup</button>
+            <button id="copy-data" class="text-button" type="button">Copy backup</button>
             <button id="import-data" class="text-button" type="button">Restore from backup</button>
             <button id="merge-data" class="text-button" type="button">Merge a backup</button>
+            <button id="paste-data" class="text-button" type="button">Paste backup</button>
             <button id="reset-scores" class="text-button" type="button">Reset best scores</button>
+          </div>
+          <div id="backup-box" class="backup-box" hidden>
+            <textarea id="backup-text" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="Backup JSON"></textarea>
+            <div class="data-actions">
+              <button id="backup-replace" class="text-button" type="button">Replace</button>
+              <button id="backup-merge" class="text-button" type="button">Merge</button>
+              <button id="backup-close" class="text-button" type="button">Close</button>
+            </div>
           </div>
           <input id="import-file" type="file" accept="application/json,.json" hidden />
           <p id="data-note" class="hint" role="status" hidden></p>
