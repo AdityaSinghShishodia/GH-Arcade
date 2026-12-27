@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { BOARD, GAME_ID, HEIGHT, HINT_LIMIT, HINT_MAX_MS, HINT_SHOW_MS, HINT_SLICE_MS, MAX_CELL, REPEAT_DELAY_MS, SOLVED_MS, STEP_MS, WIDTH } from '../config';
+import { BOARD, GAME_ID, HEIGHT, HINT_LIMIT, HINT_MAX_MS, HINT_MAX_NODES, HINT_SHOW_MS, HINT_SLICE_MS, MAX_CELL, REPEAT_DELAY_MS, SOLVED_MS, STEP_MS, WIDTH } from '../config';
 import { EXTRA_CONTROLS } from '../controls';
 import { type CustomBests, customId, loadCustomBests, readCustom, recordCustomSolve, saveCustomBests } from '../custom';
 import { LEVELS } from '../levels';
@@ -276,7 +276,7 @@ export class GameScene extends Phaser.Scene {
       this.showHint(known);
       return;
     }
-    this.thinking = { run: beginSearch(this.level, state, HINT_LIMIT), from: state, spentMs: 0 };
+    this.thinking = { run: beginSearch(this.level, state, HINT_LIMIT, HINT_MAX_NODES), from: state, spentMs: 0 };
     this.thinkingText.setVisible(true);
     this.think();
   }
