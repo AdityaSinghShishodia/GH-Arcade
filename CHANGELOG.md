@@ -11,6 +11,7 @@ Notable changes to GH Arcade, newest first. The site deploys from `main` on ever
 - Shared result links include the score to beat (`?beat=<score>`), shown on the menu and as the outcome on the game-over screen for one run without affecting saved records.
 - Hub: a Not played filter, a line with games to try next based on what you play most, and a Surprise me button that opens one you have not played. The trophy for playing every game shows how far you are.
 - Hub: the cards of Neon Mines and Neon Nonogram show Continue while an unfinished board is saved, and open on it.
+- Neon Breakout: share a level from the editor as a link with SHARE. Opening a link loads the level to play or edit without overwriting your saved level unless you choose to replace it, and a bad link shows a message on the menu.
 - Drift Rig has a Daily mode: the same asteroid field and the same enemies for everyone on a given date, with its own best, streak and shared link.
 - Drift Rig: Share and your place in the top five on the end screen, a way back to the menu, and a Settings page in the pause menu with volume, sound, colors, rumble, speed and the touch controls.
 - Neon Pinball and Neon Echo have a TURNS mode for two players on one device: each plays a run, passing the controller, and the higher score wins. Turn runs do not change high scores, dailies or trophies.

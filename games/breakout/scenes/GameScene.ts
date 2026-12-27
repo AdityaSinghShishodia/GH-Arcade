@@ -56,8 +56,10 @@ interface GameData {
   daily?: boolean;
   /** The daily challenge already under way, handed from level to level so a run keeps its day past midnight UTC. */
   run?: DailyRun | null;
-  /** Play the level drawn in the editor: one level, with no best score and no trophies. */
+  /** Play the level drawn in the editor or opened from a link: one level, with no best score and no trophies. */
   custom?: boolean;
+  /** Rows of a shared level, so it runs without overwriting the player's own saved level. */
+  layout?: readonly string[];
   /** The menu's EDITOR choice: open the level editor instead of a game. */
   editor?: boolean;
 }
@@ -89,6 +91,8 @@ export class GameScene extends Phaser.Scene {
   private layout: readonly string[] = layoutFor(0);
   /** True when the level is the player's own, which earns no best score and no trophies. */
   private custom = false;
+  /** Rows of a shared custom level, kept so restart and rematch replay it instead of the saved design. */
+  private customLayout: readonly string[] | undefined;
   /** True when this start only passes through to the level editor. */
   private toEditor = false;
 
@@ -130,6 +134,7 @@ export class GameScene extends Phaser.Scene {
     this.dice = diceFor(this.daily);
 
     this.custom = data.custom === true;
+    this.customLayout = undefined;
     this.toEditor = data.editor === true;
     this.layout = layoutFor(this.level);
     if (this.custom) {
@@ -139,10 +144,13 @@ export class GameScene extends Phaser.Scene {
       this.lives = START_LIVES;
       this.daily = null;
       this.dice = diceFor(null);
-      // The saved level is read through its checks; one with no brick left goes back to the editor.
-      const layout = gridToLayout(loadCustomGrid());
+      // The saved level (or a shared level's rows) is read through its checks; one with no brick left goes back to the editor.
+      const layout = data.layout ?? gridToLayout(loadCustomGrid());
       if (layoutProblem(layout)) this.toEditor = true;
-      else this.layout = layout;
+      else {
+        this.layout = layout;
+        if (data.layout) this.customLayout = data.layout;
+      }
     }
   }
 
@@ -279,7 +287,7 @@ export class GameScene extends Phaser.Scene {
     // Restart always goes back to level 1, not the level in progress.
     this.pause = new PauseController(this, this.controls, {
       canPause: () => !this.levelDone,
-      restartData: { level: 0, score: 0, daily: this.daily !== null, custom: this.custom },
+      restartData: { level: 0, score: 0, daily: this.daily !== null, custom: this.custom, ...(this.customLayout && { layout: this.customLayout }) },
     });
 
     this.input.on('pointermove', (p: Phaser.Input.Pointer) => (this.targetX = p.x));
@@ -545,7 +553,7 @@ export class GameScene extends Phaser.Scene {
       color,
       tally: this.score.toLocaleString(),
       jingle,
-      rematchData: { level: 0, score: 0, custom: true },
+      rematchData: { level: 0, score: 0, custom: true, ...(this.customLayout && { layout: this.customLayout }) },
     });
   }
 

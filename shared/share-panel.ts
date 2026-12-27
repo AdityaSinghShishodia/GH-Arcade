@@ -29,11 +29,11 @@ function button(label: string): HTMLButtonElement {
 }
 
 /**
- * Opens the panel with `text` and `url` and calls `onClose` once it is dismissed. While it is open
+ * Opens the panel with `text` and `url` and calls `onClose` once it is dismissed. `what` names the thing shared. While it is open
  * the keyboard belongs to the panel, so the game under it does not also act on the keys; the caller
  * still has to stop its own gamepad handling until `onClose`.
  */
-export function openSharePanel(text: string, url: string, onClose: () => void): SharePanel {
+export function openSharePanel(text: string, url: string, onClose: () => void, what = 'result'): SharePanel {
   const body = shareBody(text, url);
   const before = document.activeElement;
 
@@ -43,16 +43,16 @@ export function openSharePanel(text: string, url: string, onClose: () => void): 
   panel.className = 'share-panel';
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
-  panel.setAttribute('aria-label', 'Share your result');
+  panel.setAttribute('aria-label', `Share your ${what}`);
 
   const title = document.createElement('strong');
-  title.textContent = 'Share your result';
+  title.textContent = `Share your ${what}`;
   const field = document.createElement('textarea');
   field.className = 'share-panel-text';
   field.readOnly = true;
   field.rows = 2;
   field.value = body;
-  field.setAttribute('aria-label', 'Your result and its link');
+  field.setAttribute('aria-label', `Your ${what} and its link`);
   const status = document.createElement('p');
   status.className = 'share-panel-status';
   status.setAttribute('role', 'status');
@@ -114,7 +114,7 @@ export function openSharePanel(text: string, url: string, onClose: () => void): 
       }
       if (!open) return;
       selectText();
-      status.textContent = copied ? 'Copied. Paste your result anywhere.' : "Couldn't copy. The text is selected: press Ctrl+C (Cmd+C on a Mac).";
+      status.textContent = copied ? `Copied. Paste your ${what} anywhere.` : "Couldn't copy. The text is selected: press Ctrl+C (Cmd+C on a Mac).";
     })();
   });
   closeButton.addEventListener('click', close);
