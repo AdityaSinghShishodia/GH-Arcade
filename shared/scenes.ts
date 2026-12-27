@@ -4,7 +4,7 @@ import { announce } from './announce';
 import { ArcadeControls } from './controls';
 import { markRunStart, runAssisted } from './frame';
 import { OptionMenu } from './menu';
-import { modeIndex } from './modes';
+import { modeIndex, scoreToBeat, takeBeatResult } from './modes';
 import { dropPlayedDay } from './rng';
 import { ASSIST_LINE, type EndedRun, finishRun, recordGameOver } from './run-record';
 import { playNotes, SUCCESS_NOTES } from './sfx';
@@ -12,7 +12,7 @@ import { keyLabel } from './settings';
 import { canShare } from './share';
 import { shareRun } from './share-run';
 import { isTouchDevice } from './touch';
-import { secondTurnData, setTurnRun, type Turn, turnFrom, TURNS_START, turnsResult, withTurns } from './turns';
+import { beatLine, secondTurnData, setTurnRun, type Turn, turnFrom, TURNS_START, turnsResult, withTurns } from './turns';
 import { blinkingPrompt, fadeInScene, fadeToScene, MUTED_COLOR, NEON, neonText, onStart } from './ui';
 
 /**
@@ -69,11 +69,11 @@ export function buildMenu(scene: Phaser.Scene, opts: MenuOptions): void {
 
   announce(`${top} ${bottom}`);
   const best = getHighScore(opts.gameId);
-  if (best > 0) {
-    const line = `BEST ${best.toLocaleString()}`;
-    neonText(scene, width / 2, 320, line, 16, NEON.yellow);
-    announce(line);
-  }
+  const beat = scoreToBeat();
+  const lines = [...(best > 0 ? [`BEST ${best.toLocaleString()}`] : []), ...(beat === null ? [] : [beatLine(beat)])];
+  // One line for both: some games write their own just below it.
+  if (lines.length) neonText(scene, width / 2, 320, lines.join('   '), 16, NEON.yellow);
+  for (const line of lines) announce(line);
 
   scene.add
     .text(width / 2, height - 60, opts.help, {
@@ -292,7 +292,11 @@ export class ArcadeGameOverScene extends Phaser.Scene {
     if (detail) neonText(this, width / 2, 270, detail, 14, NEON.white);
     for (const line of ['GAME OVER', `SCORE ${data.score.toLocaleString()}`, ...(detail ? [detail] : [])]) announce(line);
 
-    if (isRecord) {
+    const outcome = takeBeatResult(data.score);
+    if (outcome) {
+      neonText(this, width / 2, 315, outcome, 16, NEON.yellow);
+      announce(outcome);
+    } else if (isRecord) {
       const record = neonText(this, width / 2, 315, 'NEW HIGH SCORE!', 18, NEON.yellow);
       announce('NEW HIGH SCORE');
       this.tweens.add({ targets: record, scale: 1.15, duration: 400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });

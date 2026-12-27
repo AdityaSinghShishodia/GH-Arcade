@@ -1,5 +1,5 @@
 import { DAILY_MODE_LABEL } from './rng';
-import { modeQuery } from './modes';
+import { modeQuery, withBeat } from './modes';
 import { resultText, shareResult } from './share';
 import { openSharePanel, type SharePanel } from './share-panel';
 import { showToast } from './toast';
@@ -19,7 +19,7 @@ export async function shareRun(
   const text = resultText({ title: document.title.split(' · ')[0], score, daily });
   // A daily result links to its day, so whoever opens it gets the same board even after midnight UTC.
   const page = window.location.origin + window.location.pathname;
-  const url = daily ? page + modeQuery(DAILY_MODE_LABEL, daily) : page;
+  const url = withBeat(daily ? page + modeQuery(DAILY_MODE_LABEL, daily) : page, score);
   const outcome = await shareResult(text, url);
   if (outcome === 'copied') showToast('Copied', 'Paste your result anywhere');
   return outcome === 'failed' && onPanel() ? openSharePanel(text, url, onPanelClose) : null;

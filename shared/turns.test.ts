@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTurnRun, secondTurnData, setTurnRun, turnFrom, turnHudLines, TURNS_START, turnsResult, withTurns } from './turns';
+import { beatLine, isTurnRun, secondTurnData, setTurnRun, turnFrom, turnHudLines, TURNS_START, turnsResult, withTurns } from './turns';
 
 describe('turns', () => {
   it('adds TURNS after a menu\'s own modes, or beside PLAY when it had none', () => {
@@ -39,6 +39,11 @@ describe('turns', () => {
     expect(turnsResult(1200, 900)).toEqual({ winner: 1, title: 'PLAYER 1 WINS!', tally: `${(1200).toLocaleString()} - 900` });
     expect(turnsResult(900, 1200)).toMatchObject({ winner: 2, title: 'PLAYER 2 WINS!' });
     expect(turnsResult(0, 0)).toEqual({ winner: 0, title: 'DRAW', tally: '0 - 0' });
+  });
+
+  it('formats the score to beat line', () => {
+    expect(beatLine(12400)).toBe(`BEAT ${(12400).toLocaleString()}`);
+    expect(beatLine(0)).toBe('BEAT 0');
   });
 
   it('labels the HUD with the player and the score to beat', () => {
