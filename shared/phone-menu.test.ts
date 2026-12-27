@@ -76,13 +76,14 @@ async function setup(host: string | null = 'https://controller.plus') {
 }
 
 describe('phoneLobby', () => {
-  it('opens from the title and keeps P2 until the player explicitly ends it', async () => {
+  it('opens from the title and keeps both phones until the player explicitly ends one', async () => {
     const { scene, phoneLobby, controls, calls, one, phone, events } = await setup();
     const modes = { setEnabled: vi.fn() };
     const down = vi.fn(() => true);
     vi.spyOn(one, 'end').mockReturnValue(undefined);
     const ready = phoneLobby(scene, 'pong', { ...controls, justPressed: down } as unknown as ArcadeControls, modes as unknown as OptionMenu)!;
-    expect(calls.end).toHaveBeenCalledOnce();
+    expect(calls.end).not.toHaveBeenCalled();
+    expect(one.end).not.toHaveBeenCalled();
     expect(calls.connect).not.toHaveBeenCalled();
     expect(controls.addVirtual).toHaveBeenCalledTimes(12);
     events.emit('update');
@@ -97,11 +98,11 @@ describe('phoneLobby', () => {
       expect(ready({ players: 1, cpu: 'hard' })).toBe(false);
       expect(ready({ players: 1, daily: true })).toBe(false);
     }
-    expect(calls.end).toHaveBeenCalledOnce();
+    expect(calls.end).not.toHaveBeenCalled();
     picker.items[1].onSelect();
     menu.items[1].onSelect();
-    expect(calls.end).toHaveBeenCalledTimes(2);
-    expect(one.end).toHaveBeenCalledOnce();
+    expect(calls.end).toHaveBeenCalledOnce();
+    expect(one.end).not.toHaveBeenCalled();
   });
 });
 
@@ -163,7 +164,7 @@ describe('the phone page of the pause menu', () => {
     page(controls)!.create([], pause).show(true);
     picker.items[1].onSelect();
     expect(texts[0].text).toContain('controller.plus, an outside service');
-    expect(texts[0].text).toContain('Nothing is loaded or sent until you choose CONNECT.');
+    expect(texts[0].text).toContain('Nothing is sent until you choose CONNECT.');
     expect(menu.labels).toEqual(['CONNECT', 'BACK']);
     expect(calls.connect).not.toHaveBeenCalled();
     menu.items[0].onSelect();

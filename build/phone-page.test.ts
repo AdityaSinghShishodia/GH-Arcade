@@ -6,25 +6,30 @@ const HOST = 'https://controller.plus';
 const SITE = 'https://arcade.example';
 const GAME = { id: 'gh-arcade-pong', name: 'Neon Pong' };
 
-const html = phoneHtml(HOST);
-const script = html.match(/<script data-host="[^"]*">([\s\S]*)<\/script>/)![1];
+const html = await phoneHtml(HOST);
+const [sdk, script] = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 
 describe('phone.html', () => {
-  it('allows its own script by hash, the pairing service, and nothing else', () => {
-    const hash = createHash('sha256').update(script).digest('base64');
+  it('runs the pinned SDK and its own script by hash, and no code from the service', () => {
+    const [first, second] = [sdk, script].map((text) => createHash('sha256').update(text).digest('base64'));
     expect(html.match(/Content-Security-Policy" content="([^"]*)"/)![1]).toBe(
-      `default-src 'none'; script-src 'sha256-${hash}' ${HOST}; connect-src ${HOST} wss://controller.plus; base-uri 'none'; form-action 'none'`,
+      `default-src 'none'; script-src 'sha256-${first}' 'sha256-${second}'; connect-src ${HOST} wss://controller.plus; base-uri 'none'; form-action 'none'`,
     );
   });
 
-  it('is part of the build only when the site names a service', () => {
-    const emitted = (host: string | null) => {
+  it('carries an SDK that offers what the script uses', () => {
+    const exported = new Function(`${sdk}; return ControllerPlus;`)();
+    expect(exported).toMatchObject({ createRoom: expect.any(Function), trackPlayers: expect.any(Function) });
+  });
+
+  it('is part of the build only when the site names a service', async () => {
+    const emitted = async (host: string | null) => {
       const emitFile = vi.fn();
-      (phonePage(host).generateBundle as () => void).call({ emitFile } as never);
+      await (phonePage(host).generateBundle as () => Promise<void>).call({ emitFile } as never);
       return emitFile.mock.calls;
     };
-    expect(emitted(null)).toEqual([]);
-    expect(emitted(HOST)).toEqual([[{ type: 'asset', fileName: PHONE_PAGE, source: html }]]);
+    expect(await emitted(null)).toEqual([]);
+    expect(await emitted(HOST)).toEqual([[{ type: 'asset', fileName: PHONE_PAGE, source: html }]]);
   });
 });
 
@@ -47,14 +52,14 @@ function run(selfOrigin = 'null') {
     close: vi.fn(),
   };
   const players = Object.assign(new Map<string, unknown>(), { online: true, close: vi.fn() });
-  const createRoom = vi.fn(async (_options: object) => room);
+  const createRoom = vi.fn(async (_options: { signal: AbortSignal }) => room);
   const hooks: { joined?: (p: unknown) => void } = {};
-  const load = vi.fn(async (_url: string) => ({ createRoom, trackPlayers: (_room: unknown, h: object) => (Object.assign(hooks, h), players) }));
-  // The browser runs it as a script of the page. Here import() is a stand-in, as nothing may be fetched.
-  const names = ['document', 'self', 'parent', 'location', 'addEventListener', 'setInterval', 'clearInterval', 'load'];
+  const ControllerPlus = { createRoom, trackPlayers: (_room: unknown, h: object) => (Object.assign(hooks, h), players) };
+  // The browser runs it as a script of the page, after the SDK. Here the SDK is a stand-in, as nothing may be fetched.
+  const names = ['document', 'self', 'parent', 'location', 'addEventListener', 'setInterval', 'clearInterval', 'ControllerPlus'];
   const listen = (name: string, fn: (e: unknown) => void) => heard.set(name, fn);
-  new Function(...names, script.replace('import(', 'load('))(
-    { currentScript: { dataset: { host: HOST } } }, { origin: selfOrigin }, parent, { origin: SITE }, listen, vi.fn(), vi.fn(), load,
+  new Function(...names, script)(
+    { currentScript: { dataset: { host: HOST } } }, { origin: selfOrigin }, parent, { origin: SITE }, listen, vi.fn(), vi.fn(), ControllerPlus,
   );
   const ask = async (from: object = {}) => {
     heard.get('message')!({ source: parent, origin: SITE, ports: [port], data: { game: GAME }, ...from });
@@ -66,27 +71,26 @@ function run(selfOrigin = 'null') {
     players.set(p.id, p);
     return p;
   };
-  return { ask, tell, join, said, load, createRoom, room, players, hooks, happens: (name: string, e: object) => roomEvents.get(name)!(e) };
+  return { ask, tell, join, said, createRoom, room, players, hooks, happens: (name: string, e: object) => roomEvents.get(name)!(e) };
 }
 
 describe('the script of phone.html', () => {
-  it('loads nothing by itself, for another site, for another window or outside a sandbox', async () => {
+  it('asks for no room by itself, for another site, for another window or outside a sandbox', async () => {
     const page = run();
-    expect(page.load).not.toHaveBeenCalled();
+    expect(page.createRoom).not.toHaveBeenCalled();
     await page.ask({ origin: 'https://other.example' });
     await page.ask({ source: {} });
     await page.ask({ ports: [] });
-    expect(page.load).not.toHaveBeenCalled();
+    expect(page.createRoom).not.toHaveBeenCalled();
     const unboxed = run(SITE);
     await unboxed.ask();
-    expect(unboxed.load).not.toHaveBeenCalled();
+    expect(unboxed.createRoom).not.toHaveBeenCalled();
   });
 
   it('opens a room for one phone and passes on its invitation, name and input', async () => {
     const page = run();
     await page.ask();
-    expect(page.load.mock.calls).toEqual([[`${HOST}/sdk/src/relay-host.mjs`]]);
-    expect(page.createRoom.mock.calls).toEqual([[{ game: GAME, maxPlayers: 1, relay: HOST, localControllers: false }]]);
+    expect(page.createRoom.mock.calls).toEqual([[{ game: GAME, maxPlayers: 1, relay: HOST, localControllers: false, signal: expect.any(AbortSignal) }]]);
     expect(page.said).toEqual([{ room: { qr: '<svg/>', code: 'ABCDEF' } }]);
     page.join();
     page.happens('input', {});
@@ -133,12 +137,20 @@ describe('the script of phone.html', () => {
     await full.ask();
     expect(full.said[0]).toEqual({ error: 'room_limit' });
     const gone = run();
-    gone.load.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+    gone.createRoom.mockRejectedValueOnce(new TypeError('Failed to fetch'));
     await gone.ask();
     expect(gone.said[0]).toEqual({ error: 'unreachable' });
   });
 
-  it('closes a room that was still being opened when the game gave up', async () => {
+  it('gives up a room that is still being made, without calling that a problem', async () => {
+    const page = run();
+    page.createRoom.mockImplementationOnce(({ signal }) => new Promise((_done, stop) => signal.addEventListener('abort', () => stop(signal.reason))));
+    await page.ask();
+    page.tell({ close: true });
+    await vi.waitFor(() => expect(page.said).toEqual([{ closed: true }]));
+  });
+
+  it('closes a room that opened just as the game gave up', async () => {
     const page = run();
     let opened: (room: typeof page.room) => void = () => undefined;
     page.createRoom.mockReturnValueOnce(new Promise((done) => (opened = done)));

@@ -542,7 +542,7 @@ By contributing, you agree that your work is released under the project's MIT Li
 
 ## License
 
-[MIT](LICENSE) © 2026 TM Hospitality Strategies. You're free to use, modify and share the code, including commercially, as long as you keep the copyright notice.
+[MIT](LICENSE) © 2026 TM Hospitality Strategies. You're free to use, modify and share the code, including commercially, as long as you keep the copyright notice. The Controller+ SDK in [`vendor/controller-plus`](vendor/controller-plus/README.md) has [its own license](vendor/controller-plus/LICENSE.md).
 
 <br />
 

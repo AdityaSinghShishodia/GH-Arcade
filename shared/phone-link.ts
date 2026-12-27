@@ -2,7 +2,7 @@ import { PAD, rumbleEffect } from './gamepad';
 
 /**
  * A phone in one seat: the game's end of the line to phone.html, the sandboxed page that runs
- * the pairing service's code (build/phone-page.ts). That code is not trusted here. What it says is checked
+ * the pairing SDK (build/phone-page.ts). Neither it nor the service behind it is trusted here. What it says is checked
  * and cut down to a name, a stick and the six actions below, and a phone that goes quiet, drops out or
  * leaves lets go of everything at once. The line outlives the scenes, so a rematch keeps the phone.
  * No Phaser here.

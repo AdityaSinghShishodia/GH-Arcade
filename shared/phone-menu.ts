@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import type { ArcadeControls } from './controls';
+import { isTouchDevice } from './device';
 import { OptionMenu } from './menu';
 import type { PausePage } from './pause';
 import { PHONE_HOST } from './phone-host';
@@ -87,12 +88,11 @@ const status = (i: number) => {
 /** A separate row keeps the original mode order, spacing and daily links. */
 export function phoneLobby(scene: Phaser.Scene, game: string, controls: ArcadeControls, modes: OptionMenu) {
   if (!PHONE_HOST) return;
-  // MAIN MENU ends the previous session. RESTART and REMATCH go straight to gameplay.
-  phones.forEach((p) => p.end());
+  // Phones stay paired on the way back to the title, so a change of mode needs no new scan. END does it.
   phoneResults(scene, game, controls);
   const { width, height } = scene.scale.gameSize;
   const x = width / 2;
-  const button = neonText(scene, x, 470, 'PHONES [DOWN]', 13, NEON.yellow).setInteractive({ useHandCursor: true });
+  const button = neonText(scene, x, 470, isTouchDevice() ? 'PHONES' : 'PHONES [DOWN]', 13, NEON.yellow).setInteractive({ useHandCursor: true });
   const labels = phones.map((_, i) => neonText(scene, x + (i ? 220 : -220), 470, '', 10, color(game, i)));
   const panel = scene.add.container(0, 0, [
     scene.add.rectangle(0, 0, width, height, NEON.bg, 0.96).setOrigin(0),
@@ -279,12 +279,11 @@ class PhoneMenu {
         return {
           lead: 'ADD A PHONE',
           body:
-            `${SERVICE}, an outside service, pairs the phone. CONNECT loads its\n` +
-            'code, kept apart from the arcade, and opens a room there. The service sees\n' +
-            "your network address, this game's name and the phone player's name, and may pass\n" +
-            'on their button presses. Its page on the phone also sends it usage counts.\n' +
-            'For a direct link, the phone and a server the service names see your address too.\n' +
-            'Nothing is loaded or sent until you choose CONNECT.',
+            `This uses ${SERVICE}, an outside service. Kids: ask a grown-up first.\n` +
+            "It sees both devices' network addresses, this game's name, the name typed\n" +
+            'on the phone and, at times, the button presses. Its page on the phone also\n' +
+            'counts visits and minutes played. You can skip the name.\n' +
+            'Nothing is sent until you choose CONNECT.',
           options: [['CONNECT', connect], ['BACK', back]],
         };
       case 'connecting':

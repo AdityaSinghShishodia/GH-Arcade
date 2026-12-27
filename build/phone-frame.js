@@ -1,12 +1,12 @@
-/* global addEventListener, clearInterval, document, location, parent, self, setInterval */
+/* global AbortController, addEventListener, clearInterval, ControllerPlus, document, location, parent, self, setInterval */
 
 /**
- * The script of phone.html. It loads the Controller+ SDK from the pairing service, opens a room for one
- * phone there and passes messages between that room and the game (shared/phone-link.ts, which checks
+ * The script of phone.html. It opens a room for one phone on the pairing service, with the arcade's own
+ * pinned copy of the Controller+ SDK (the script before this one), and passes messages between that room and the game (shared/phone-link.ts, which checks
  * everything it is told). Plain JavaScript, because it goes into the page exactly as written and the
  * page's policy pins it by its hash (build/phone-page.ts).
  *
- * Nothing is loaded until the game asks for a room, which it does when a player chooses CONNECT.
+ * Nothing is sent to the service until the game asks for a room, which it does when a player chooses CONNECT.
  */
 (() => {
   const { host } = document.currentScript.dataset;
@@ -18,6 +18,7 @@
     let timer;
     let opening = true;
     let closed = false;
+    const cancel = new AbortController();
     // The room has one seat, and the service keeps it for a phone that drops out.
     const phone = () => players?.values().next().value;
     const bits = (buttons) => buttons.reduce((sum, value, i) => (value >= 0.5 ? sum | (1 << i) : sum), 0);
@@ -30,8 +31,8 @@
     };
     const close = () => {
       closed = true;
-      // Closing while the room is still being made waits for it, so it does not stay open on the service.
-      if (opening) return;
+      // A room that is still being made is given up. The code below then finishes closing.
+      if (opening) return cancel.abort();
       clearInterval(timer);
       players?.close();
       room?.close();
@@ -49,8 +50,8 @@
     addEventListener('pagehide', close);
 
     try {
-      const { createRoom, trackPlayers } = await import(`${host}/sdk/src/relay-host.mjs`);
-      if (!closed) room = await createRoom({ game, maxPlayers: 1, relay: host, localControllers: false });
+      const { createRoom, trackPlayers } = ControllerPlus;
+      room = await createRoom({ game, maxPlayers: 1, relay: host, localControllers: false, signal: cancel.signal });
       opening = false;
       if (closed) return close();
       // The phone's own Disconnect frees the seat at once. The service says whose event it is; the rest is not read.
@@ -71,7 +72,7 @@
       timer = setInterval(report, 250);
     } catch (error) {
       opening = false;
-      port.postMessage({ error: error?.code ?? 'unreachable' });
+      if (!closed) port.postMessage({ error: error?.code ?? 'unreachable' });
       close();
     }
   };
