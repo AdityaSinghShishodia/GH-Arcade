@@ -141,11 +141,22 @@ describe('README counts', () => {
   it.each([
     ['the badge', `badge/games-${listed.length}-`],
     ['the summary line', `<b>${listed.length} games</b> · <b>${daily}</b> with a daily challenge`],
+    ['the two-player games in the summary line', `<b>${listed.filter((g) => g.tags.includes('2-player')).length}</b> with modes for two or more players`],
     ['the trophies in the summary line', `<b>${trophies}</b> trophies to earn`],
     ['the daily challenges row', `| ${words(daily)} games have a Daily mode`],
     ['the trophies row', `| ${trophies} trophies across the arcade`],
     ['the roadmap', `[${words(listed.length)} games](#games)`],
   ])('are right in %s', (_place, text) => {
     expect(readme).toContain(text);
+  });
+
+  it('says DAILY on the card of every game with a daily challenge, and on no other', () => {
+    // A card's line of labels is the first <sub> after its heading.
+    const labels = (g: (typeof games)[number]) => {
+      const at = readme.indexOf(`>${g.title}</a></h3>`);
+      return at < 0 ? '' : (/<sub>(.*?)<\/sub>/.exec(readme.slice(at))?.[1] ?? '');
+    };
+    const said = listed.filter((g) => labels(g).split(' · ').includes('DAILY')).map((g) => g.slug);
+    expect(said).toEqual(listed.filter((g) => g.tags.includes('daily')).map((g) => g.slug));
   });
 });

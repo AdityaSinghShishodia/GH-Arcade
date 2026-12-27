@@ -9,7 +9,7 @@
 
 [![Play now](https://img.shields.io/badge/PLAY%20NOW-tmhsdigital.github.io%2FGH--Arcade-ff2e97?style=for-the-badge&labelColor=05050d)](https://tmhsdigital.github.io/GH-Arcade/)
 
-[![Deploy](https://img.shields.io/github/actions/workflow/status/TMHSDigital/GH-Arcade/deploy.yml?branch=main&style=flat-square&label=deploy&labelColor=05050d)](https://github.com/TMHSDigital/GH-Arcade/actions/workflows/deploy.yml)
+[![Deploy](https://github.com/TMHSDigital/GH-Arcade/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/TMHSDigital/GH-Arcade/actions/workflows/deploy.yml)
 [![Games](https://img.shields.io/badge/games-24-00f0ff?style=flat-square&labelColor=05050d)](#games)
 [![PWA](https://img.shields.io/badge/PWA-offline%20ready-3dff8a?style=flat-square&labelColor=05050d)](#features)
 [![Phaser](https://img.shields.io/badge/Phaser-4.2-a45bff?style=flat-square&labelColor=05050d)](https://phaser.io)
@@ -38,9 +38,9 @@ No accounts. No ads. Keyboard, touch or gamepad, solo or with a friend. Install 
 
 <p align="center"><b>24 games</b> · <b>18</b> with a daily challenge · <b>9</b> with modes for two or more players · <b>102</b> trophies to earn</p>
 
-### Neon Breakout
+<h3 align="center"><a href="https://tmhsdigital.github.io/GH-Arcade/games/breakout/">Neon Breakout</a></h3>
 
-<sub>ARCADE · 5 LEVELS · POWER-UPS</sub>
+<p align="center"><sub>ARCADE · 5 LEVELS · LEVEL EDITOR · DAILY</sub></p>
 
 <p align="center">
   <a href="https://tmhsdigital.github.io/GH-Arcade/games/breakout/">
@@ -48,7 +48,9 @@ No accounts. No ads. Keyboard, touch or gamepad, solo or with a friend. Install 
   </a>
 </p>
 
-The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels that loop faster each time, armored bricks, a combo multiplier up to ×8 and four power-ups: wide paddle, multi-ball, slow-mo and extra life. **[Play Neon Breakout](https://tmhsdigital.github.io/GH-Arcade/games/breakout/)**
+<p align="center">
+  The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels that loop faster each time, armored bricks, a combo multiplier up to ×8 and four power-ups: wide paddle, multi-ball, slow-mo and extra life. Then draw a level of your own in the <b>editor</b> and send it to a friend as a link. <b><a href="https://tmhsdigital.github.io/GH-Arcade/games/breakout/">Play Neon Breakout</a></b>
+</p>
 
 <table>
   <tr>
@@ -61,8 +63,8 @@ The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/stack/"><img src=".github/assets/stack.gif" alt="Neon Stack gameplay: falling blocks locking into place and clearing lines" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/stack/">Neon Stack</a></h3>
-      <sub>PUZZLE · DAILY</sub>
-      <p>The falling-block puzzler, done properly: wall kicks, a ghost piece, hold, a three-piece preview, lock delay, combos and back-to-back quads.</p>
+      <sub>PUZZLE · 2-PLAYER TURNS · DAILY</sub>
+      <p>The falling-block puzzler, done properly: wall kicks, a ghost piece, hold, a three-piece preview, lock delay, combos and back-to-back quads. In <b>two-player turns</b>, each plays a run and the higher score wins.</p>
     </td>
   </tr>
   <tr>
@@ -109,10 +111,10 @@ The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://tmhsdigital.github.io/GH-Arcade/games/pinball/"><img src=".github/assets/pinball.gif" alt="Neon Pinball gameplay: a ball flipped into glowing bumpers on a neon table" width="100%" /></a>
+      <a href="https://tmhsdigital.github.io/GH-Arcade/games/pinball/"><img src=".github/assets/pinball.gif" alt="Neon Pinball gameplay: a ball flipped into glowing bumpers on the Cascade table" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/pinball/">Neon Pinball</a></h3>
-      <sub>ACTION · 3 BALLS</sub>
-      <p>A glowing table with pop bumpers, slingshots, a drop-target bank and rollover lanes. Light the lanes to raise the multiplier to ×5 across three balls.</p>
+      <sub>ACTION · 2 TABLES · 2-PLAYER TURNS</sub>
+      <p>Two glowing tables, Classic and Cascade, with pop bumpers, slingshots, a drop-target bank and rollover lanes. Light the lanes to raise the multiplier to ×5 across three balls, alone or in <b>two-player turns</b>.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/lander/"><img src=".github/assets/lander.gif" alt="Neon Lander gameplay: a lander easing down onto a glowing pad and touching down" width="100%" /></a>
@@ -131,16 +133,16 @@ The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/golf/"><img src=".github/assets/golf.gif" alt="Neon Golf gameplay: a full-power shot banking around the Grand Tour hole for a hole in one" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/golf/">Neon Golf</a></h3>
-      <sub>MINI GOLF · 9 HOLES</sub>
-      <p>Nine mini golf holes with sand traps, water, boost pads and sliding blockers. Drag back, let fly, and sink it in as few strokes as you can.</p>
+      <sub>MINI GOLF · 9 HOLES · 1 TO 4 PLAYERS</sub>
+      <p>Nine mini golf holes with sand traps, water, boost pads and sliding blockers. Drag back, let fly, and sink it in as few strokes as you can, alone or in <b>hot-seat stroke play</b> for up to four.</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/crates/"><img src=".github/assets/crates.gif" alt="Neon Crates gameplay: a robot pushing three crates onto their targets at par" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/crates/">Neon Crates</a></h3>
-      <sub>PUZZLE · 15 LEVELS</sub>
-      <p>Push every crate onto a target across 15 hand-built warehouse puzzles. Push one at a time, never pull, undo freely and chase par on every level.</p>
+      <sub>PUZZLE · 15 LEVELS · PASTE YOUR OWN</sub>
+      <p>Push every crate onto a target across 15 hand-built warehouse puzzles. Push one at a time, never pull, undo freely, ask for a hint and chase par, or paste in a level of your own.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/match/"><img src=".github/assets/match.gif" alt="Neon Match gameplay: gem swaps setting off chained cascades" width="100%" /></a>
@@ -181,8 +183,8 @@ The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/echo/"><img src="public/thumbs/echo.jpg" alt="Neon Echo screenshot: four colored pads in a diamond around the round counter" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/echo/">Neon Echo</a></h3>
-      <sub>MEMORY · CLASSIC OR BLITZ · DAILY</sub>
-      <p>Watch four glowing pads play a pattern, then play it back before the ring runs out. It grows and speeds up every round.</p>
+      <sub>MEMORY · CLASSIC OR BLITZ · 2-PLAYER TURNS · DAILY</sub>
+      <p>Watch four glowing pads play a pattern, then play it back before the ring runs out. It grows and speeds up every round, solo or in <b>two-player turns</b>.</p>
     </td>
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/guard/"><img src="public/thumbs/guard.jpg" alt="Sky Guard screenshot: meteors falling toward five domes and a central spire" width="100%" /></a>
@@ -195,7 +197,7 @@ The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/nonogram/"><img src="public/thumbs/nonogram.jpg" alt="Neon Nonogram screenshot: a 10 by 10 picture-logic grid partly filled in" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/nonogram/">Neon Nonogram</a></h3>
-      <sub>PUZZLE · 3 SIZES · DAILY</sub>
+      <sub>PUZZLE · 3 BOARD SIZES · DAILY</sub>
       <p>Use the number clues on every row and column to fill in the hidden picture. Every puzzle solves by logic alone, no guessing.</p>
     </td>
     <td width="50%" valign="top">
@@ -209,7 +211,7 @@ The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels
     <td width="50%" valign="top">
       <a href="https://tmhsdigital.github.io/GH-Arcade/games/drift/"><img src="public/thumbs/drift.jpg" alt="Drift Rig screenshot: a mining rig drilling an asteroid while wrecks close in" width="100%" /></a>
       <h3><a href="https://tmhsdigital.github.io/GH-Arcade/games/drift/">Drift Rig</a></h3>
-      <sub>ACTION · SHOOTER · 3D</sub>
+      <sub>ACTION · SHOOTER · 3D · DAILY</sub>
       <p>Fly a mining rig that never quite stops. Match speed with an asteroid to drill it, spend the ore on upgrades, and hold off a growing swarm.</p>
     </td>
     <td width="50%" valign="middle" align="center">
@@ -224,13 +226,13 @@ The classic brick-breaker, rebuilt with a synthwave glow. Five hand-built levels
 
 <br />
 
-Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pause, <kbd>M</kbd> / <kbd>Back</kbd> to mute, and pauses by itself when you switch tabs. The common keys can be changed in **Settings** on the hub.
+Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pause, <kbd>M</kbd> / <kbd>Back</kbd> to mute, and pauses by itself when you switch tabs. These are the defaults: **Settings** on the hub changes the common keys and gamepad buttons, each player's own keys, and the ones only one game has.
 
 | Game | Keyboard | Gamepad | Touch |
 | --- | --- | --- | --- |
-| **Breakout** | <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Space</kbd> launch (or use the mouse) | Stick or d-pad move, <kbd>A</kbd> launch | Drag to move, tap to launch |
+| **Breakout** | <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Space</kbd> launch (or use the mouse). Editor: arrows move the cursor, <kbd>Space</kbd> changes a brick, <kbd>Shift</kbd> / <kbd>X</kbd> erases (or paint with the mouse) | Stick or d-pad move, <kbd>A</kbd> launch. Editor: <kbd>A</kbd> changes a brick, <kbd>B</kbd> erases | Drag to move, tap to launch. Editor: tap or drag to paint |
 | **Snake** | Arrows or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> steer. Versus: P1 <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, P2 arrows | D-pad or stick steer (pad 1 and pad 2 in versus) | Swipe to steer (each player on their own half in versus) |
-| **Stack** | <kbd>←</kbd> <kbd>→</kbd> move, <kbd>↓</kbd> soft drop, <kbd>↑</kbd> / <kbd>X</kbd> rotate, <kbd>Z</kbd> rotate back, <kbd>Space</kbd> hard drop, <kbd>C</kbd> / <kbd>Shift</kbd> hold | D-pad move, <kbd>A</kbd> / <kbd>B</kbd> rotate, d-pad up hard drop, <kbd>Y</kbd> hold | Drag to move and soft drop, tap to rotate, flick up to hard drop, HOLD button |
+| **Stack** | <kbd>←</kbd> <kbd>→</kbd> move, <kbd>↓</kbd> soft drop, <kbd>↑</kbd> / <kbd>X</kbd> rotate, <kbd>Z</kbd> rotate back, <kbd>Space</kbd> hard drop, <kbd>C</kbd> / <kbd>Shift</kbd> hold | D-pad move, <kbd>A</kbd> / <kbd>B</kbd> rotate, d-pad up hard drop, <kbd>Y</kbd>, <kbd>LB</kbd> or <kbd>RB</kbd> hold | Drag to move and soft drop, tap to rotate, flick up to hard drop, HOLD button |
 | **Astro Blaster** | <kbd>←</kbd> <kbd>→</kbd> turn, <kbd>↑</kbd> thrust, <kbd>Space</kbd> / <kbd>Z</kbd> fire, <kbd>Shift</kbd> / <kbd>X</kbd> warp | Stick turn and thrust, <kbd>A</kbd> fire, <kbd>B</kbd> warp | On-screen stick, FIRE and WARP buttons |
 | **Runner** | <kbd>Space</kbd> / <kbd>↑</kbd> jump (again in the air to double jump), <kbd>↓</kbd> slide or dive | <kbd>A</kbd> jump, <kbd>B</kbd> or stick down slide | Tap to jump, swipe down to slide or dive |
 | **Star Siege** | <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Space</kbd> fire. Co-op: P1 <kbd>A</kbd> <kbd>D</kbd> + <kbd>Space</kbd>, P2 arrows + <kbd>Enter</kbd> | Stick or d-pad move, <kbd>A</kbd> fire (pad 1 and pad 2 in co-op) | Drag to move, hold a finger down to fire (co-op: each player on their own half) |
@@ -241,7 +243,7 @@ Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pau
 | **Neon Lander** | <kbd>←</kbd> <kbd>→</kbd> turn, <kbd>↑</kbd> / <kbd>Space</kbd> thrust | Stick turn, <kbd>A</kbd> or stick up thrust | On-screen stick and THRUST button |
 | **Neon Mines** | Arrows move the cursor, <kbd>Space</kbd> reveal, <kbd>F</kbd> / <kbd>Shift</kbd> / <kbd>X</kbd> flag, <kbd>T</kbd> flag mode (or click, right-click to flag) | D-pad or stick cursor, <kbd>A</kbd> reveal, <kbd>Y</kbd> / <kbd>B</kbd> flag, <kbd>X</kbd> flag mode | Tap to reveal, hold to flag, or the FLAG MODE button |
 | **Neon Golf** | <kbd>←</kbd> <kbd>→</kbd> aim, <kbd>↑</kbd> <kbd>↓</kbd> fine aim, hold <kbd>Space</kbd> to charge and release to shoot (or drag with the mouse) | Stick or d-pad aim, hold <kbd>A</kbd> to charge | Drag back from the ball and release |
-| **Neon Crates** | Arrows or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move, <kbd>Z</kbd> / <kbd>Backspace</kbd> / <kbd>U</kbd> undo, <kbd>R</kbd> restart | D-pad move, <kbd>B</kbd> / <kbd>X</kbd> undo, <kbd>Y</kbd> restart | Swipe to move, UNDO and RESET buttons |
+| **Neon Crates** | Arrows or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> move, <kbd>Z</kbd> / <kbd>Backspace</kbd> / <kbd>U</kbd> undo, <kbd>H</kbd> hint, <kbd>R</kbd> restart. CUSTOM LEVEL, under the level list, takes a pasted level | D-pad move, <kbd>B</kbd> / <kbd>X</kbd> undo, <kbd>LB</kbd> hint, <kbd>Y</kbd> restart | Swipe to move, UNDO, RESET and HINT buttons |
 | **Neon Match** | Arrows move the cursor, <kbd>Space</kbd> picks a gem, then an arrow swaps it, <kbd>Shift</kbd> / <kbd>X</kbd> cancels (or drag with the mouse) | D-pad or stick cursor, <kbd>A</kbd> pick, <kbd>B</kbd> cancel | Drag a gem, or tap two neighbors |
 | **Neon Bubbles** | <kbd>←</kbd> <kbd>→</kbd> aim, <kbd>Space</kbd> fire, <kbd>Shift</kbd> / <kbd>X</kbd> swap (or aim with the mouse) | Stick aim, <kbd>A</kbd> fire, <kbd>B</kbd> swap | Drag to aim and lift to fire, tap NEXT to swap |
 | **Neon Tanks** | <kbd>←</kbd> <kbd>→</kbd> angle, <kbd>↑</kbd> <kbd>↓</kbd> power, <kbd>Shift</kbd> / <kbd>X</kbd> fine aim, <kbd>Space</kbd> fire | Stick or d-pad aim, hold <kbd>B</kbd> for fine aim, <kbd>A</kbd> fire | Drag from your tank and release, or the on-screen buttons |
@@ -251,7 +253,7 @@ Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pau
 | **Sky Guard** | Arrows move the reticle, <kbd>Space</kbd> fire (or aim and click with the mouse) | Stick or d-pad aim, <kbd>A</kbd> fire | Tap where you want the shot |
 | **Neon Nonogram** | Arrows move the cursor, <kbd>Space</kbd> fill, <kbd>F</kbd> / <kbd>Shift</kbd> / <kbd>X</kbd> mark, <kbd>T</kbd> switch tool (or drag, right-drag to mark) | D-pad or stick cursor, <kbd>A</kbd> fill, <kbd>Y</kbd> / <kbd>B</kbd> mark, <kbd>X</kbd> switch tool | Drag to paint, TOOL button to switch between fill and mark |
 | **Neon Glide** | Hold <kbd>Space</kbd> / <kbd>↑</kbd> to thrust | Hold <kbd>A</kbd> or push up | Hold the screen |
-| **Drift Rig** | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows thrust, mouse aims and fires (or hold <kbd>Shift</kbd> to fire at the nearest enemy), <kbd>Space</kbd> brake, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pick an upgrade | Left stick thrust, right stick aim and fire, <kbd>A</kbd> brake | Drag on the left to thrust, on the right to aim and fire, BRAKE button |
+| **Drift Rig** | <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or arrows thrust, mouse aims and fires (or hold <kbd>Shift</kbd> to fire at the nearest enemy), <kbd>Space</kbd> brake, <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> pick an upgrade | Left stick thrust, right stick aim and fire (or <kbd>RT</kbd> to fire at the nearest enemy), <kbd>A</kbd> brake | Drag on the left to thrust, on the right to aim and fire, BRAKE button |
 
 </details>
 
@@ -296,9 +298,9 @@ Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pau
 ## Features
 
 <p align="center">
-  <img src=".github/assets/hub.png" alt="The GH Arcade hub with game cabinets, tag filters, and Trophies and Settings buttons" width="100%" />
+  <img src=".github/assets/hub.png" alt="The GH Arcade hub: game cabinets with best scores, search, filters, and Trophies and Settings buttons" width="100%" />
   <br />
-  <sub>The hub: every game gets a cabinet card, filterable by tags and by what you have not played, with your best score on it once you've played.</sub>
+  <sub>The hub: a cabinet for every game, with your best score, today's daily and any board you left unfinished.</sub>
 </p>
 
 | Feature | Details |
@@ -306,13 +308,18 @@ Every game also supports <kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Start</kbd> to pau
 | **Plays anywhere** | A static site on GitHub Pages. Loads straight in the browser on desktop, tablet or phone. |
 | **Installable, works offline** | Install GH Arcade as an app from the hub. After one visit, every game plays with no connection. |
 | **Keyboard, touch or gamepad** | Every game supports all three. Plug in a controller and it just works, including pause on <kbd>Start</kbd>. If a controller disconnects mid-run, the game pauses. |
-| **Two-player** | Neon Snake and Neon Pong have versus modes and Star Siege has co-op, on one keyboard, two gamepads or one touch screen. Neon Tanks and Neon Four are hot-seat duels, taking turns on one device, Neon Golf has hot-seat stroke play for 2 to 4 players, and Neon Stack, Neon Pinball and Neon Echo have a TURNS mode where two players take a run each. |
-| **Daily challenges** | Eighteen games have a Daily mode: the same run for everyone on a given UTC date, with its own best score and a streak. The hub counts down to the next one (midnight UTC), a card whose daily is still waiting opens straight on DAILY, and a shared result links back to it (`games/<slug>/?mode=daily`). <details><summary>What each daily shares</summary>Stack, Hop and Runner are seeded from the date. Snake shares its food and bonus stars, so runs match as long as players steer the same way. Astro Blaster and Star Siege share the rocks, saucer, alien fire and mothership. Lander shares its terrain, pads and wind; Mines and Match their boards; Bubbles its starting field, new rows and the bubbles it deals. Circuit shares its boards, Echo its pattern, Sky Guard its waves, Nonogram its puzzle, Glide its cavern and Drift Rig its asteroid field and the enemies that come.</details> |
-| **Pause menu and game over** | Every game pauses into a menu: resume, restart, settings (volume, sound, motion, colors and gamepad rumble), main menu or back to the arcade. Game over shows the trophies you just earned, with Play again, Menu and Arcade options. A shared result carries its score (`?beat=12400`), so whoever opens the link has a target for one run. |
+| **Two or more players** | Neon Snake and Neon Pong have versus modes and Star Siege has co-op, on one keyboard, two gamepads or one touch screen. Neon Tanks and Neon Four are hot-seat duels, Neon Golf has hot-seat stroke play for 2 to 4 players, and Neon Stack, Neon Pinball and Neon Echo have a TURNS mode where two players take a run each. |
+| **Daily challenges** | Eighteen games have a Daily mode: the same run for everyone on a given UTC date, with its own best score and a streak. The hub counts down to the next one (midnight UTC), and a card whose daily is still waiting opens straight on DAILY. Missed one? The Trophies panel has replay links to past days, which leave your results as they are. <details><summary>What each daily shares</summary>Stack, Hop and Runner are seeded from the date. Breakout hides the same power-ups in the same bricks, and Maze gives its chasers the same coin-flip choices. Snake shares its food and bonus stars, so runs match as long as players steer the same way. Astro Blaster and Star Siege share the rocks, saucer, alien fire and mothership. Lander shares its terrain, pads and wind; Mines and Match their boards; Bubbles its starting field, new rows and the bubbles it deals. Circuit shares its boards, Echo its pattern, Sky Guard its waves, Nonogram its puzzle, Glide its cavern and Drift Rig its asteroid field and the enemies that come.</details> |
+| **Links to share** | A shared result carries its score (`?beat=12400`), so whoever opens it has a target for one run, and a shared daily opens the same day's challenge. The Breakout editor shares a whole level as a link. |
+| **Pause menu and game over** | Every game pauses into a menu: resume, restart, settings, main menu or back to the arcade. Its settings cover volume, sound, colors, rumble and speed, motion in every game but Drift Rig, and the touch controls on touch screens. Game over shows the trophies you just earned and your place among your five best, with Play again, Menu and Arcade options. |
+| **Pick up where you left off** | Neon Mines and Neon Nonogram keep an unfinished board. Its card on the hub says Continue and opens on it. |
 | **Page controls** | On-screen pause and fullscreen buttons, a loading indicator, and a hint to rotate your phone for games that play best in landscape. The screen stays on during a run, even when you play with a gamepad, and may sleep again once you pause or the run ends. |
-| **Couch-friendly hub** | Browse the cabinets with the arrow keys or a gamepad: <kbd>A</kbd> opens a game, <kbd>LB</kbd> <kbd>RB</kbd> go along the filters (several can be on at once) and Surprise me, <kbd>Y</kbd> shows the trophies of the game you are on and <kbd>Start</kbd> opens settings. Panels work the same way, and <kbd>B</kbd> closes them. |
+| **A hub that helps you choose** | Search with <kbd>/</kbd> (<kbd>Esc</kbd> clears it), turn on several filters at once, or show only what you have not played. New games are marked, a line suggests what to try next from what you play most, and Surprise me opens a game you have not played. |
+| **Couch-friendly hub** | Browse the cabinets with the arrow keys or a gamepad: <kbd>A</kbd> opens a game, <kbd>LB</kbd> <kbd>RB</kbd> go along the filters and Surprise me, <kbd>Y</kbd> shows the trophies of the game you are on and <kbd>Start</kbd> opens settings. Panels work the same way, and <kbd>B</kbd> closes them. |
 | **Trophies and stats** | 102 trophies across the arcade, with plays and best scores per game in the Trophies panel. Saved on your device, no sign-up. |
-| **Settings and accessibility** | Volume, reduced motion (no shake or flashes), a colorblind-friendly palette, rebindable keys and gamepad buttons (the ones only one game has included), gamepad rumble on impacts (can be turned off), and touch options: button size, a left-handed layout and vibration. |
+| **Move your progress** | Everything stays in your browser. Download a backup or copy it as text, then restore it or merge it on another device. |
+| **Settings and accessibility** | Volume, reduced motion (no shake or flashes), a colorblind-friendly palette and gamepad rumble. Keys and gamepad buttons can be changed, with separate keys for each player and for what only one game has, such as Neon Stack's hold. Touch options cover button size, a left-handed layout and vibration. |
+| **Speed assist** | Slow every game to 85% or 70% for more time to react. A slowed run counts as a play and has its own top scores, but sets no best score, daily result or trophy. |
 | **Zero-asset audio** | Sound effects are synthesized live with the Web Audio API, so there are no audio files to download. |
 | **Fast loads** | Each game is its own page and bundle. Phaser is split into one shared file that your browser caches across games. |
 | **One command per game** | `npm run new-game` scaffolds a working game and adds it to the hub. No build config to edit. |
@@ -414,9 +421,9 @@ startArcadeGame({ scenes: [MenuScene, GameScene, ArcadeGameOverScene] });
 | --- | --- |
 | [`controls.ts`](shared/controls.ts) | `ArcadeControls`: keyboard, gamepad and on-screen touch input behind `isDown()`, `justPressed()` and `axisX`/`axisY`, with extra per-game bindings, and `rumble()` for that player's gamepad. |
 | [`pause.ts`](shared/pause.ts) | `PauseController`: pause and mute keys, a pause menu (resume, restart, settings, main menu, arcade), and auto-pause when the tab loses focus or a gamepad disconnects. |
-| [`phone-menu.ts`](shared/phone-menu.ts) | `phoneLobby()` and `phonePage()`: pair a phone with either player from the title or pause menu. Each player gets a separate invitation. Local controls stay active. Off: [`phone-host.ts`](shared/phone-host.ts) names no service, so players see none of it and nothing is loaded from outside. |
+| [`phone-menu.ts`](shared/phone-menu.ts) | Switched off on the site: phones as controllers. While [`phone-host.ts`](shared/phone-host.ts) names no pairing service, players see none of it and nothing is loaded from outside. |
 | [`menu.ts`](shared/menu.ts) | `OptionMenu`: a row or column of choices that works with keys, gamepad, mouse and touch. |
-| [`modes.ts`](shared/modes.ts) | Links to a menu mode: `?mode=<label>` in a game's address opens its menu on that mode (`?mode=daily`, `?mode=2-players`). `buildMenu()` reads it, so games with `modes` need nothing extra. |
+| [`modes.ts`](shared/modes.ts) | What a game's address can ask for. A menu mode: `?mode=<label>` in a game's address opens its menu on that mode (`?mode=daily`, `?mode=2-players`). `buildMenu()` reads it, so games with `modes` need nothing extra. Also a past daily (`&day=`) and a score to beat (`?beat=`). |
 | [`chrome.ts`](shared/chrome.ts) | The page around the canvas: pause and fullscreen buttons, the loading indicator and the rotate hint. It also keeps the screen on during a run ([`wake-lock.ts`](shared/wake-lock.ts)), which any game with a `PauseController` gets for free. |
 | [`touch.ts`](shared/touch.ts) | `onSwipe()` gestures, plus `VirtualStick` and `VirtualButton`. Games check `isTouchDevice()` before creating the on-screen controls. |
 | [`scenes.ts`](shared/scenes.ts) | `buildMenu()` title screens and the shared `ArcadeGameOverScene` with high-score checks and a share option ([`share.ts`](shared/share.ts)). |
@@ -432,8 +439,8 @@ startArcadeGame({ scenes: [MenuScene, GameScene, ArcadeGameOverScene] });
 | [`storage.ts`](shared/storage.ts) | `loadJSON()` and `saveJSON()`, backed by `localStorage` that never throws. If the browser blocks saved data, every page says so once (`storage-notice.ts`). |
 | [`sfx.ts`](shared/sfx.ts) | `tone()` and `noise()`: retro sound effects synthesized with Web Audio. |
 | [`achievements.ts`](shared/achievements.ts) | Trophies, stats and best scores. Each game lists its trophies in its own `trophies.ts` and gets type-checked `unlock()`, `reach()` and `addCounter()` helpers from `trophiesFor()`; `getHighScore()` returns a game's best and `getTopScores()` its five highest. Unlocks pop up as a [toast](shared/toast.ts). A game that saves bests of its own lists their keys as `BEST_KEYS` in `trophies.ts`, so resetting best scores clears them too. |
-| [`settings.ts`](shared/settings.ts) | Player settings (volume, reduced motion, palette, key and gamepad bindings, rumble) that every game reads on start. |
-| [`backup.ts`](shared/backup.ts) | Export, import (replace or merge) and reset of everything saved on the device, used by the hub's settings dialog. |
+| [`settings.ts`](shared/settings.ts) | Player settings (volume, reduced motion, palette, game speed, touch controls, rumble, and the keys and gamepad buttons, also per player and per game) that every game reads on start. |
+| [`backup.ts`](shared/backup.ts) | A backup of everything saved on the device, as a file or as text to copy and paste, restored or merged. Used by the hub's settings dialog. |
 | [`rng.ts`](shared/rng.ts) | `createRng(seed)`: repeatable random numbers with `between`, `pick` and `shuffle`, plus what a daily challenge needs: `dailySeed()`, `dailyRng()`, `DAILY_MODES` for the menu (or `DAILY_MODE_LABEL` to add DAILY to a menu that already has modes), per-day best scores with history and a streak, `dailyRunFrom()` and `diceFor()` to seed a scene's random choices, and `dailyResult()` for the game-over line. Give the game the `daily` tag in `registry.json` so the hub shows today's result. |
 | [`frame.ts`](shared/frame.ts) | `frameSeconds(deltaMs)`: a frame's length in seconds, capped so a stalled tab never makes the game jump; use it for `dt` in every `update()`. `clockMs(deltaMs)`: frame length in milliseconds for scored clocks (best times, countdowns), following real time up to 1 second and undoing the game speed assist. |
 | [`pwa.ts`](shared/pwa.ts) | Registers the service worker that makes every page work offline, and announces when the arcade is ready offline or has updated. |
@@ -463,7 +470,7 @@ GH-Arcade/
 ├── games/
 │   ├── registry.json       # The list of games shown on the hub
 │   ├── _template/          # Starter game copied by `npm run new-game`
-│   ├── breakout/           # Neon Breakout
+│   ├── breakout/           # Neon Breakout (levels and their links in levels.ts)
 │   ├── snake/              # Neon Snake
 │   ├── stack/              # Neon Stack (rules live in logic.ts, separate from rendering)
 │   ├── astro/              # Astro Blaster
@@ -472,7 +479,7 @@ GH-Arcade/
 │   ├── hop/                # Neon Hop (lane layout in config.ts)
 │   ├── pong/               # Neon Pong
 │   ├── maze/               # Neon Maze (the maze layouts in maze.ts)
-│   ├── pinball/            # Neon Pinball (table geometry in table.ts)
+│   ├── pinball/            # Neon Pinball (both tables in table.ts)
 │   ├── lander/             # Neon Lander (physics and terrain in rules.ts)
 │   ├── mines/              # Neon Mines (board logic in board.ts)
 │   ├── golf/               # Neon Golf (the holes as text grids in holes.ts)
@@ -488,6 +495,7 @@ GH-Arcade/
 │   ├── glide/              # Neon Glide (the cavern in cave.ts)
 │   └── drift/              # Drift Rig (three.js; the simulation in sim/, drawing in render/)
 ├── shared/                 # Toolkit shared by all games (controls, pause, touch, scenes, ui, ...)
+├── vendor/                 # Pinned outside code with its own license (not used while phones are off)
 ├── public/                 # Favicon, app icons, hub thumbnails and the share image, copied as-is
 ├── build/                  # Shared page head tags (titles, link previews, CSP) and game-page HTML
 ├── scripts/new-game.mjs    # Game scaffolder
@@ -505,10 +513,10 @@ Each Phaser game folder has the same shape: `index.html`, `main.ts` (boots Phase
 <br />
 
 - **Vite multi-page build, not a single-page app.** Each game is an independent page, so one game can't break another, and each one loads only its own code.
-- **Shared Phaser chunk.** Phaser is about 340 KB gzipped. It's split into its own file so it downloads once and is cached for every game. three.js, which only Drift Rig uses, is a separate file of about 135 KB gzipped.
+- **Shared Phaser chunk.** Phaser is about 350 KB gzipped. It's split into its own file so it downloads once and is cached for every game. three.js, which only Drift Rig uses, is a separate file of about 130 KB gzipped.
 - **Procedural art and audio.** Games draw their graphics in code and synthesize their sounds, so each game adds only a few KB on top of Phaser.
 - **One input layer.** Games ask `ArcadeControls` about actions ("left", "action") instead of keys, so keyboard, gamepad and touch all work without per-game plumbing.
-- **Rules separate from rendering where it pays off.** Neon Stack's rules are pure functions in `logic.ts`, which keeps rotation, wall kicks and line clears easy to test. Snake, Maze, Runner, Hop and Pong keep theirs in Phaser-free modules too (`logic.ts`, `chase.ts`, `rules.ts`), and so does every newer game: Lander's physics, the Mines board, Golf's ball and holes, the Crates rules, the Match board, the Bubbles hex grid the Tanks terrain, shells and CPU, and the rules of the six newest games (Circuit, Four, Echo, Sky Guard, Nonogram, Glide) are all tested without Phaser.
+- **Rules separate from rendering where it pays off.** Neon Stack's rules are pure functions in `logic.ts`, which keeps rotation, wall kicks and line clears easy to test. Snake, Maze, Runner, Hop and Pong keep theirs in Phaser-free modules too (`logic.ts`, `chase.ts`, `rules.ts`), and so does every newer game: Lander's physics, the Mines board, Golf's ball and holes, the Crates rules, the Match board, the Bubbles hex grid, the Tanks terrain, shells and CPU, the rules of Circuit, Four, Echo, Sky Guard, Nonogram and Glide, and Drift Rig's simulation are all tested without Phaser.
 - **Offline first.** Everything is precached at build time, and all pages share one font stylesheet so a single visit caches it for every game.
 
 </details>
@@ -523,22 +531,23 @@ Each Phaser game folder has the same shape: `index.html`, `main.ts` (boots Phase
 - [x] [Twenty-four games](#games), from Neon Breakout to Drift Rig
 - [x] Gamepad support in every game
 - [x] Installable PWA with offline play
-- [x] Settings screen: volume, colorblind-friendly palette and reduced motion
-- [x] Rebindable controls
+- [x] Settings screen: volume, colorblind-friendly palette, reduced motion and a speed assist
+- [x] Rebindable keys and gamepad buttons, also per player and per game
 - [x] Trophies and per-game stats
 - [x] Two-player modes: Snake and Pong versus, Star Siege co-op, Neon Tanks and Neon Four hot seat, Neon Golf for up to four, and TURNS in Neon Stack, Neon Pinball and Neon Echo
 - [x] Pause menu, game-over options, on-screen pause and fullscreen buttons
 - [x] Hub navigation with the keyboard or a gamepad
 - [x] One-command game scaffolding with a shared toolkit
 - [x] Automatic GitHub Pages deploys
-- [x] Daily challenges with a shared seed in seventeen games
-- [x] A second maze layout for Neon Maze (levels alternate between the two)
+- [x] Daily challenges with a shared seed in eighteen games, and replays of past ones
+- [x] A second maze layout for Neon Maze (levels alternate between the two) and a second table for Neon Pinball
+- [x] A level editor for Neon Breakout, with levels shared as links
+- [x] Shared results with a score to beat
+- [x] Backups to download, or to copy and paste between devices
 
 **Up next**
 
-- [x] Breakout level editor
-- [ ] More two-player modes (TURNS in more solo games)
-- [x] A second pinball table (Cascade) and a second maze layout
+- [ ] TURNS in more solo games
 
 Have an idea? [Open an issue](https://github.com/TMHSDigital/GH-Arcade/issues/new).
 
